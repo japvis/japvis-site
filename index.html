@@ -26,7 +26,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden}
-html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
+html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif;line-height:1.65}
+html[lang=en] .btn,html[lang=en] summary,html[lang=en] .step span,html[lang=en] .member b,html[lang=en] label,html[lang=en] .tabs button{font-family:'Manrope',sans-serif}
 h1,h2,h3,summary,.btn,.step span,.member b,.rowitem h3{font-family:'Readex Pro','Manrope',sans-serif}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Manrope',sans-serif}
 a{color:inherit;text-decoration:none}
@@ -45,7 +46,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filt
 .hero{padding:96px 0 60px;text-align:center;position:relative;background:radial-gradient(1000px 460px at 50% -120px,rgba(47,155,232,.22),transparent),radial-gradient(760px 420px at 88% 8%,rgba(0,216,144,.16),transparent)}
 .hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--acc);padding:5px 16px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:22px}
 .hero h1{font-size:clamp(36px,6.4vw,68px);font-weight:900;line-height:1.3}
-html[lang=en] .hero h1{font-family:'Sora',sans-serif;letter-spacing:-.5px}
+html[lang=en] .hero h1{font-family:'Manrope',sans-serif;letter-spacing:-.5px;line-height:1.18}
 .hero h1 b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);font-size:19px;max-width:760px;margin:20px auto 32px}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -56,7 +57,7 @@ html[dir=rtl] .marquee div{animation-direction:reverse}
 section{padding:78px 0}
 h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-height:1.35}
 .sub{color:var(--mut);text-align:center;max-width:700px;margin:12px auto 44px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:.25s}
 .card:hover{transform:translateY(-4px);border-color:var(--acc)}
 .card h3{font-size:22px;font-weight:900;margin-bottom:8px}
@@ -91,24 +92,33 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .check li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:16px}
 .check li:last-child{border:0}
 .check li:before{content:"▸ ";color:var(--acc);font-weight:900}
+html[dir=rtl] .check li:before{content:"◂ "}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .member{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .member b{display:block;font-size:18px;font-weight:900}
 .member span{color:var(--acc);font-weight:800;font-size:14px;font-family:'Space Grotesk','Cairo',sans-serif}
 .member p{color:var(--mut);font-size:13px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:900;cursor:pointer}
+summary{font-weight:900;cursor:pointer;text-align:start}
 details p{color:var(--mut);margin-top:8px}
-form{max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
-label{display:block;font-weight:800;margin:14px 0 6px}
-input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
-form .btn{width:100%;margin-top:22px}
+form{max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;text-align:start}
+label{display:block;font-weight:800;margin:16px 0 7px;text-align:start;line-height:1.45}
+form label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:13px 14px;font-family:inherit;font-size:16px;line-height:1.5;text-align:start;unicode-bidi:plaintext}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,216,144,.18)}
+select{-webkit-appearance:none;appearance:none;min-height:50px;padding-inline-end:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239db8b0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px 9px}
+html[dir=ltr] select{background-position:right 14px center}
+html[dir=rtl] select{background-position:left 14px center}
+textarea{resize:vertical;min-height:110px}
+form .btn{width:100%;margin-top:22px;text-align:center}
 .quote{background:linear-gradient(135deg,rgba(0,216,144,.13),rgba(47,155,232,.13));border:1px solid var(--line);border-radius:22px;padding:36px;text-align:center;max-width:860px;margin:0 auto}
 footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--mut)}
 .wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:70}
 .video-box{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .video-box video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#050607}
 @media(max-width:760px){.nav nav{display:none}.hero{padding:64px 0 44px}.rowitem{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){form{padding:20px}section{padding:56px 0}header .btn{display:none}.brand img.logo{width:40px;height:40px}.brand .wm{font-size:18px;letter-spacing:3px}.langbtn{padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -320,9 +330,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
       <div style="color:var(--mut);font-size:13px" data-ar="شاركه مع فريقك أو اطبعه على كارتك" data-en="Share it with your team or print it on your card">شاركه مع فريقك أو اطبعه على كارتك</div>
     </div>
     <form onsubmit="sendWA(event)">
-      <label data-ar="اسمك واسم الشركة" data-en="Your name & company">اسمك واسم الشركة</label>
-      <input id="f-name" required data-ar-ph="مثال: أحمد — شركة النور" data-en-ph="e.g. Ahmed — Al Noor Co." placeholder="مثال: أحمد — شركة النور">
-      <label data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
+      <label for="f-name" data-ar="اسمك واسم الشركة" data-en="Your name & company">اسمك واسم الشركة</label>
+      <input id="f-name" type="text" autocomplete="name" dir="auto" required data-ar-ph="مثال: أحمد — شركة النور" data-en-ph="e.g. Ahmed — Al Noor Co." placeholder="مثال: أحمد — شركة النور">
+      <label for="f-type" data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
       <select id="f-type">
         <option data-ar="موقع شركة" data-en="Company website">موقع شركة</option>
         <option data-ar="متجر إلكتروني" data-en="E-commerce store">متجر إلكتروني</option>
@@ -331,7 +341,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
         <option data-ar="نظام داخلي / لوحة" data-en="Internal system / dashboard">نظام داخلي / لوحة</option>
         <option data-ar="صيانة وتطوير" data-en="Care & growth">صيانة وتطوير</option>
       </select>
-      <label data-ar="بلدك" data-en="Country">بلدك</label>
+      <label for="f-country" data-ar="بلدك" data-en="Country">بلدك</label>
       <select id="f-country">
         <option data-ar="مصر" data-en="Egypt">مصر</option>
         <option data-ar="السعودية" data-en="Saudi Arabia">السعودية</option>
@@ -340,14 +350,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
         <option data-ar="قطر" data-en="Qatar">قطر</option>
         <option data-ar="أخرى" data-en="Other">أخرى</option>
       </select>
-      <label data-ar="مرحلة شركتك" data-en="Your company stage">مرحلة شركتك</label>
+      <label for="f-stage" data-ar="مرحلة شركتك" data-en="Your company stage">مرحلة شركتك</label>
       <select id="f-stage">
         <option data-ar="لسه بنبدأ" data-en="Just starting">لسه بنبدأ</option>
         <option data-ar="شغالين وعايزين نكبر" data-en="Operating & growing">شغالين وعايزين نكبر</option>
         <option data-ar="عندنا موقع/تطبيق وعايزين تطوير" data-en="We have a site/app to upgrade">عندنا موقع/تطبيق وعايزين تطوير</option>
       </select>
-      <label data-ar="احكي لنا عن مشروعك والتوقيت اللي في بالك" data-en="Tell us about your project & ideal timing">احكي لنا عن مشروعك والتوقيت اللي في بالك</label>
-      <textarea id="f-msg" rows="4" data-ar-ph="عايز موقع لشركتي يعرض خدماتنا ويجيب طلبات على واتساب…" data-en-ph="I need a website that presents our services and brings WhatsApp leads…" placeholder="عايز موقع لشركتي يعرض خدماتنا ويجيب طلبات على واتساب…"></textarea>
+      <label for="f-msg" data-ar="احكي لنا عن مشروعك والتوقيت اللي في بالك" data-en="Tell us about your project & ideal timing">احكي لنا عن مشروعك والتوقيت اللي في بالك</label>
+      <textarea id="f-msg" rows="4" dir="auto" data-ar-ph="عايز موقع لشركتي يعرض خدماتنا ويجيب طلبات على واتساب…" data-en-ph="I need a website that presents our services and brings WhatsApp leads…" placeholder="عايز موقع لشركتي يعرض خدماتنا ويجيب طلبات على واتساب…"></textarea>
       <button class="btn" type="submit" data-ar="إرسال على واتساب" data-en="Send via WhatsApp">إرسال على واتساب</button>
     </form>
   </div>
@@ -357,12 +367,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
   <div class="wrap">
     <img src="logo-hd/japvis-logo-lockup-hd.png" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px">
     <p style="margin-top:10px" data-ar="استوديو ويب وتطبيقات للشركات — مصر والخليج" data-en="Web & app studio for companies — Egypt & Gulf">استوديو ويب وتطبيقات للشركات — مصر والخليج</p>
-    <p><span data-ar="واتساب:" data-en="WhatsApp:">واتساب:</span> <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:900">+20 100 988 8012</a></p>
+    <p><span data-ar="واتساب:" data-en="WhatsApp:">واتساب:</span> <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:900"> <bdi dir="ltr">+20 100 988 8012</bdi></a></p>
     <p style="margin-top:10px;font-size:13px">© 2026 JAPVIS — <span data-ar="كل الحقوق محفوظة" data-en="All rights reserved">كل الحقوق محفوظة</span></p>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%B9%20JAPVIS" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+<a class="wa-float" id="waFloat" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%B9%20JAPVIS" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
 <script>
 var LANG='ar';
@@ -374,6 +384,8 @@ function applyLang(l){
   document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.dataset[l+'Ph']||el.dataset[l+'-ph']||el.placeholder;});
   document.getElementById('langBtn').textContent=(l==='ar'?'EN':'عربي');
   document.title=(l==='ar'?'JAPVIS جابفيس — مواقع وتطبيقات للشركات':'JAPVIS — Web & App Studio for Companies');
+  var wf=document.getElementById('waFloat');
+  if(wf){wf.href='https://wa.me/201009888012?text='+encodeURIComponent(l==='ar'?'أهلًا، عايز أبدأ مشروع مع JAPVIS':'Hello, I want to start a project with JAPVIS');}
   var v=document.getElementById('introVideo');
   if(v){var ns=(l==='ar'?v.dataset.arSrc:v.dataset.enSrc),np=(l==='ar'?v.dataset.arPoster:v.dataset.enPoster);
     if(ns&&v.getAttribute('src')!==ns){var wasPlaying=!v.paused&&!v.ended;v.pause();v.src=ns;if(np)v.poster=np;v.load();if(wasPlaying)v.play().catch(function(){});}}
@@ -386,7 +398,8 @@ function tab(btn,id){
 }
 function sendWA(e){
   e.preventDefault();
-  var n=document.getElementById('f-name').value,t=document.getElementById('f-type').value,c=document.getElementById('f-country').value,s=document.getElementById('f-stage').value,m=document.getElementById('f-msg').value;
+  function selText(id){var el=document.getElementById(id),o=el.options[el.selectedIndex];return (o&&o.dataset[LANG])?o.dataset[LANG]:el.value;}
+  var n=document.getElementById('f-name').value.trim(),t=selText('f-type'),c=selText('f-country'),s=selText('f-stage'),m=document.getElementById('f-msg').value.trim();
   var txt=(LANG==='ar')?('أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. مرحلة الشركة: '+s+'. '+m):('Hello JAPVIS, I am '+n+' from '+c+'. I want to start a project: '+t+'. Company stage: '+s+'. '+m);
   window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
 }

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAPVIS جابفيس — مواقع وتطبيقات للشركات</title>
+<meta name="description" content="JAPVIS استوديو ويب وتطبيقات عربي: مواقع شركات ومتاجر وأنظمة حجز وتطبيقات موبايل، تسليم كامل من التصميم حتى الإطلاق والتدريب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0b1220;--card:#101a2e;--line:#1d2b47;--txt:#eef3ff;--mut:#9fb0d0;--acc:#35d0a5;--acc2:#4f8cff;--gold:#f5c86b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-weight:900;font-size:26px;letter-spacing:1px}
+.logo span{color:var(--acc)}
+.logo small{display:block;font-size:11px;color:var(--mut);letter-spacing:0;font-weight:600}
+.nav nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.nav nav a{color:var(--mut)} .nav nav a:hover{color:var(--txt)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140e;font-weight:800;padding:12px 26px;border-radius:14px;font-size:16px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{padding:90px 0 70px;text-align:center;background:radial-gradient(900px 420px at 50% -80px,rgba(79,140,255,.25),transparent),radial-gradient(700px 380px at 85% 10%,rgba(53,208,165,.18),transparent)}
+.hero h1{font-size:clamp(32px,6vw,58px);font-weight:900;line-height:1.35}
+.hero h1 b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:19px;max-width:720px;margin:18px auto 30px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.badges span{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;font-size:14px;color:var(--mut)}
+section{padding:70px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:680px;margin:10px auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.card h3 i{font-style:normal;color:var(--acc)}
+.card p{color:var(--mut);font-size:15px}
+.card ul{list-style:none;margin-top:12px}
+.card li{padding:4px 0;color:#cfdcf5;font-size:15px}
+.card li:before{content:"✓ ";color:var(--acc);font-weight:800}
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.demo .tag{display:inline-block;background:rgba(245,200,107,.15);color:var(--gold);border:1px solid rgba(245,200,107,.4);padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.demo h3{margin:10px 0 6px;font-size:20px}
+.demo p{color:var(--mut);font-size:15px}
+.phone{background:#0a1424;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;font-size:14px}
+.phone .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.phone .row:last-child{border:0}
+.phone .ok{color:var(--acc);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px}
+.step b{display:block;font-size:26px;color:var(--acc)}
+.step span{font-weight:800}
+.step p{color:var(--mut);font-size:13px}
+.toggle{display:flex;justify-content:center;gap:8px;margin-bottom:30px}
+.toggle button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:8px 22px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer}
+.toggle button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140e}
+.price{font-size:30px;font-weight:900;color:var(--acc)}
+.price small{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:8px 20px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#04140e}
+.check{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.check ul{list-style:none}
+.check li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.check li:last-child{border:0}
+.check li:before{content:"▸ ";color:var(--acc);font-weight:900}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.member b{display:block;font-size:17px}
+.member span{color:var(--acc);font-weight:700;font-size:14px}
+.member p{color:var(--mut);font-size:13px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--mut);margin-top:8px}
+form{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
+form .btn{width:100%;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+footer .logo{margin-bottom:8px}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#06281a;font-weight:900;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60}
+@media(max-width:640px){.nav nav{display:none}.hero{padding:60px 0 50px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">JAP<span>VIS</span><small>جابفيس — مواقع وتطبيقات للشركات</small></div>
+    <nav>
+      <a href="#services">خدماتنا</a><a href="#demos">نماذج</a><a href="#process">طريقة الشغل</a><a href="#packages">الباقات</a><a href="#team">الفريق</a><a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn" href="#start">ابدأ مشروعك</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>موقعك وتطبيقك…<br><b>يتسلّموا كاملين، من غير ما حاجة تنقص</b></h1>
+    <p>JAPVIS استوديو عربي بيبني مواقع ومتاجر وأنظمة حجز وتطبيقات للشركات في مصر والخليج. تصميم وتطوير ولوحة تحكم وربط دفع وواتساب وتدريب — تسليم واحد كامل، ومتخصص مسؤول عن كل لغة ومنصة.</p>
+    <div class="cta">
+      <a class="btn" href="#start">ابدأ مشروعك على واتساب</a>
+      <a class="btn ghost" href="#demos">شوف النماذج</a>
+    </div>
+    <div class="badges">
+      <span>تسليم كامل: تصميم + تطوير + إطلاق</span><span>متخصص لكل لغة</span><span>دفع ٥٠/٣٠/٢٠</span><span>الكود ملكك بعد السداد</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>خدماتنا — وكل خدمة بتستلم إيه بالظبط</h2>
+    <p class="sub">مفيش «هنشوف بعدين». كل خدمة مكتوب قدامها اللي هيوصلك في إيدك.</p>
+    <div class="grid">
+      <div class="card"><h3><i>◆</i> موقع شركة</h3><p>واجهة تبيع شركتك وتجيب عملاء.</p>
+        <ul><li>تصميم خاص بهويتك</li><li>صفحات خدمات وأعمال وتواصل</li><li>زر واتساب ونموذج طلبات</li><li>سرعة وSEO أساسي</li><li>تدريب على التعديل</li></ul></div>
+      <div class="card"><h3><i>◆</i> متجر إلكتروني</h3><p>بيع أونلاين من أول يوم.</p>
+        <ul><li>منتجات وسلة وطلبات</li><li>ربط دفع وشحن</li><li>لوحة تحكم للمنتجات والطلبات</li><li>إشعارات واتساب للعميل</li><li>تقارير مبيعات</li></ul></div>
+      <div class="card"><h3><i>◆</i> نظام حجز</h3><p>للعيادات والخدمات: حجز من غير مكالمات.</p>
+        <ul><li>مواعيد وخدمات وأسعار</li><li>تأكيد وتذكير واتساب</li><li>لوحة مواعيد يومية</li><li>تقارير حجوزات وإلغاءات</li></ul></div>
+      <div class="card"><h3><i>◆</i> تطبيق موبايل</h3><p>نسخة أولى قابلة للإطلاق والبيع.</p>
+        <ul><li>تصميم شاشات كامل</li><li>تطوير أندرويد وآيفون</li><li>لوحة تحكم وخادم</li><li>رفع على المتاجر بحسابك</li><li>إشعارات وتقارير</li></ul></div>
+      <div class="card"><h3><i>◆</i> لوحات وأنظمة داخلية</h3><p>بديل الإكسل اليدوي.</p>
+        <ul><li>مستخدمون وصلاحيات</li><li>تقارير جاهزة للقرار</li><li>ربط دفع وSMS وواتساب</li><li>ترحيل بياناتك القديمة</li></ul></div>
+      <div class="card"><h3><i>◆</i> صيانة وتطوير</h3><p>موقعك يفضل شغال وبيكبر.</p>
+        <ul><li>تحديثات ونسخ احتياطي</li><li>متابعة سرعة وأمان</li><li>تعديلات شهرية</li><li>تقرير حالة دوري</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="demos" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>نماذج توضيحية</h2>
+    <p class="sub">دي نماذج لشكل الشغل اللي بنسلّمه، مش عملاء حقيقيين.</p>
+    <div class="grid">
+      <div class="demo"><span class="tag">نموذج توضيحي</span><h3>حجز عيادة</h3><p>العميل يختار الخدمة والموعد، والتأكيد يوصله واتساب.</p>
+        <div class="phone"><div class="row"><span>تنظيف وتلميع</span><b>السبت ١٢:٠٠</b></div><div class="row"><span>الحالة</span><span class="ok">تم التأكيد ✓</span></div><div class="row"><span>التذكير</span><span>قبل الموعد بساعتين</span></div></div></div>
+      <div class="demo"><span class="tag">نموذج توضيحي</span><h3>متجر بسلة حية</h3><p>منتجات ودفع وشحن وإشعار طلب على واتساب.</p>
+        <div class="phone"><div class="row"><span>منتج × ٢</span><b>٤٢٠ ج.م</b></div><div class="row"><span>الشحن</span><b>٦٠ ج.م</b></div><div class="row"><span>الإجمالي</span><span class="ok">٤٨٠ ج.م</span></div></div></div>
+      <div class="demo"><span class="tag">نموذج توضيحي</span><h3>موقع شركة خدمات</h3><p>خدمات وأعمال ونموذج طلب عرض سعر.</p>
+        <div class="phone"><div class="row"><span>طلب عرض سعر</span><span class="ok">وصل ✓</span></div><div class="row"><span>الرد</span><span>خلال يوم عمل</span></div><div class="row"><span>المتابعة</span><span>واتساب</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>طريقة الشغل — ٦ بوابات، مفيش مفاجآت</h2>
+    <p class="sub">كل مرحلة بتتسلّم وبتعتمدها قبل ما نكمل اللي بعدها.</p>
+    <div class="steps">
+      <div class="step"><b>١</b><span>اكتشاف ونطاق</span><p>نفهم مشروعك ونكتبه ونوقّع النطاق</p></div>
+      <div class="step"><b>٢</b><span>تصميم</span><p>تشوف التصميم وتعتمده (جولتا تعديل)</p></div>
+      <div class="step"><b>٣</b><span>تطوير</span><p>بناء كامل مع رابط معاينة حي</p></div>
+      <div class="step"><b>٤</b><span>فحص جودة</span><p>موبايل وسرعة ونماذج وواتساب</p></div>
+      <div class="step"><b>٥</b><span>إطلاق وتدريب</span><p>نشر + فيديو تدريب + تقرير تسليم</p></div>
+      <div class="step"><b>٦</b><span>صيانة</span><p>دعم وتحديثات وتطوير مستمر</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>الباقات</h2>
+    <p class="sub">أسعار ابتدائية، والسعر النهائي بيتحدد بعد فهم النطاق. الدفع: ٥٠٪ بداية، ٣٠٪ اعتماد التصميم، ٢٠٪ الإطلاق.</p>
+    <div class="toggle">
+      <button id="egpBtn" class="on" onclick="setCur('egp')">مصر — جنيه</button>
+      <button id="sarBtn" onclick="setCur('sar')">الخليج — ريال</button>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>صفحة هبوط</h3><div class="price"><span data-egp="٧٬٥٠٠ ج.م" data-sar="٢٬٥٠٠ ر.س">٧٬٥٠٠ ج.م</span> <small>ابتداءً من</small></div><ul><li>صفحة واحدة بيعية</li><li>نموذج وواتساب</li><li>إطلاق سريع</li></ul></div>
+      <div class="card"><h3>موقع شركة</h3><div class="price"><span data-egp="١٨٬٠٠٠ ج.م" data-sar="٦٬٥٠٠ ر.س">١٨٬٠٠٠ ج.م</span> <small>ابتداءً من</small></div><ul><li>صفحات كاملة بهويتك</li><li>لوحة تعديل محتوى</li><li>SEO أساسي وتدريب</li></ul></div>
+      <div class="card"><h3>متجر أو نظام حجز</h3><div class="price"><span data-egp="٣٥٬٠٠٠ ج.م" data-sar="١٢٬٠٠٠ ر.س">٣٥٬٠٠٠ ج.م</span> <small>ابتداءً من</small></div><ul><li>دفع وشحن أو مواعيد</li><li>لوحة تحكم وتقارير</li><li>إشعارات واتساب</li></ul></div>
+      <div class="card"><h3>نظام ويب / لوحة</h3><div class="price"><span data-egp="٥٥٬٠٠٠ ج.م" data-sar="٢٠٬٠٠٠ ر.س">٥٥٬٠٠٠ ج.م</span> <small>ابتداءً من</small></div><ul><li>مستخدمون وصلاحيات</li><li>تقارير وربط أنظمة</li><li>ترحيل بيانات</li></ul></div>
+      <div class="card"><h3>تطبيق موبايل MVP</h3><div class="price"><span data-egp="٧٥٬٠٠٠ ج.م" data-sar="٣٠٬٠٠٠ ر.س">٧٥٬٠٠٠ ج.م</span> <small>ابتداءً من</small></div><ul><li>أندرويد وآيفون</li><li>خادم ولوحة تحكم</li><li>رفع على المتاجر</li></ul></div>
+      <div class="card"><h3>صيانة شهرية</h3><div class="price"><span data-egp="٢٬٥٠٠ ج.م" data-sar="٧٥٠ ر.س">٢٬٥٠٠ ج.م</span> <small>شهريًا من</small></div><ul><li>تحديثات ونسخ احتياطي</li><li>تعديلات ومتابعة</li><li>تقرير حالة</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="intake">
+  <div class="wrap">
+    <h2>هنحتاج منك إيه؟</h2>
+    <p class="sub">عشان نسلّمك كامل من أول مرة، دي قائمة الاستلام لكل نوع مشروع.</p>
+    <div class="tabs">
+      <button class="on" onclick="tab(this,'t-web')">موقع</button>
+      <button onclick="tab(this,'t-store')">متجر</button>
+      <button onclick="tab(this,'t-app')">تطبيق</button>
+      <button onclick="tab(this,'t-sys')">نظام داخلي</button>
+    </div>
+    <div class="check" id="t-web"><ul>
+      <li>الشعار وملفات الهوية (لو موجودة)</li><li>تعريف الشركة والخدمات والأسعار</li><li>النصوص والصور — أو نكتبها ونجهزها إحنا</li><li>الدومين والاستضافة باسمك، أو نسجّلهم لك</li><li>أرقام التواصل وروابط السوشيال</li><li>مواقع عاجباك كنموذج</li><li>بيانات الصفحات القانونية (سجل/بطاقة ضريبية/عنوان)</li></ul></div>
+    <div class="check" id="t-store" style="display:none"><ul>
+      <li>قائمة المنتجات والأسعار والصور</li><li>حساب بوابة الدفع (باسمك)</li><li>شركة الشحن ومناطق التوصيل</li><li>سياسات الاستبدال والاسترجاع</li><li>الشعار والهوية والدومين</li></ul></div>
+    <div class="check" id="t-app" style="display:none"><ul>
+      <li>فكرة التطبيق وقائمة الخصائص</li><li>أنواع المستخدمين (عميل/إدارة/مندوب…)</li><li>حسابات Apple وGoogle للمطورين باسمك</li><li>مستندات بوابة الدفع لو فيه بيع</li><li>المحتوى ونصوص صفحة المتجر</li></ul></div>
+    <div class="check" id="t-sys" style="display:none"><ul>
+      <li>طريقة شغلك الحالية (إكسل/يدوي)</li><li>المستخدمون والصلاحيات</li><li>التقارير اللي تحتاجها</li><li>ملفات البيانات القديمة للترحيل</li><li>أنظمة تانية عايز تربطها</li></ul></div>
+  </div>
+</section>
+
+<section id="team" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>فريق متخصص — كل لغة ليها صاحبها</h2>
+    <p class="sub">مش شخص واحد بيعمل كل حاجة. كل تخصص مسؤول عنه متخصص ومشرف بيراجع شغله.</p>
+    <div class="team">
+      <div class="member"><b>تصميم وتجربة</b><span>UI/UX</span><p>واجهات عربية سهلة وجميلة</p></div>
+      <div class="member"><b>واجهات ويب</b><span>React / Next.js</span><p>مواقع سريعة وحديثة</p></div>
+      <div class="member"><b>خلفيات</b><span>Node.js / Python</span><p>خوادم وواجهات برمجية</p></div>
+      <div class="member"><b>مواقع ومتاجر</b><span>PHP / WordPress</span><p>مواقع ومتاجر قابلة للإدارة</p></div>
+      <div class="member"><b>تطبيقات</b><span>Flutter / React Native</span><p>أندرويد وآيفون من كود واحد</p></div>
+      <div class="member"><b>متاجر جاهزة</b><span>Shopify / سلة / زد</span><p>إطلاق وتخصيص سريع</p></div>
+      <div class="member"><b>تكاملات</b><span>دفع / واتساب / خرائط</span><p>ربط كل الخدمات ببعضها</p></div>
+      <div class="member"><b>جودة وبحث</b><span>QA / SEO</span><p>فحص كامل قبل الإطلاق</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <div style="max-width:820px;margin:30px auto 0">
+      <details><summary>الموقع هيبقى ملكي؟</summary><p>أيوه. الدومين والاستضافة وحسابات المتاجر باسمك، والكود بيتنقل لك بالكامل بعد سداد قيمة المشروع.</p></details>
+      <details><summary>بتشتغلوا عن بُعد؟</summary><p>أيوه، كل الشغل أونلاين: اجتماعات ومعاينات وتسليم رقمي، من غير ما تحتاج تتحرك.</p></details>
+      <details><summary>الدفع إزاي؟</summary><p>٥٠٪ لبدء المشروع، ٣٠٪ عند اعتماد التصميم، ٢٠٪ عند الإطلاق. مفيش دفع كامل مقدمًا.</p></details>
+      <details><summary>لو احتجت تعديلات بعد الإطلاق؟</summary><p>فيه باقة صيانة شهرية تشمل تحديثات وتعديلات ومتابعة، أو تعديلات منفصلة بسعر متفق عليه قبل التنفيذ.</p></details>
+      <details><summary>بتضمنوا مبيعات؟</summary><p>بنضمن تسليم كامل شغال بسرعة وفحص جودة مكتوب. المبيعات بتعتمد على منتجك وسوقك وتسويقك، ومش بنبيع وعود مش في إيدنا.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>ابدأ مشروعك</h2>
+    <p class="sub">املأ البيانات وهنفتح لك واتساب برسالة جاهزة. الرد خلال يوم عمل.</p>
+    <form onsubmit="sendWA(event)">
+      <label>اسمك واسم الشركة</label>
+      <input id="f-name" required placeholder="مثال: أحمد — شركة النور">
+      <label>نوع المشروع</label>
+      <select id="f-type"><option>موقع شركة</option><option>متجر إلكتروني</option><option>نظام حجز</option><option>تطبيق موبايل</option><option>نظام داخلي / لوحة</option><option>صيانة وتطوير</option></select>
+      <label>بلدك</label>
+      <select id="f-country"><option>مصر</option><option>السعودية</option><option>الإمارات</option><option>الكويت</option><option>قطر</option><option>أخرى</option></select>
+      <label>احكي لنا عن مشروعك</label>
+      <textarea id="f-msg" rows="4" placeholder="عايز موقع لشركتي يعرض خدماتنا ويجيب طلبات على واتساب…"></textarea>
+      <button class="btn" type="submit">إرسال على واتساب</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">JAP<span>VIS</span></div>
+    <p>استوديو ويب وتطبيقات للشركات — مصر والخليج</p>
+    <p>واتساب: <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:800">+20 100 988 8012</a></p>
+    <p style="margin-top:10px;font-size:13px">© 2026 JAPVIS — كل الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%B9%20JAPVIS" target="_blank" rel="noopener">كلّمنا واتساب</a>
+
+<script>
+function setCur(c){
+  document.querySelectorAll('[data-egp]').forEach(function(el){el.textContent=el.dataset[c];});
+  document.getElementById('egpBtn').classList.toggle('on',c==='egp');
+  document.getElementById('sarBtn').classList.toggle('on',c==='sar');
+}
+function tab(btn,id){
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  ['t-web','t-store','t-app','t-sys'].forEach(function(x){document.getElementById(x).style.display=(x===id?'block':'none')});
+}
+function sendWA(e){
+  e.preventDefault();
+  var n=document.getElementById('f-name').value,t=document.getElementById('f-type').value,c=document.getElementById('f-country').value,m=document.getElementById('f-msg').value;
+  var txt='أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. '+m;
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
+}
+</script>
+</body>
+</html>

@@ -110,7 +110,7 @@ function confirmBooking(e){
   c.innerHTML='<h3 class="u-13076d">'+(LANG==='ar'?'تم الحجز بنجاح':'Booking confirmed')+'</h3><p class="u-d38315">'+(LANG==='ar'?'دي رسالة التأكيد اللي هتوصل للمريض على واتساب:':'This is the confirmation the patient receives on WhatsApp:')+'</p><div class="wa-preview"><div class="bubble">'+esc(waMsg).replace(/\n/g,'<br>')+'<small>'+sel.slot+' ✓✓</small></div></div><div class="u-69ac03"><button class="btn" data-action="sendWA">'+(LANG==='ar'?'عايز نظام حجز زي ده لعيادتي':'I want a booking system like this')+'</button></div>';
   c.classList.add('show');c.scrollIntoView({behavior:'smooth'});
   window._waMsg=waMsg;window._phone=ph;window._leadInfo=(LANG==='ar'?s.ar:s.en)+' — '+(LANG==='ar'?d.ar:d.en)+' — '+when+' — '+n+' / '+ph;
-  renderApp();
+  saveClinic();renderApp();
 }
 function sendWA(){if(!guardSend())return;var lead=(LANG==='ar')?('أهلًا JAPVIS، جرّبت نموذج حجز العيادة على موقعكم وعايز نظام حجز زي ده لعيادتي.\n(حجز تجريبي: '+(window._leadInfo||'')+')'):('Hello JAPVIS, I tried the clinic booking demo on your site and I want a booking system like this for my clinic.\n(Demo booking: '+(window._leadInfo||'')+')');window.open('https://wa.me/201009888012?text='+encodeURIComponent(lead),'_blank','noopener,noreferrer');}
 
@@ -176,7 +176,7 @@ function renderApp(){
     if(!sel.svc||!sel.doc||!sel.slot){sum.textContent=LANG==='ar'?'اختار الخدمة والدكتور والموعد الأول':'Please choose service, doctor and time first';sum.classList.add('app-book-warn');return;}
     var nameEl=document.getElementById('p-name');
     lastBooking={svc:sel.svc,doc:sel.doc,day:sel.day,slot:sel.slot,name:nameEl?nameEl.value:''};
-    appBooked=true;renderApp();
+    appBooked=true;saveClinic();renderApp();
   };
   body.appendChild(confirmBtn);
   if(appBooked&&lastBooking){
@@ -236,8 +236,14 @@ renderServices();renderDoctors();renderDays();renderSlots();renderSummary();rend
 function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
 
-function saveClinic(){try{localStorage.setItem('japvis-clinic-state',JSON.stringify({sel:sel}));}catch(e){}}
-function loadClinic(){try{var raw=localStorage.getItem('japvis-clinic-state');if(!raw)return;var st=JSON.parse(raw);if(st.sel)sel=st.sel;}catch(e){}}
-window.addEventListener('storage',function(e){if(e.key==='japvis-clinic-state'){loadClinic();renderServices();renderDoctors();renderDays();renderSlots();renderSummary();renderApp();}});
-loadClinic();
+function saveClinic(){try{var next=JSON.stringify({sel:sel,lastBooking:lastBooking,appBooked:appBooked});if(localStorage.getItem('japvis-clinic-state')!==next)localStorage.setItem('japvis-clinic-state',next);}catch(e){}}
+function loadClinic(){try{var raw=localStorage.getItem('japvis-clinic-state');if(!raw)return;var st=JSON.parse(raw);if(st.sel&&typeof st.sel==='object')sel={svc:st.sel.svc||null,doc:st.sel.doc||null,day:typeof st.sel.day==='number'?st.sel.day:0,slot:st.sel.slot||null};if(st.lastBooking&&typeof st.lastBooking==='object')lastBooking=st.lastBooking;appBooked=!!st.appBooked;}catch(e){}}
 var __rs=renderSummary;renderSummary=function(){__rs();saveClinic();};
+function syncClinicUI(){renderServices();renderDoctors();renderDays();renderSlots();renderSummary();markSteps();renderApp();}
+function reloadClinicState(){loadClinic();syncClinicUI();}
+window.__japvisSyncState=reloadClinicState;
+window.addEventListener('storage',function(e){if(e.key==='japvis-clinic-state')reloadClinicState();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reloadClinicState();});
+window.addEventListener('focus',reloadClinicState);
+window.addEventListener('pageshow',reloadClinicState);
+reloadClinicState();

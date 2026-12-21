@@ -272,8 +272,14 @@ renderDishes();renderCombos();renderCart();renderTracking();renderApp();
 function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
 
-function saveRest(){try{localStorage.setItem('japvis-restaurant-state',JSON.stringify({cartLines:cartLines}));}catch(e){}}
+function saveRest(){try{var next=JSON.stringify({cartLines:cartLines});if(localStorage.getItem('japvis-restaurant-state')!==next)localStorage.setItem('japvis-restaurant-state',next);}catch(e){}}
 function loadRest(){try{var raw=localStorage.getItem('japvis-restaurant-state');if(!raw)return;var st=JSON.parse(raw);if(Array.isArray(st.cartLines))cartLines=st.cartLines;}catch(e){}}
-window.addEventListener('storage',function(e){if(e.key==='japvis-restaurant-state'){loadRest();renderCart();}});
-loadRest();
 var __rc2=renderCart;renderCart=function(){__rc2();saveRest();};
+function syncRestUI(){renderCart();renderApp();}
+function reloadRestState(){loadRest();syncRestUI();}
+window.__japvisSyncState=reloadRestState;
+window.addEventListener('storage',function(e){if(e.key==='japvis-restaurant-state')reloadRestState();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reloadRestState();});
+window.addEventListener('focus',reloadRestState);
+window.addEventListener('pageshow',reloadRestState);
+reloadRestState();

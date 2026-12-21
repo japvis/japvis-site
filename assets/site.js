@@ -5,7 +5,7 @@ document.addEventListener('submit',function(e){var f=e.target.closest('[data-sub
 window.toggleMenu=function(btn){var n=document.getElementById('siteNav');if(!n)return;var open=n.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','sgmodal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('show');});var d=document.getElementById('drawer');if(d&&d.classList.contains('show')){d.classList.remove('show');d.setAttribute('inert','');}}});
 var v=document.getElementById('introVideo');
-if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+/* Video plays only on explicit user action (no autoplay data cost). */
 })();
 
 // Phase 2: apply dynamic backgrounds declared via data-bg (CSP-safe CSSOM, no inline style attrs)
@@ -56,7 +56,9 @@ if('MutationObserver' in window){new MutationObserver(function(muts){muts.forEac
   }
   window.setDemoView=function(view,moveFocus){
     var run=function(){applyView(view,moveFocus);};
-    if(document.startViewTransition&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(run);}else{run();}
+    try{
+      if(document.startViewTransition&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(run);}else{run();}
+    }catch(e){run();}
   };
   tabs.forEach(function(tab){
     tab.addEventListener('click',function(){window.setDemoView(tab.getAttribute('data-view-target'),false);});
@@ -92,3 +94,10 @@ if('MutationObserver' in window){new MutationObserver(function(muts){muts.forEac
     applyView(params.get('view')||'web',false);
   }
 })();
+
+document.addEventListener('DOMContentLoaded',function(){
+  var sb=document.querySelector('.salesbar');
+  if(sb){document.body.classList.add('has-salesbar');
+    if(document.body.classList.contains('is-embed')){sb.querySelectorAll('a').forEach(function(a){a.target='_top';});}
+  }
+});

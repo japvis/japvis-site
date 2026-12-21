@@ -56,9 +56,17 @@ h2:before{content:counter(sec,decimal-leading-zero) " / ";color:var(--acc);font-
 .sale{position:absolute;top:0;inset-inline-start:0;background:var(--dark);color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:5px 12px;border-radius:0}
 .modal{position:fixed;inset:0;background:rgba(20,19,16,.6);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
 .modal.show{display:flex}
-.mbox{background:#fff;border-radius:0;border:2px solid var(--line);max-width:640px;width:100%;overflow:hidden;max-height:92vh;overflow-y:auto}
-.mbox .mart{height:260px}
-.mbox .mbody{padding:26px}
+.mbox{background:#fff;border-radius:0;border:2px solid var(--line);max-width:640px;width:100%;max-height:min(92dvh,780px);display:flex;flex-direction:column;overflow:hidden}
+.mbox .mart{position:relative;overflow:hidden;height:clamp(170px,30dvh,280px);flex:none}
+.mbox .mart .pimg{object-position:center 28%}
+.mbox .mbody{padding:22px 22px 0;overflow-y:auto;min-height:0}
+#sgmodal .mbox{display:block;overflow-y:auto}
+#sgmodal .mbody{overflow:visible;padding-bottom:22px}
+#modal .u-5419cb{position:sticky;bottom:0;background:#fff;padding:12px 0 18px;margin-top:14px}
+.sizes button{min-height:44px}
+@media(min-width:760px){#modal .mbox{flex-direction:row;max-width:880px}#modal .mart{width:44%;height:auto;min-height:460px}#modal .mbody{flex:1}}
+@media(max-width:640px){#modal .mart{height:clamp(150px,24dvh,220px)}.mbox .mbody{padding:16px 18px 0}.mlabel{margin:10px 0 6px}#modal .u-9e3c4c{margin-top:10px;padding:10px 14px}.mqty-row{margin-top:12px}.sizes{margin:8px 0}}
+@media(max-height:700px){.modal{padding:10px}#modal .mart{height:64px}#modal .mbody{padding-top:10px}#modal h3{font-size:20px}#modal .u-9e3c4c{padding:6px 12px;font-size:12px;margin-top:8px}.mlabel{margin:7px 0 4px}.sizes{margin:4px 0}.mqty-row{margin-top:8px}.swatch{padding:6px 12px}#modal .u-5419cb{padding:8px 0 10px;margin-top:10px}}
 .sizes{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 .sizes button{border:1px solid var(--line);background:#fff;border-radius:0;padding:8px 18px;font-family:inherit;font-weight:900;cursor:pointer}
 .sizes button.on{background:var(--dark);color:#fff}

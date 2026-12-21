@@ -69,7 +69,7 @@ function syncWishUI(){
 }
 function toggleWish(id){
   if(wishlist[id])delete wishlist[id];else wishlist[id]=1;
-  renderProducts();renderRails();renderApp();syncWishUI();
+  renderProducts();renderRails();renderApp();syncWishUI();saveFashion();
 }
 function toggleWishModal(){if(modalId)toggleWish(modalId);}
 function toggleWishOnly(btn){
@@ -258,8 +258,14 @@ renderProducts();renderRails();renderCart();renderApp();syncWishUI();
 function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
 
-function saveFashion(){try{localStorage.setItem('japvis-fashion-state',JSON.stringify({cart:cart,wishlist:wishlist}));}catch(e){}}
+function saveFashion(){try{var next=JSON.stringify({cart:cart,wishlist:wishlist});if(localStorage.getItem('japvis-fashion-state')!==next)localStorage.setItem('japvis-fashion-state',next);}catch(e){}}
 function loadFashion(){try{var raw=localStorage.getItem('japvis-fashion-state');if(!raw)return;var st=JSON.parse(raw);if(Array.isArray(st.cart))cart=st.cart;if(st.wishlist)wishlist=st.wishlist;}catch(e){}}
-window.addEventListener('storage',function(e){if(e.key==='japvis-fashion-state'){loadFashion();renderCart();renderProducts();renderRails();}});
-loadFashion();
 var __rc=renderCart;renderCart=function(){__rc();saveFashion();};
+function syncFashionUI(){renderCart();renderProducts();renderRails();renderApp();syncWishUI();}
+function reloadFashionState(){loadFashion();syncFashionUI();}
+window.__japvisSyncState=reloadFashionState;
+window.addEventListener('storage',function(e){if(e.key==='japvis-fashion-state')reloadFashionState();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)reloadFashionState();});
+window.addEventListener('focus',reloadFashionState);
+window.addEventListener('pageshow',reloadFashionState);
+reloadFashionState();

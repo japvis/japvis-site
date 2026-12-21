@@ -32,12 +32,16 @@ if('MutationObserver' in window){new MutationObserver(function(muts){muts.forEac
       if(w.LANG&&w.LANG!==currentLang()&&typeof w.toggleLang==='function')w.toggleLang();
     }catch(e){}
   }
+  function syncFrameState(){
+    if(!frame||!frame.contentWindow)return;
+    try{var w=frame.contentWindow;if(typeof w.__japvisSyncState==='function')w.__japvisSyncState();}catch(e){}
+  }
   function ensureFrame(){
-    if(!frame||frame.getAttribute('src')){syncFrameLang();return;}
+    if(!frame||frame.getAttribute('src')){syncFrameLang();syncFrameState();return;}
     var src=frame.getAttribute('data-src');if(!src)return;
     frame.setAttribute('src',src+(currentLang()==='en'?'&lang=en':''));
   }
-  if(frame)frame.addEventListener('load',syncFrameLang);
+  if(frame)frame.addEventListener('load',function(){syncFrameLang();syncFrameState();});
   function applyView(view,moveFocus){
     if(['web','mobile','app'].indexOf(view)<0)view='web';
     document.body.setAttribute('data-view',view);
@@ -48,6 +52,7 @@ if('MutationObserver' in window){new MutationObserver(function(muts){muts.forEac
       if(on&&moveFocus)tab.focus();
     });
     panels.forEach(function(panel){panel.hidden=panel.getAttribute('data-view-panel')!==view;});
+    if(typeof window.__japvisSyncState==='function')window.__japvisSyncState();
     if(view==='mobile')ensureFrame();
     if(!isEmbed&&window.history&&history.replaceState){
       var url=new URL(window.location.href);url.searchParams.set('view',view);history.replaceState(null,'',url.pathname+url.search+url.hash);

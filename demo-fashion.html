@@ -81,6 +81,25 @@ form .btn{width:100%;margin-top:20px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .confirm{display:none;max-width:620px;margin:20px auto 0;background:#e9f7f1;border:1px solid #35d0a5;border-radius:16px;padding:20px;text-align:center}
 .confirm.show{display:block}
+.qrwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:center;max-width:980px;margin:0 auto}
+.windowcard{background:linear-gradient(165deg,#221c14,#3a2d1d);color:#fdf6ea;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 26px 50px rgba(34,28,20,.3);position:relative}
+.windowcard:before{content:"";position:absolute;inset:10px;border:2px dashed rgba(253,246,234,.3);border-radius:16px;pointer-events:none}
+.windowcard .wlogo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:2px}
+.windowcard img{width:190px;height:190px;background:#fff;padding:10px;border-radius:16px;margin:16px auto 12px;display:block}
+.windowcard .scan{font-weight:900;font-size:18px}
+.windowcard .scan2{color:#d8c9ae;font-size:14px}
+.smartbullets{list-style:none}
+.smartbullets li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.smartbullets b{display:block;color:var(--acc2);font-size:17px;margin-bottom:4px}
+.smartbullets p{color:var(--mut);font-size:14px}
+.sgtable{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.sgtable th,.sgtable td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.sgtable th{background:var(--bg2);font-weight:900}
+.sgtable tr.hl td{background:#f7e8dd;font-weight:900}
+.sgcalc{display:flex;gap:10px;align-items:flex-end;margin-top:16px;flex-wrap:wrap}
+.sgcalc .fld{flex:1;min-width:120px}
+.sgresult{background:#e9f7f1;border:1px solid #35d0a5;border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:900;display:none}
+.sgresult.show{display:block}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
 .feat b{display:block;font-size:17px;margin-bottom:6px;color:var(--acc2)}
@@ -129,6 +148,26 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
   </div>
 </section>
 
+<section id="smart">
+  <div class="wrap">
+    <h2 data-ar="متجر ذكي يبيع حتى والمحل مقفول" data-en="A smart store that sells even when the shop is closed">متجر ذكي يبيع حتى والمحل مقفول</h2>
+    <p class="sub" data-ar="كود QR على واجهة المحل يفتح الكتالوج كله في أي وقت — والعميل يطلب واتساب ويوصله تنبيه أول ما مقاسه يرجع." data-en="A QR code on the shop window opens the full catalog anytime — customers order on WhatsApp and get alerted the moment their size is back.">كود QR على واجهة المحل يفتح الكتالوج كله في أي وقت — والعميل يطلب واتساب ويوصله تنبيه أول ما مقاسه يرجع.</p>
+    <div class="qrwrap">
+      <div class="windowcard">
+        <div class="wlogo">AL ANAQA</div>
+        <img src="qr-fashion-store.png" alt="QR code — fashion store catalog">
+        <div class="scan" data-ar="امسح وشوف الكتالوج" data-en="Scan for the catalog">امسح وشوف الكتالوج</div>
+        <div class="scan2" data-ar="ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي" data-en="Printable shop-window sticker — try scanning it with your phone now">ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي</div>
+      </div>
+      <ul class="smartbullets">
+        <li><b data-ar="كتالوج واتساب" data-en="WhatsApp catalog">كتالوج واتساب</b><p data-ar="منتجاتك كلها في كتالوج واتساب مرتب بالصور والأسعار، والعميل يطلب من المحادثة على طول." data-en="Your full range in a tidy WhatsApp catalog with photos and prices — customers order right from the chat.">منتجاتك كلها في كتالوج واتساب مرتب بالصور والأسعار، والعميل يطلب من المحادثة على طول.</p></li>
+        <li><b data-ar="دليل مقاسات تفاعلي" data-en="Interactive size guide">دليل مقاسات تفاعلي</b><p data-ar="العميل يدخل مقاساته والنظام يقترح المقاس الصح — مرتجعات أقل ورضا أعلى. جرّبه من زر «دليل المقاسات» في أي منتج." data-en="Customers enter their measurements and get the right size suggested — fewer returns, happier buyers. Try it from the Size Guide button on any product.">العميل يدخل مقاساته والنظام يقترح المقاس الصح — مرتجعات أقل ورضا أعلى. جرّبه من زر «دليل المقاسات» في أي منتج.</p></li>
+        <li><b data-ar="تنبيه رجوع المقاس" data-en="Back-in-stock alerts">تنبيه رجوع المقاس</b><p data-ar="لو المقاس خلص، العميل يسجل رقمه ويوصله تنبيه واتساب أول ما يرجع للمخزون — مبيعة ما بتضيعش." data-en="If a size sells out, customers leave their number and get a WhatsApp alert the moment it is back — no lost sale.">لو المقاس خلص، العميل يسجل رقمه ويوصله تنبيه واتساب أول ما يرجع للمخزون — مبيعة ما بتضيعش.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section style="background:var(--bg2)">
   <div class="wrap">
     <h2 data-ar="تسوق بثقة" data-en="Shop with confidence">تسوق بثقة</h2>
@@ -173,9 +212,38 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
       <div style="margin-top:10px"><span class="price" id="mprice"></span><span class="old" id="mold"></span></div>
       <label style="margin-top:16px" data-ar="المقاس" data-en="Size">المقاس</label>
       <div class="sizes" id="msizes"></div>
+      <button class="btn ghost" style="margin-top:6px" onclick="openSizeGuide()" data-ar="📐 دليل المقاسات — مقاسك الصح في ثواني" data-en="📐 Size guide — your right size in seconds">📐 دليل المقاسات — مقاسك الصح في ثواني</button>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <button class="btn" onclick="addFromModal()" data-ar="ضيف للسلة" data-en="Add to cart">ضيف للسلة</button>
         <button class="btn ghost" onclick="closeModal()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="sgmodal" onclick="if(event.target===this)closeSizeGuide()">
+  <div class="mbox">
+    <div class="mbody">
+      <h3 style="font-size:23px" data-ar="دليل المقاسات التفاعلي" data-en="Interactive size guide">دليل المقاسات التفاعلي</h3>
+      <p style="color:var(--mut)" data-ar="دخّل مقاساتك بالسنتيمتر وهنقولك المقاس المناسب، وهنظلّله لك في الجدول." data-en="Enter your measurements in centimetres and we will suggest your size and highlight it in the table.">دخّل مقاساتك بالسنتيمتر وهنقولك المقاس المناسب، وهنظلّله لك في الجدول.</p>
+      <div class="sgcalc">
+        <div class="fld"><label data-ar="الصدر (سم)" data-en="Chest (cm)">الصدر (سم)</label><input id="sg-chest" type="number" min="60" max="160" placeholder="96"></div>
+        <div class="fld"><label data-ar="الوسط (سم)" data-en="Waist (cm)">الوسط (سم)</label><input id="sg-waist" type="number" min="50" max="160" placeholder="80"></div>
+        <button class="btn" onclick="calcSize()" data-ar="احسب مقاسي" data-en="Find my size">احسب مقاسي</button>
+      </div>
+      <div class="sgresult" id="sgresult"></div>
+      <table class="sgtable">
+        <tr><th data-ar="المقاس" data-en="Size">المقاس</th><th data-ar="الصدر (سم)" data-en="Chest (cm)">الصدر (سم)</th><th data-ar="الوسط (سم)" data-en="Waist (cm)">الوسط (سم)</th><th data-ar="الطول (سم)" data-en="Length (cm)">الطول (سم)</th></tr>
+        <tr id="sg-S"><td>S</td><td>86–91</td><td>71–76</td><td>66</td></tr>
+        <tr id="sg-M"><td>M</td><td>92–97</td><td>77–82</td><td>69</td></tr>
+        <tr id="sg-L"><td>L</td><td>98–104</td><td>83–89</td><td>72</td></tr>
+        <tr id="sg-XL"><td>XL</td><td>105–112</td><td>90–97</td><td>74</td></tr>
+        <tr id="sg-XXL"><td>XXL</td><td>113–120</td><td>98–106</td><td>76</td></tr>
+      </table>
+      <p style="color:var(--mut);font-size:13px;margin-top:12px" data-ar="بين مقاسين؟ اختار الأكبر لراحة أكتر. ولو مقاسك خلص، سجّل رقمك وهنبعتلك تنبيه واتساب أول ما يرجع." data-en="Between sizes? Go one up for comfort. If your size is sold out, leave your number and we will WhatsApp you when it is back.">بين مقاسين؟ اختار الأكبر لراحة أكتر. ولو مقاسك خلص، سجّل رقمك وهنبعتلك تنبيه واتساب أول ما يرجع.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn dark" onclick="applySize()" data-ar="استخدم المقاس المقترح" data-en="Use suggested size">استخدم المقاس المقترح</button>
+        <button class="btn ghost" onclick="closeSizeGuide()" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
     </div>
   </div>
@@ -280,6 +348,42 @@ function checkout(e){
   c.classList.add('show');
   var txt=orderText(n)+'\n'+(LANG==='ar'?'الموبايل: ':'Mobile: ')+ph+'\n'+(LANG==='ar'?'المدينة: ':'City: ')+ci+'\n'+(LANG==='ar'?'العنوان: ':'Address: ')+ad+'\n'+(LANG==='ar'?'الدفع: ':'Payment: ')+pay;
   setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');},700);
+}
+var SIZES=[{s:'S',cMin:86,cMax:91,wMin:71,wMax:76},{s:'M',cMin:92,cMax:97,wMin:77,wMax:82},{s:'L',cMin:98,cMax:104,wMin:83,wMax:89},{s:'XL',cMin:105,cMax:112,wMin:90,wMax:97},{s:'XXL',cMin:113,cMax:120,wMin:98,wMax:106}];
+var suggestedSize=null;
+function openSizeGuide(){document.getElementById('sgmodal').classList.add('show');}
+function closeSizeGuide(){document.getElementById('sgmodal').classList.remove('show');}
+function calcSize(){
+  var chest=parseFloat(document.getElementById('sg-chest').value);
+  var waist=parseFloat(document.getElementById('sg-waist').value);
+  var res=document.getElementById('sgresult');
+  document.querySelectorAll('.sgtable tr.hl').forEach(function(r){r.classList.remove('hl')});
+  if(!chest&&!waist){res.textContent=(LANG==='ar'?'دخّل مقاس الصدر أو الوسط على الأقل':'Enter at least your chest or waist');res.classList.add('show');return;}
+  var pick=null;
+  for(var i=0;i<SIZES.length;i++){
+    var z=SIZES[i];
+    var cOk=!chest||chest<=z.cMax;
+    var wOk=!waist||waist<=z.wMax;
+    if(cOk&&wOk){pick=z;break;}
+  }
+  if(!pick)pick=SIZES[SIZES.length-1];
+  suggestedSize=pick.s;
+  var row=document.getElementById('sg-'+pick.s);if(row)row.classList.add('hl');
+  res.textContent=(LANG==='ar'?('مقاسك المقترح: '+pick.s+' — ظلّلناه لك في الجدول. اضغط «استخدم المقاس المقترح» وهيتظبط في المنتج.'):('Your suggested size: '+pick.s+' — highlighted in the table. Tap “Use suggested size” to apply it to the product.'));
+  res.classList.add('show');
+}
+function applySize(){
+  if(!suggestedSize){calcSize();}
+  if(!suggestedSize)return;
+  closeSizeGuide();
+  var sz=document.getElementById('msizes');
+  var btns=sz.querySelectorAll('button');var found=false;
+  btns.forEach(function(b){if(b.textContent===suggestedSize){b.click();found=true;}});
+  if(!found&&btns.length){
+    var names=['S','M','L','XL','XXL'];var want=names.indexOf(suggestedSize);var best=null,bestD=99;
+    btns.forEach(function(b){var d=Math.abs(names.indexOf(b.textContent)-want);if(d<bestD){bestD=d;best=b;}});
+    if(best)best.click();
+  }
 }
 function applyLang(l){
   LANG=l;var root=document.getElementById('root');root.lang=l;root.dir=(l==='ar'?'rtl':'ltr');

@@ -67,6 +67,18 @@ form .btn{width:100%;margin-top:20px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .confirm{display:none;max-width:640px;margin:20px auto 0;background:rgba(53,208,165,.1);border:1px solid var(--acc);border-radius:16px;padding:20px;text-align:center}
 .confirm.show{display:block}
+.tablehint{display:flex;align-items:center;gap:10px;justify-content:center;background:rgba(232,182,76,.1);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;max-width:640px;margin:0 auto 28px;font-weight:800;color:var(--gold);text-align:center}
+.qrwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:center;max-width:980px;margin:0 auto}
+.tent{background:linear-gradient(165deg,#fdf6ea,#f3e3bd);color:#1a1002;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 26px 50px rgba(0,0,0,.5);position:relative}
+.tent:before{content:"";position:absolute;inset:10px;border:2px dashed rgba(138,100,36,.45);border-radius:16px;pointer-events:none}
+.tent .tlogo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#8a6424}
+.tent img{width:190px;height:190px;background:#fff;padding:10px;border-radius:16px;margin:16px auto 12px;display:block}
+.tent .scan{font-weight:900;font-size:18px}
+.tent .scan2{color:#6b5322;font-size:14px}
+.smartbullets{list-style:none}
+.smartbullets li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.smartbullets b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.smartbullets p{color:var(--mut);font-size:14px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
 .feat b{display:block;font-size:17px;margin-bottom:6px;color:var(--gold)}
@@ -108,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
   <div class="wrap">
     <h2 data-ar="القائمة" data-en="The Menu">القائمة</h2>
     <p class="sub" data-ar="اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد." data-en="Pick a category, add dishes, send your order on WhatsApp. Try it — the cart really works.">اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد.</p>
+    <div class="tablehint"><span data-ar="📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر." data-en="📱 Order from your table: scan the QR code on your table, browse the menu and order from your phone — no need to call the waiter.">📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر.</span></div>
     <div class="cats">
       <button class="on" onclick="filterCat(this,'all')" data-ar="الكل" data-en="All">الكل</button>
       <button onclick="filterCat(this,'starters')" data-ar="مقبلات" data-en="Starters">مقبلات</button>
@@ -122,6 +135,26 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
         <b id="carttotal" style="font-size:20px;color:var(--gold)"></b>
         <button class="btn" onclick="sendOrder()" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="qrmenu">
+  <div class="wrap">
+    <h2 data-ar="منيو QR ذكي على كل ترابيزة" data-en="A smart QR menu on every table">منيو QR ذكي على كل ترابيزة</h2>
+    <p class="sub" data-ar="كود واحد على الترابيزة يفتح المنيو كله: صور وأسعار وطلب فوري — وتحديث الأسعار بيتم من لوحة التحكم من غير طباعة جديدة." data-en="One code on the table opens the full menu: photos, prices and instant ordering — price updates happen from the dashboard, no reprinting.">كود واحد على الترابيزة يفتح المنيو كله: صور وأسعار وطلب فوري — وتحديث الأسعار بيتم من لوحة التحكم من غير طباعة جديدة.</p>
+    <div class="qrwrap">
+      <div class="tent">
+        <div class="tlogo">Al Thawq</div>
+        <img src="qr-restaurant-menu.png" alt="QR code — restaurant menu">
+        <div class="scan" data-ar="امسح الكود وشوف المنيو واطلب من موبايلك" data-en="Scan for the menu & order from your phone">امسح الكود وشوف المنيو واطلب من موبايلك</div>
+        <div class="scan2" data-ar="حامل ترابيزة قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي" data-en="Printable table tent — try scanning it with your phone now">حامل ترابيزة قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي</div>
+      </div>
+      <ul class="smartbullets">
+        <li><b data-ar="اطلب من الترابيزة" data-en="Order from the table">اطلب من الترابيزة</b><p data-ar="الضيف يمسح الكود، يختار أطباقه، والطلب يوصل برقم الترابيزة — من غير انتظار الويتر." data-en="Guests scan, pick their dishes, and the order arrives with the table number — no waiting for a waiter.">الضيف يمسح الكود، يختار أطباقه، والطلب يوصل برقم الترابيزة — من غير انتظار الويتر.</p></li>
+        <li><b data-ar="تنبيهات مطبخ على واتساب" data-en="WhatsApp kitchen alerts">تنبيهات مطبخ على واتساب</b><p data-ar="كل طلب جديد بيتبعت للمطبخ واتساب فورًا بتفاصيله، والتأكيد بيرجع للضيف في ثواني." data-en="Every new order hits the kitchen on WhatsApp instantly with full details, and the guest gets confirmation in seconds.">كل طلب جديد بيتبعت للمطبخ واتساب فورًا بتفاصيله، والتأكيد بيرجع للضيف في ثواني.</p></li>
+        <li><b data-ar="نقاط ولاء" data-en="Loyalty points">نقاط ولاء</b><p data-ar="كل طلب بيجمع نقاط برقم الموبايل، والضيف يستبدلها بخصم أو طبق مجاني — فيرجع تاني." data-en="Every order earns points on the guest's phone number, redeemable for discounts or a free dish — so they come back.">كل طلب بيجمع نقاط برقم الموبايل، والضيف يستبدلها بخصم أو طبق مجاني — فيرجع تاني.</p></li>
+      </ul>
     </div>
   </div>
 </section>

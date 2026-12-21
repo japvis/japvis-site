@@ -18,7 +18,7 @@
 <meta name="description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/restaurant.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -40,7 +40,8 @@
 <main id="main">
 
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
     <span class="kicker" data-ar="مطعم الذوق — تجربة طعام فاخرة" data-en="Al Thawq — a fine dining experience">مطعم الذوق — تجربة طعام فاخرة</span>
     <h1><span data-ar="نكهات تُروى…" data-en="Flavours that tell">نكهات تُروى…</span><br><b data-ar="وطاولة تنتظرك" data-en="a story, a table awaits">وطاولة تنتظرك</b></h1>
     <p data-ar="اطلب من القائمة، احجز طاولتك، وكل ده من موبايلك — والتأكيد يوصلك واتساب فورًا." data-en="Order from the menu, reserve your table, all from your phone — confirmation lands on WhatsApp instantly.">اطلب من القائمة، احجز طاولتك، وكل ده من موبايلك — والتأكيد يوصلك واتساب فورًا.</p>
@@ -48,7 +49,8 @@
       <a class="btn" href="#menu" data-ar="شوف القائمة واطلب" data-en="See menu & order">شوف القائمة واطلب</a>
       <a class="btn ghost" href="#reserve" data-ar="احجز طاولة" data-en="Reserve a table">احجز طاولة</a>
     </div>
-    <div class="plate"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
+    </div>
+    <div class="plate" aria-hidden="true"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
   </div>
 </div>
 

@@ -18,7 +18,7 @@
 <meta name="description" content="JAPVIS demo: clinic booking system with services, doctor picker, time slots and WhatsApp reminders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/clinic.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -40,12 +40,23 @@
 <main id="main">
 
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
     <span class="kicker" data-ar="عيادة النور — طب أسنان وتجميل" data-en="Al Noor Clinic — Dental & Aesthetics">عيادة النور — طب أسنان وتجميل</span>
     <h1><span data-ar="ابتسامتك تبدأ" data-en="Your smile starts">ابتسامتك تبدأ</span><br><b data-ar="بحجز في دقيقة" data-en="with a one-minute booking">بحجز في دقيقة</b></h1>
     <p data-ar="اختار الخدمة والدكتور والموعد المناسب — والتأكيد والتذكير بيوصلوك واتساب تلقائيًا." data-en="Choose your service, doctor and time — confirmation and reminders arrive on WhatsApp automatically.">اختار الخدمة والدكتور والموعد المناسب — والتأكيد والتذكير بيوصلوك واتساب تلقائيًا.</p>
     <a class="btn" href="#book" data-ar="احجز موعدك الآن" data-en="Book your visit now">احجز موعدك الآن</a>
-    <svg class="pulse" viewBox="0 0 520 64" fill="none"><path d="M0 32 H120 L150 10 L185 54 L215 32 H320 L350 14 L380 50 L405 32 H520" stroke="#0e9f8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <aside class="hero-card">
+      <div class="hc-top"><b data-ar="أقرب موعد متاح" data-en="Next available slot">أقرب موعد متاح</b><span class="hc-live" data-ar="مواعيد حقيقية" data-en="Real availability">مواعيد حقيقية</span></div>
+      <div class="hc-slot"><span data-ar="اليوم" data-en="Today">اليوم</span><b>17:00</b></div>
+      <div class="hc-chips">
+        <span data-ar="تأكيد واتساب فوري" data-en="Instant WhatsApp confirmation">تأكيد واتساب فوري</span>
+        <span data-ar="تذكير قبل الموعد" data-en="Reminder before your visit">تذكير قبل الموعد</span>
+        <span data-ar="من غير مكالمات" data-en="No phone calls">من غير مكالمات</span>
+      </div>
+      <svg class="pulse" viewBox="0 0 520 64" fill="none" aria-hidden="true"><path d="M0 32 H120 L150 10 L185 54 L215 32 H320 L350 14 L380 50 L405 32 H520" stroke="#0e9f8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </aside>
   </div>
 </div>
 

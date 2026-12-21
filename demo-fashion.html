@@ -32,13 +32,17 @@
     </a>
     <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
     <div class="u-e0e9ec">
-      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
+      <button class="wishbtn" data-action="toggleWishOnly" id="wishBtn" aria-pressed="false"><span data-ar="المفضلة" data-en="Wishlist">المفضلة</span> (<span id="wishcount" aria-live="polite">0</span>)</button>
       <button class="cartbtn" data-action="openCart"><span data-ar="السلة" data-en="Cart">السلة</span> (<span id="cartcount" aria-live="polite">0</span>)</button>
     </div>
   </div>
 </header>
 <main id="main">
+<section class="viewbar" aria-label="طريقة عرض المتجر / Store view"><div class="wrap viewbar-in"><div class="viewbar-copy"><b data-ar="شوف المتجر بثلاث طرق" data-en="See the store three ways">شوف المتجر بثلاث طرق</b><span data-ar="ويب، موبايل، وتطبيق — نفس المتجر، ثلاث تجارب" data-en="Web, mobile and app — one store, three experiences">ويب، موبايل، وتطبيق — نفس المتجر، ثلاث تجارب</span></div><div class="viewtabs" role="tablist" aria-label="طريقة العرض / View"><button role="tab" id="viewtab-web" aria-selected="true" aria-controls="view-web" data-view-target="web" data-ar="نسخة الويب" data-en="Web">نسخة الويب</button><button role="tab" id="viewtab-mobile" aria-selected="false" tabindex="-1" aria-controls="view-mobile" data-view-target="mobile" data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</button><button role="tab" id="viewtab-app" aria-selected="false" tabindex="-1" aria-controls="view-app" data-view-target="app" data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</button></div></div></section>
+
+<div class="view-panel" id="view-web" role="tabpanel" aria-labelledby="viewtab-web" data-view-panel="web">
 
 <div class="hero">
   <div class="wrap">
@@ -46,18 +50,37 @@
     <h1><span data-ar="أناقتك تبدأ" data-en="Your elegance begins">أناقتك تبدأ</span><br><b data-ar="بضغطة واحدة" data-en="with one tap">بضغطة واحدة</b></h1>
     <p data-ar="تصفح، اختار مقاسك، واطلب — الدفع عند الاستلام أو أونلاين، والتأكيد يوصلك واتساب." data-en="Browse, pick your size, order — cash on delivery or online, confirmation on WhatsApp.">تصفح، اختار مقاسك، واطلب — الدفع عند الاستلام أو أونلاين، والتأكيد يوصلك واتساب.</p>
     <a class="btn" href="#shop" data-ar="تسوق الآن" data-en="Shop now">تسوق الآن</a>
-    <div class="lookstrip" aria-hidden="true">
-      <div class="lb lb1"><span data-ar="فساتين" data-en="DRESSES">فساتين</span></div>
-      <div class="lb lb2"><span data-ar="رجالي" data-en="MEN">رجالي</span></div>
-      <div class="lb lb3"><span data-ar="جلد طبيعي" data-en="LEATHER">جلد طبيعي</span></div>
+    <div class="campaign" role="group" aria-label="حملات الموسم / Season campaigns">
+      <button class="camp camp-w" data-action="jumpCat" data-arg0="women"><span class="camp-tag" data-ar="حملة الموسم" data-en="THE CAMPAIGN">حملة الموسم</span><span class="camp-name" data-ar="نسائي" data-en="WOMEN">نسائي</span><span class="camp-cta" data-ar="تسوقي التشكيلة ←" data-en="Shop the edit →">تسوقي التشكيلة ←</span></button>
+      <button class="camp camp-m" data-action="jumpCat" data-arg0="men"><span class="camp-tag" data-ar="قصّات عصرية" data-en="MODERN CUTS">قصّات عصرية</span><span class="camp-name" data-ar="رجالي" data-en="MEN">رجالي</span><span class="camp-cta" data-ar="تسوق التشكيلة ←" data-en="Shop the edit →">تسوق التشكيلة ←</span></button>
+      <button class="camp camp-a" data-action="jumpCat" data-arg0="acc"><span class="camp-tag" data-ar="جلد طبيعي" data-en="GENUINE LEATHER">جلد طبيعي</span><span class="camp-name" data-ar="إكسسوارات" data-en="ACCESSORIES">إكسسوارات</span><span class="camp-cta" data-ar="اكتشف القطع ←" data-en="Discover the pieces →">اكتشف القطع ←</span></button>
     </div>
   </div>
 </div>
 
+<section id="rails">
+  <div class="wrap">
+    <h2 data-ar="مختارات المحررين" data-en="The Editor's Edit">مختارات المحررين</h2>
+    <p class="sub" data-ar="ريلز أفقية سريعة زي متاجر البراندات العالمية — اسحب يمين وشمال، وحط قلب على اللي يعجبك." data-en="Fast horizontal rails like global brand stores — swipe through and heart what you love.">ريلز أفقية سريعة زي متاجر البراندات العالمية — اسحب يمين وشمال، وحط قلب على اللي يعجبك.</p>
+    <div class="railblock">
+      <div class="rail-head"><h3 data-ar="الموسم الجديد" data-en="New Season">الموسم الجديد</h3><span data-ar="وصل حديثًا" data-en="Just landed">وصل حديثًا</span></div>
+      <div class="rail" id="rail-new"></div>
+    </div>
+    <div class="railblock">
+      <div class="rail-head"><h3 data-ar="الأكثر مبيعًا" data-en="Best Sellers">الأكثر مبيعًا</h3><span data-ar="اختيارات العملاء" data-en="Customer favourites">اختيارات العملاء</span></div>
+      <div class="rail" id="rail-best"></div>
+    </div>
+    <div class="railblock">
+      <div class="rail-head"><h3 data-ar="الجلد الطبيعي" data-en="The Leather Edit">الجلد الطبيعي</h3><span data-ar="قطع تعيش معاك" data-en="Pieces that last">قطع تعيش معاك</span></div>
+      <div class="rail" id="rail-leather"></div>
+    </div>
+  </div>
+</section>
+
 <section id="shop">
   <div class="wrap">
     <h2 data-ar="التشكيلة" data-en="The Collection">التشكيلة</h2>
-    <p class="sub" data-ar="فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد." data-en="Filter by category and tap any product for quick view and size selection. The cart and totals really work.">فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد.</p>
+    <p class="sub" data-ar="فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار اللون والمقاس. القلب للمفضلة، والسلة شغالة بجد." data-en="Filter by category and tap any product for quick view with colour and size. Heart to wishlist — the cart really works.">فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار اللون والمقاس. القلب للمفضلة، والسلة شغالة بجد.</p>
     <div class="filters">
       <button class="on" data-action="filterCat" data-self="1" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
       <button data-action="filterCat" data-self="1" data-arg0="women" aria-pressed="false" data-ar="نسائي" data-en="Women">نسائي</button>
@@ -80,7 +103,7 @@
         <div class="scan2" data-ar="ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي" data-en="Printable shop-window sticker — try scanning it with your phone now">ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي</div>
       </div>
       <ul class="smartbullets">
-        <li><b data-ar="كتالوج واتساب" data-en="WhatsApp catalog">كتالوج واتساب</b><p data-ar="منتجاتك كلها في كتالوج واتساب مرتب بالصور والأسعار، والعميل يطلب من المحادثة على طول." data-en="Your full range in a tidy WhatsApp catalog with photos and prices — customers order right from the chat.">منتجاتك كلها في كتالوج واتساب مرتب بالصور والأسعار، والعميل يطلب من المحادثة على طول.</p></li>
+        <li><b data-ar="كتالوج واتساب" data-en="WhatsApp catalog">كتالوج واتساب</b><p data-ar="منتجاتك كلها في كتالوج واتساب مرتب بالصور، والعميل يطلب من المحادثة على طول." data-en="Your full range in a tidy WhatsApp catalog with photos — customers order right from the chat.">منتجاتك كلها في كتالوج واتساب مرتب بالصور، والعميل يطلب من المحادثة على طول.</p></li>
         <li><b data-ar="دليل مقاسات تفاعلي" data-en="Interactive size guide">دليل مقاسات تفاعلي</b><p data-ar="العميل يدخل مقاساته والنظام يقترح المقاس الصح — مرتجعات أقل ورضا أعلى. جرّبه من زر «دليل المقاسات» في أي منتج." data-en="Customers enter their measurements and get the right size suggested — fewer returns, happier buyers. Try it from the Size Guide button on any product.">العميل يدخل مقاساته والنظام يقترح المقاس الصح — مرتجعات أقل ورضا أعلى. جرّبه من زر «دليل المقاسات» في أي منتج.</p></li>
         <li><b data-ar="تنبيه رجوع المقاس" data-en="Back-in-stock alerts">تنبيه رجوع المقاس</b><p data-ar="لو المقاس خلص، العميل يسجل رقمه ويوصله تنبيه واتساب أول ما يرجع للمخزون — مبيعة ما بتضيعش." data-en="If a size sells out, customers leave their number and get a WhatsApp alert the moment it is back — no lost sale.">لو المقاس خلص، العميل يسجل رقمه ويوصله تنبيه واتساب أول ما يرجع للمخزون — مبيعة ما بتضيعش.</p></li>
       </ul>
@@ -92,9 +115,9 @@
   <div class="wrap">
     <h2 data-ar="تسوق بثقة" data-en="Shop with confidence">تسوق بثقة</h2>
     <div class="feat u-4b015f">
-      <div><b data-ar="شحن سريع" data-en="Fast shipping">شحن سريع</b><p data-ar="توصيل خلال ٢–٤ أيام عمل، وشحن مجاني للطلبات فوق ١٥٠٠ ج.م." data-en="Delivery in 2–4 business days, free shipping over EGP 1,500.">توصيل خلال ٢–٤ أيام عمل، وشحن مجاني للطلبات فوق ١٥٠٠ ج.م.</p></div>
-      <div><b data-ar="استبدال سهل" data-en="Easy exchange">استبدال سهل</b><p data-ar="استبدال المقاس خلال ١٤ يوم من غير أسئلة." data-en="Size exchange within 14 days, no questions asked.">استبدال المقاس خلال ١٤ يوم من غير أسئلة.</p></div>
-      <div><b data-ar="دفع مرن" data-en="Flexible payment">دفع مرن</b><p data-ar="كاش عند الاستلام، بطاقة، أو تقسيط على ٤ دفعات." data-en="Cash on delivery, card, or 4 installments.">كاش عند الاستلام، بطاقة، أو تقسيط على ٤ دفعات.</p></div>
+      <div><b data-ar="شحن سريع" data-en="Fast shipping">شحن سريع</b><p data-ar="توصيل خلال •• أيام عمل، وشحن مجاني عند حد •• ج.م." data-en="Delivery in •• business days, free shipping from •• EGP.">توصيل خلال •• أيام عمل، وشحن مجاني عند حد •• ج.م.</p></div>
+      <div><b data-ar="استبدال سهل" data-en="Easy exchange">استبدال سهل</b><p data-ar="استبدال المقاس خلال •• يوم من غير أسئلة." data-en="Size exchange within •• days, no questions asked.">استبدال المقاس خلال •• يوم من غير أسئلة.</p></div>
+      <div><b data-ar="دفع مرن" data-en="Flexible payment">دفع مرن</b><p data-ar="كاش عند الاستلام، بطاقة، أو تقسيط على دفعات." data-en="Cash on delivery, card, or installments.">كاش عند الاستلام، بطاقة، أو تقسيط على دفعات.</p></div>
     </div>
   </div>
 </section>
@@ -103,6 +126,11 @@
   <div class="wrap">
     <h2 data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</h2>
     <p class="sub" data-ar="بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب." data-en="After picking your items in the cart, fill in delivery details and we'll confirm on WhatsApp.">بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب.</p>
+    <ol class="steps" aria-label="خطوات إتمام الطلب / Checkout steps">
+      <li aria-current="step"><span class="step-n">1</span><span data-ar="بياناتك" data-en="Your details">بياناتك</span></li>
+      <li><span class="step-n">2</span><span data-ar="التوصيل والدفع" data-en="Delivery &amp; payment">التوصيل والدفع</span></li>
+      <li><span class="step-n">3</span><span data-ar="التأكيد واتساب" data-en="WhatsApp confirm">التأكيد واتساب</span></li>
+    </ol>
     <form data-submit="checkout">
       <label data-ar="الاسم" data-en="Name" for="c-name">الاسم</label>
       <input id="c-name" type="text" autocomplete="name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
@@ -112,13 +140,100 @@
         <div><label data-ar="المدينة" data-en="City" for="c-city">المدينة</label>
           <select id="c-city"><option data-ar="القاهرة" data-en="Cairo">القاهرة</option><option data-ar="الجيزة" data-en="Giza">الجيزة</option><option data-ar="الإسكندرية" data-en="Alexandria">الإسكندرية</option><option data-ar="مدينة أخرى" data-en="Other city">مدينة أخرى</option></select></div>
         <div><label data-ar="طريقة الدفع" data-en="Payment" for="c-pay">طريقة الدفع</label>
-          <select id="c-pay"><option data-ar="كاش عند الاستلام" data-en="Cash on delivery">كاش عند الاستلام</option><option data-ar="بطاقة أونلاين" data-en="Card online">بطاقة أونلاين</option><option data-ar="تقسيط ٤ دفعات" data-en="4 installments">تقسيط ٤ دفعات</option></select></div>
+          <select id="c-pay"><option data-ar="كاش عند الاستلام" data-en="Cash on delivery">كاش عند الاستلام</option><option data-ar="بطاقة أونلاين" data-en="Card online">بطاقة أونلاين</option><option data-ar="تقسيط على دفعات" data-en="Installments">تقسيط على دفعات</option></select></div>
       </div>
       <label data-ar="العنوان" data-en="Address" for="c-addr">العنوان</label>
       <input id="c-addr" type="text" autocomplete="street-address" required data-ar-ph="الشارع، رقم العمارة، علامة مميزة" data-en-ph="Street, building, landmark" placeholder="الشارع، رقم العمارة، علامة مميزة">
       <button class="btn" type="submit" data-ar="تأكيد الطلب على واتساب" data-en="Confirm order on WhatsApp">تأكيد الطلب على واتساب</button>
     </form>
     <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+</div>
+
+<section class="view-panel device-stage" id="view-mobile" role="tabpanel" aria-labelledby="viewtab-mobile" data-view-panel="mobile" hidden><div class="wrap"><p class="device-note"><b data-ar="نسخة الموبايل" data-en="Mobile version">نسخة الموبايل</b><span data-ar="نفس المتجر متظبط على شاشة الهاتف — جرّب بنفسك" data-en="The same store tuned for a phone screen — try it">نفس المتجر متظبط على شاشة الهاتف — جرّب بنفسك</span></p><div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div><iframe class="mobile-frame" title="نسخة الموبايل من متجر الأناقة / Al Anaqa mobile store" data-src="demo-fashion.html?embed=mobile" loading="lazy"></iframe></div></div></div></section>
+
+<section class="view-panel device-stage" id="view-app" role="tabpanel" aria-labelledby="viewtab-app" data-view-panel="app" hidden>
+  <div class="wrap">
+    <p class="device-note"><b data-ar="نسخة التطبيق" data-en="App version">نسخة التطبيق</b><span data-ar="تجربة تطبيق كاملة — تنقّل بين الرئيسية والمتجر والسلة وحسابك من تحت" data-en="A full app experience — move between home, shop, bag and profile below">تجربة تطبيق كاملة — تنقّل بين الرئيسية والمتجر والسلة وحسابك من تحت</span></p>
+    <div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div>
+      <div class="app-shell">
+        <div class="app-topbar">
+          <div class="app-brand"><span class="app-mark" aria-hidden="true">A</span><span><b>AL ANAQA</b><small data-ar="متجر الأناقة" data-en="Fashion store">متجر الأناقة</small></span></div>
+          <div class="app-top-actions">
+            <button class="app-iconbtn" data-app-target="profile" aria-label="المفضلة والحساب / Wishlist and profile">♥ <span id="appWishTop">0</span></button>
+            <button class="app-iconbtn" data-app-target="bag" aria-label="سلة التطبيق / App bag">👜 <span id="appCartCount">0</span></button>
+          </div>
+        </div>
+        <div class="app-scroll">
+          <section class="app-screen" data-app-screen="home">
+            <div class="app-hero" data-bg="linear-gradient(160deg,#141310,#8a3d1f)">
+              <span class="app-hero-tag" data-ar="تشكيلة الموسم الجديد" data-en="NEW SEASON">تشكيلة الموسم الجديد</span>
+              <h3 data-ar="أناقتك تبدأ بضغطة" data-en="Elegance in one tap">أناقتك تبدأ بضغطة</h3>
+              <p data-ar="وصل حديثًا — تسوق أحدث القطع دلوقتي" data-en="Just landed — shop the newest pieces now">وصل حديثًا — تسوق أحدث القطع دلوقتي</p>
+              <button class="app-cta app-cta-light" data-app-target="shop" data-ar="تسوق الآن" data-en="Shop now">تسوق الآن</button>
+            </div>
+            <div class="app-chips" role="group" aria-label="أقسام المتجر / Store categories">
+              <button class="app-chipbtn" data-action="appCat" data-arg0="women" data-app-target="shop" data-ar="نسائي" data-en="Women">نسائي</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="men" data-app-target="shop" data-ar="رجالي" data-en="Men">رجالي</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="acc" data-app-target="shop" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="all" data-app-target="shop" data-ar="الكل" data-en="All">الكل</button>
+            </div>
+            <div class="app-row"><h3 data-ar="الأكثر مبيعًا" data-en="Best sellers">الأكثر مبيعًا</h3><button class="app-link" data-app-target="shop" data-ar="شوف الكل" data-en="See all">شوف الكل</button></div>
+            <div class="app-rail" id="appHomeRail"></div>
+            <div class="app-card">
+              <h3 data-ar="شحن مجاني" data-en="Free shipping">شحن مجاني</h3>
+              <p data-ar="عند حد •• ج.م — توصيل خلال •• أيام عمل واستبدال خلال •• يوم." data-en="From •• EGP — delivery in •• business days, exchange within •• days.">عند حد •• ج.م — توصيل خلال •• أيام عمل واستبدال خلال •• يوم.</p>
+            </div>
+          </section>
+          <section class="app-screen" data-app-screen="shop" hidden>
+            <h3 data-ar="المتجر" data-en="Shop">المتجر</h3>
+            <div class="app-chips" role="group" aria-label="فلترة الأقسام / Category filter">
+              <button class="app-chipbtn on" data-action="appCat" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="women" aria-pressed="false" data-ar="نسائي" data-en="Women">نسائي</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="men" aria-pressed="false" data-ar="رجالي" data-en="Men">رجالي</button>
+              <button class="app-chipbtn" data-action="appCat" data-arg0="acc" aria-pressed="false" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+            </div>
+            <div class="app-grid" id="appShopGrid"></div>
+          </section>
+          <section class="app-screen" data-app-screen="bag" hidden>
+            <h3 data-ar="سلة التسوق" data-en="Shopping bag">سلة التسوق</h3>
+            <div class="app-ship">
+              <p id="appShipMsg"></p>
+              <div class="shipbar" role="progressbar" aria-label="تقدم الشحن المجاني / Free shipping progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="appShipBar"><span id="appShipFill"></span></div>
+            </div>
+            <div id="appBagList"></div>
+            <div class="app-card">
+              <div class="app-row"><span data-ar="عدد القطع" data-en="Items">عدد القطع</span><b id="appBagCount">0</b></div>
+              <div class="app-row"><span data-ar="الشحن" data-en="Shipping">الشحن</span><b id="appBagShip">•• ج.م</b></div>
+              <div class="app-row app-total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><b id="appBagTotal">•• ج.م</b></div>
+            </div>
+            <button class="app-cta" data-action="sendWhatsApp" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+            <button class="app-cta secondary" data-action="appGoCheckout" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
+          </section>
+          <section class="app-screen" data-app-screen="profile" hidden>
+            <h3 data-ar="حسابي" data-en="My profile">حسابي</h3>
+            <div class="app-card">
+              <div class="app-row"><span data-ar="قطع في المفضلة" data-en="Wishlist items">قطع في المفضلة</span><b id="appWishCount">0</b></div>
+              <div id="appWishList"></div>
+            </div>
+            <div class="app-card">
+              <h3 data-ar="طلباتي" data-en="My orders">طلباتي</h3>
+              <p data-ar="لسه مفيش طلبات — أول طلب هيظهر هنا بحالته لحظة بلحظة." data-en="No orders yet — your first order will appear here with live status.">لسه مفيش طلبات — أول طلب هيظهر هنا بحالته لحظة بلحظة.</p>
+            </div>
+            <button class="app-cta secondary" data-action="appSizeGuide" data-ar="📐 دليل المقاسات" data-en="📐 Size guide">📐 دليل المقاسات</button>
+            <button class="app-cta" data-app-target="shop" data-ar="كمّل تسوق" data-en="Keep shopping">كمّل تسوق</button>
+          </section>
+        </div>
+        <nav class="app-bottomnav" aria-label="تنقل التطبيق / App navigation">
+          <button data-app-target="home" aria-current="page"><span aria-hidden="true">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+          <button data-app-target="shop"><span aria-hidden="true">▦</span><span data-ar="المتجر" data-en="Shop">المتجر</span></button>
+          <button data-app-target="bag"><span aria-hidden="true">👜</span><span data-ar="السلة" data-en="Bag">السلة</span></button>
+          <button data-app-target="profile"><span aria-hidden="true">◉</span><span data-ar="حسابي" data-en="Profile">حسابي</span></button>
+        </nav>
+      </div>
+    </div></div>
   </div>
 </section>
 
@@ -130,11 +245,18 @@
       <h3 class="u-fcc53c" id="mname"></h3>
       <p class="u-f12390" id="mdesc"></p>
       <div class="u-5371db"><span class="price" id="mprice"></span><span class="old" id="mold"></span></div>
+      <span class="mlabel" id="mcolorLabel" data-ar="اللون" data-en="Colour">اللون</span>
+      <div class="swatches" id="mcolors" role="group" aria-labelledby="mcolorLabel"></div>
       <label class="u-b0043e" data-ar="المقاس" data-en="Size" for="sg-chest">المقاس</label>
       <div class="sizes" id="msizes"></div>
       <button class="btn ghost u-9e3c4c" data-action="openSizeGuide" data-ar="📐 دليل المقاسات — مقاسك الصح في ثواني" data-en="📐 Size guide — your right size in seconds">📐 دليل المقاسات — مقاسك الصح في ثواني</button>
+      <div class="mqty-row">
+        <span class="mlabel" data-ar="الكمية" data-en="Quantity">الكمية</span>
+        <div class="qty"><button data-action="modalQty" data-arg0="-1" aria-label="تقليل الكمية / Decrease quantity">−</button><b id="mqtyVal" aria-live="polite">1</b><button data-action="modalQty" data-arg0="1" aria-label="زيادة الكمية / Increase quantity">+</button></div>
+        <button class="wishbtn modal-wish" data-action="toggleWishModal" id="mWish" aria-pressed="false" aria-label="المفضلة / Wishlist">♥</button>
+      </div>
       <div class="u-5419cb">
-        <button class="btn" data-action="addFromModal" data-ar="ضيف للسلة" data-en="Add to cart">ضيف للسلة</button>
+        <button class="btn" data-action="addFromModal" data-ar="ضيف للسلة" data-en="Add to bag">ضيف للسلة</button>
         <button class="btn ghost" data-action="closeModal" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
     </div>
@@ -171,11 +293,15 @@
 
 <div class="drawer" id="drawer" role="dialog" aria-label="سلة التسوق" inert>
   <div class="drawer-head"><b data-ar="سلة التسوق" data-en="Shopping cart">سلة التسوق</b><button class="langbtn" data-action="closeCart" aria-label="إغلاق السلة">✕</button></div>
+  <div class="shipzone">
+    <p id="shipMsg"></p>
+    <div class="shipbar" role="progressbar" aria-label="تقدم الشحن المجاني / Free shipping progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shipBar"><span id="shipFill"></span></div>
+  </div>
   <div class="citems" id="citems"></div>
   <div class="cfoot">
-    <div class="line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><span id="subtotal" aria-live="polite">0</span></div>
-    <div class="line"><span data-ar="الشحن" data-en="Shipping">الشحن</span><span id="shipping">0</span></div>
-    <div class="total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span id="grandtotal" aria-live="polite">0</span></div>
+    <div class="line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><span id="subtotal" aria-live="polite">•• ج.م</span></div>
+    <div class="line"><span data-ar="الشحن" data-en="Shipping">الشحن</span><span id="shipping">•• ج.م</span></div>
+    <div class="total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span id="grandtotal" aria-live="polite">•• ج.م</span></div>
     <button class="btn dark u-baf38b" data-action="goCheckout" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
     <button class="btn u-d0eaf6" data-action="sendWhatsApp" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
   </div>

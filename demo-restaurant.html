@@ -32,12 +32,25 @@
     </a>
     <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
     <div class="u-9c6869">
-      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
     </div>
   </div>
 </header>
 <main id="main">
+
+<section class="viewbar">
+  <div class="wrap viewbar-in">
+    <p class="viewbar-copy"><b data-ar="شوف المطعم بثلاث طرق" data-en="See the restaurant three ways">شوف المطعم بثلاث طرق</b><span data-ar="ويب، موبايل، وتطبيق — نفس المطعم، ثلاث تجارب" data-en="Web, mobile, and app — one restaurant, three experiences">ويب، موبايل، وتطبيق — نفس المطعم، ثلاث تجارب</span></p>
+    <div class="viewtabs" role="tablist" aria-label="Restaurant views / طرق عرض المطعم">
+      <button role="tab" id="viewtab-web" aria-controls="view-web" aria-selected="true" data-view-target="web" data-ar="نسخة الويب" data-en="Web">نسخة الويب</button>
+      <button role="tab" id="viewtab-mobile" aria-controls="view-mobile" aria-selected="false" tabindex="-1" data-view-target="mobile" data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</button>
+      <button role="tab" id="viewtab-app" aria-controls="view-app" aria-selected="false" tabindex="-1" data-view-target="app" data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</button>
+    </div>
+  </div>
+</section>
+
+<div class="view-panel" id="view-web" role="tabpanel" aria-labelledby="viewtab-web" data-view-panel="web">
 
 <div class="hero">
   <div class="wrap hero-grid">
@@ -52,26 +65,111 @@
     </div>
     <div class="plate" aria-hidden="true"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
   </div>
+  <div class="wrap">
+    <div class="loystrip" aria-label="Loyalty points / نقاط الولاء">
+      <div class="loy-txt"><b data-ar="نقاط ولاء الذوق" data-en="Al Thawq loyalty points">نقاط ولاء الذوق</b><span data-ar="كل طلب بيقرّبك من طبق هدية — نقاطك الحالية:" data-en="Every order brings you closer to a gift dish — your points:">كل طلب بيقرّبك من طبق هدية — نقاطك الحالية:</span></div>
+      <div class="loy-meter"><span class="loy-points" data-ar="•• نقطة" data-en="•• points">•• نقطة</span><span class="loy-bar" aria-hidden="true"><span class="loy-fill"></span></span><span class="loy-next" data-ar="الهدية الجاية: طبق مجاني" data-en="Next reward: a free dish">الهدية الجاية: طبق مجاني</span></div>
+    </div>
+  </div>
 </div>
 
 <section id="menu">
   <div class="wrap">
     <h2 data-ar="القائمة" data-en="The Menu">القائمة</h2>
-    <p class="sub" data-ar="اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد." data-en="Pick a category, add dishes, send your order on WhatsApp. Try it — the cart really works.">اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد.</p>
+    <p class="sub" data-ar="اختار قسم، خصّص طبقك على ذوقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد." data-en="Pick a category, customize your dish your way, and send the order on WhatsApp. Try it — the cart really works.">اختار قسم، خصّص طبقك على ذوقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد.</p>
     <div class="tablehint"><span data-ar="📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر." data-en="📱 Order from your table: scan the QR code on your table, browse the menu and order from your phone — no need to call the waiter.">📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر.</span></div>
-    <div class="cats">
-      <button class="on" data-action="filterCat" data-self="1" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
-      <button data-action="filterCat" data-self="1" data-arg0="starters" aria-pressed="false" data-ar="مقبلات" data-en="Starters">مقبلات</button>
-      <button data-action="filterCat" data-self="1" data-arg0="mains" aria-pressed="false" data-ar="أطباق رئيسية" data-en="Mains">أطباق رئيسية</button>
-      <button data-action="filterCat" data-self="1" data-arg0="grill" aria-pressed="false" data-ar="مشويات" data-en="Grill">مشويات</button>
-      <button data-action="filterCat" data-self="1" data-arg0="desserts" aria-pressed="false" data-ar="حلويات" data-en="Desserts">حلويات</button>
+    <div class="menutools">
+      <div class="searchbox">
+        <label class="sr-only" for="menu-search" data-ar="دوّر على طبق" data-en="Search for a dish">دوّر على طبق</label>
+        <input id="menu-search" type="search" data-ar-ph="دوّر على طبق…" data-en-ph="Search dishes…" placeholder="دوّر على طبق…">
+      </div>
+    </div>
+    <div class="cats tiles" role="group" aria-label="Menu categories / أقسام القائمة">
+      <button class="tile on" data-action="filterCat" data-self="1" data-arg0="all" aria-pressed="true"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span data-ar="الكل" data-en="All">الكل</span></button>
+      <button class="tile" data-action="filterCat" data-self="1" data-arg0="starters" aria-pressed="false"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4 0-7-3-7-7 0-5 4-9 7-11 3 2 7 6 7 11 0 4-3 7-7 7z"/><path d="M12 21V9"/></svg></span><span data-ar="مقبلات" data-en="Starters">مقبلات</span></button>
+      <button class="tile" data-action="filterCat" data-self="1" data-arg0="mains" aria-pressed="false"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M2 12h20M12 4v2M8 5c0 1 1 1 1 2M16 5c0 1-1 1-1 2"/></svg></span><span data-ar="أطباق رئيسية" data-en="Mains">أطباق رئيسية</span></button>
+      <button class="tile" data-action="filterCat" data-self="1" data-arg0="grill" aria-pressed="false"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4-2 7a4 4 0 0 0 8 0c0-2-1-3-2-4 0 2-1 2-2 1 1-1 0-3-2-4z"/><path d="M6 21h12M8 17h8"/></svg></span><span data-ar="مشويات" data-en="Grill">مشويات</span></button>
+      <button class="tile" data-action="filterCat" data-self="1" data-arg0="desserts" aria-pressed="false"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M5 21v-6h14v6M5 15c2 2 4-2 7 0s5-2 7 0M12 9V5M12 5a1.5 1.5 0 1 0 0-.01"/></svg></span><span data-ar="حلويات" data-en="Desserts">حلويات</span></button>
     </div>
     <div class="grid" id="dishes"></div>
+    <p class="noresults" id="noresults" hidden data-ar="مفيش أطباق مطابقة — جرّب كلمة تانية." data-en="No matching dishes — try another word.">مفيش أطباق مطابقة — جرّب كلمة تانية.</p>
+
+    <div class="customize" id="modal" role="dialog" aria-labelledby="cust-title">
+      <div class="cust-card">
+        <div class="cust-head">
+          <div class="cust-art" id="cust-art" data-bg="linear-gradient(135deg,#e8c97a,#b9842e)" aria-hidden="true"></div>
+          <div>
+            <h3 id="cust-title"></h3>
+            <p id="cust-desc"></p>
+            <span class="price" id="cust-price"></span>
+          </div>
+          <button class="cust-close" data-action="closeCustomize" aria-label="إغلاق / Close">×</button>
+        </div>
+        <fieldset class="cust-group">
+          <legend data-ar="الحجم" data-en="Size">الحجم</legend>
+          <div class="chiprow" id="cust-sizes">
+            <button class="chip on" data-action="custSize" data-self="1" data-arg0="reg" aria-pressed="true" data-ar="عادي" data-en="Regular">عادي</button>
+            <button class="chip" data-action="custSize" data-self="1" data-arg0="large" aria-pressed="false" data-ar="كبير" data-en="Large">كبير</button>
+          </div>
+        </fieldset>
+        <fieldset class="cust-group">
+          <legend data-ar="إضافات" data-en="Extras">إضافات</legend>
+          <div class="extrarow">
+            <label class="extra" for="cust-ex-cheese"><input type="checkbox" id="cust-ex-cheese" value="cheese"><span data-ar="جبنة إضافية" data-en="Extra cheese">جبنة إضافية</span></label>
+            <label class="extra" for="cust-ex-sauce"><input type="checkbox" id="cust-ex-sauce" value="sauce"><span data-ar="صوص خاص" data-en="Special sauce">صوص خاص</span></label>
+            <label class="extra" for="cust-ex-fries"><input type="checkbox" id="cust-ex-fries" value="fries"><span data-ar="بطاطس" data-en="Fries">بطاطس</span></label>
+          </div>
+        </fieldset>
+        <div class="cust-group">
+          <label class="cust-label" for="cust-note" data-ar="ملاحظة للمطبخ (اختياري)" data-en="Note for the kitchen (optional)">ملاحظة للمطبخ (اختياري)</label>
+          <input id="cust-note" type="text" maxlength="120" data-ar-ph="مثال: من غير بصل، سبايسي خفيف…" data-en-ph="e.g. no onion, mild spice…" placeholder="مثال: من غير بصل، سبايسي خفيف…">
+        </div>
+        <div class="cust-foot">
+          <div class="qty" aria-label="Quantity / الكمية">
+            <button data-action="custQty" data-arg0="-1" aria-label="تقليل الكمية / Decrease quantity">−</button>
+            <b id="cust-qty" aria-live="polite">١</b>
+            <button data-action="custQty" data-arg0="1" aria-label="زيادة الكمية / Increase quantity">+</button>
+          </div>
+          <button class="btn cust-add" data-action="confirmCustomize" data-ar="ضيف للطلب" data-en="Add to order">ضيف للطلب</button>
+        </div>
+      </div>
+    </div>
+
     <div class="cartbar" id="cartbar">
-      <div class="cartitems" id="cartitems"></div>
+      <div class="cartmain">
+        <b class="cart-title" data-ar="طلبك" data-en="Your order">طلبك</b>
+        <div class="cartitems" id="cartitems"></div>
+      </div>
       <div class="u-b1732b">
-        <b class="u-d6e90e" id="carttotal"></b>
+        <b class="u-d6e90e" id="carttotal" aria-live="polite"></b>
+        <button class="btn ghost trackbtn" data-action="showTrack" data-ar="تتبع طلبك" data-en="Track your order">تتبع طلبك</button>
         <button class="btn" data-action="sendOrder" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deals">
+  <div class="wrap">
+    <h2 data-ar="عروض وكومبو" data-en="Deals & combos">عروض وكومبو</h2>
+    <p class="sub" data-ar="كومبو جاهز يوفر عليك التفكير — اختار وضيفه لطلبك بضغطة واحدة." data-en="Ready-made combos that save you the thinking — pick one and add it to your order in one tap.">كومبو جاهز يوفر عليك التفكير — اختار وضيفه لطلبك بضغطة واحدة.</p>
+    <div class="combos" id="combos"></div>
+  </div>
+</section>
+
+<section id="tracking" hidden>
+  <div class="wrap">
+    <h2 data-ar="تتبع طلبك" data-en="Track your order">تتبع طلبك</h2>
+    <p class="sub" data-ar="طلبك بيتحرك قدام عينك خطوة بخطوة — جرّب زر المحاكاة وشوف التقدم." data-en="Your order moves step by step before your eyes — try the simulation button and watch it progress.">طلبك بيتحرك قدام عينك خطوة بخطوة — جرّب زر المحاكاة وشوف التقدم.</p>
+    <div class="trackcard">
+      <ol class="tracksteps">
+        <li class="track-step" data-track-step="0"><span class="t-dot" aria-hidden="true"></span><b data-ar="استلمنا الطلب" data-en="Order received">استلمنا الطلب</b><span data-ar="وصلنا طلبك وبنأكده" data-en="We got your order and are confirming it">وصلنا طلبك وبنأكده</span></li>
+        <li class="track-step" data-track-step="1"><span class="t-dot" aria-hidden="true"></span><b data-ar="بيتحضر" data-en="Preparing">بيتحضر</b><span data-ar="المطبخ شغال على طلبك" data-en="The kitchen is on it">المطبخ شغال على طلبك</span></li>
+        <li class="track-step" data-track-step="2"><span class="t-dot" aria-hidden="true"></span><b data-ar="في الطريق / جاهز" data-en="On its way / ready">في الطريق / جاهز</b><span data-ar="طلبك جاهز أو في الطريق إليك" data-en="Your order is ready or on its way to you">طلبك جاهز أو في الطريق إليك</span></li>
+      </ol>
+      <div class="track-foot">
+        <span class="track-eta"><span data-ar="الوقت المتوقع:" data-en="Estimated time:">الوقت المتوقع:</span> <b data-ar="•• دقيقة" data-en="•• min">•• دقيقة</b></span>
+        <button class="btn" data-action="advanceTrack" data-ar="محاكاة تقدم" data-en="Simulate progress">محاكاة تقدم</button>
       </div>
     </div>
   </div>
@@ -102,7 +200,7 @@
     <h2 data-ar="ليه الضيوف بيحبونا؟" data-en="Why guests love us">ليه الضيوف بيحبونا؟</h2>
     <div class="feat u-11f87e">
       <div><b data-ar="مكونات طازجة يوميًا" data-en="Fresh daily ingredients">مكونات طازجة يوميًا</b><p data-ar="خضار ولحوم بتوصل كل صباح من موردين موثوقين." data-en="Produce and meats arrive every morning from trusted suppliers.">خضار ولحوم بتوصل كل صباح من موردين موثوقين.</p></div>
-      <div><b data-ar="طلب في دقيقتين" data-en="Order in two minutes">طلب في دقيقتين</b><p data-ar="من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا." data-en="No calls, no waiting — your order goes by WhatsApp and is confirmed instantly.">من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا.</p></div>
+      <div><b data-ar="طلب سريع من موبايلك" data-en="Fast ordering from your phone">طلب سريع من موبايلك</b><p data-ar="من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا." data-en="No calls, no waiting — your order goes by WhatsApp and is confirmed instantly.">من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا.</p></div>
       <div><b data-ar="حجز مضمون" data-en="Guaranteed reservation">حجز مضمون</b><p data-ar="طاولتك بتتحجز باسمك وتوصلك رسالة تذكير قبل الموعد." data-en="Your table is held under your name with a reminder before your visit.">طاولتك بتتحجز باسمك وتوصلك رسالة تذكير قبل الموعد.</p></div>
     </div>
   </div>
@@ -129,6 +227,111 @@
       <button class="btn" type="submit" data-ar="تأكيد الحجز على واتساب" data-en="Confirm reservation on WhatsApp">تأكيد الحجز على واتساب</button>
     </form>
     <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+</div>
+
+<section class="view-panel device-stage" id="view-mobile" role="tabpanel" aria-labelledby="viewtab-mobile" data-view-panel="mobile" hidden>
+  <div class="wrap">
+    <p class="device-note"><b data-ar="نسخة الموبايل" data-en="Mobile version">نسخة الموبايل</b><span data-ar="نفس الموقع متظبط على شاشة موبايلك — القائمة والطلب والحجز بإيد واحدة." data-en="The same site tuned for your phone screen — menu, ordering and booking with one hand.">نفس الموقع متظبط على شاشة موبايلك — القائمة والطلب والحجز بإيد واحدة.</span></p>
+    <div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div><iframe class="mobile-frame" title="نسخة الموبايل — مطعم الذوق / Al Thawq mobile" data-src="demo-restaurant.html?embed=mobile" loading="lazy"></iframe></div></div>
+  </div>
+</section>
+
+<section class="view-panel device-stage" id="view-app" role="tabpanel" aria-labelledby="viewtab-app" data-view-panel="app" hidden>
+  <div class="wrap">
+    <p class="device-note"><b data-ar="نسخة التطبيق" data-en="App version">نسخة التطبيق</b><span data-ar="تطبيق المطعم على موبايل ضيوفك: طلب سريع، تتبع مباشر، ونقاط ولاء." data-en="The restaurant app on your guests' phones: fast ordering, live tracking, and loyalty points.">تطبيق المطعم على موبايل ضيوفك: طلب سريع، تتبع مباشر، ونقاط ولاء.</span></p>
+    <div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div>
+      <div class="app-shell">
+        <div class="app-topbar">
+          <div class="app-brand"><span class="app-mark" aria-hidden="true">ذ</span><span><b data-ar="مطعم الذوق" data-en="Al Thawq">مطعم الذوق</b><small data-ar="طلب سريع من موبايلك" data-en="Fast ordering from your phone">طلب سريع من موبايلك</small></span></div>
+          <button class="app-iconbtn app-bagbtn" data-app-target="track" aria-label="طلبك الحالي / Your current order"><span aria-hidden="true">🛎</span><span class="app-bagcount" id="app-cartcount">٠</span></button>
+        </div>
+        <div class="app-scroll">
+          <div class="app-screen" data-app-screen="home">
+            <div class="app-card app-hero">
+              <span class="app-chip" data-ar="الأكثر طلبًا" data-en="Most ordered">الأكثر طلبًا</span>
+              <div class="app-hero-art" data-bg="linear-gradient(135deg,#8e5b2f,#4a2d12)" aria-hidden="true"></div>
+              <h3 data-ar="مشويات مشكلة للعائلة" data-en="Family mixed grill">مشويات مشكلة للعائلة</h3>
+              <p data-ar="كباب وكفتة وريش ودجاج مشوي على الفحم — تكفي العيلة كلها." data-en="Kebab, kofta, ribs and charcoal chicken — enough for the whole family.">كباب وكفتة وريش ودجاج مشوي على الفحم — تكفي العيلة كلها.</p>
+              <div class="app-row"><span class="app-price" data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span><button class="app-cta" data-action="appAdd" data-arg0="7" data-ar="ضيف للطلب" data-en="Add to order">ضيف للطلب</button></div>
+            </div>
+            <div class="app-card">
+              <div class="app-row"><h3 data-ar="عروض النهاردة" data-en="Today's deals">عروض النهاردة</h3><button class="app-link" data-app-target="menu" data-ar="القائمة كلها" data-en="Full menu">القائمة كلها</button></div>
+              <div class="app-rail" id="app-deals"></div>
+            </div>
+            <div class="app-card app-reorder">
+              <h3 data-ar="اطلب المعتاد" data-en="Reorder your usual">اطلب المعتاد</h3>
+              <p data-ar="طلبك المفضل محفوظ — ضغطة واحدة ويتضاف لطلبك." data-en="Your favourite is saved — one tap adds it to your order.">طلبك المفضل محفوظ — ضغطة واحدة ويتضاف لطلبك.</p>
+              <button class="app-cta secondary" data-action="reorder" data-ar="أعد طلب المعتاد" data-en="Reorder the usual">أعد طلب المعتاد</button>
+            </div>
+            <div class="app-card app-loy">
+              <div class="app-row"><b data-ar="نقاط الولاء" data-en="Loyalty points">نقاط الولاء</b><span class="app-loypoints" data-ar="•• نقطة" data-en="•• points">•• نقطة</span></div>
+              <span class="loy-bar" aria-hidden="true"><span class="loy-fill"></span></span>
+              <p data-ar="قربت من طبق هدية — كمل طلباتك واجمع نقاط." data-en="You're close to a gift dish — keep ordering and collecting points.">قربت من طبق هدية — كمل طلباتك واجمع نقاط.</p>
+            </div>
+          </div>
+          <div class="app-screen" data-app-screen="menu" hidden>
+            <div class="app-card">
+              <label class="sr-only" for="app-search" data-ar="دوّر على طبق" data-en="Search for a dish">دوّر على طبق</label>
+              <input id="app-search" type="search" data-ar-ph="دوّر على طبق…" data-en-ph="Search dishes…" placeholder="دوّر على طبق…">
+              <div class="app-chips" role="group" aria-label="Categories / الأقسام">
+                <button class="chip on" data-action="appFilter" data-self="1" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
+                <button class="chip" data-action="appFilter" data-self="1" data-arg0="starters" aria-pressed="false" data-ar="مقبلات" data-en="Starters">مقبلات</button>
+                <button class="chip" data-action="appFilter" data-self="1" data-arg0="mains" aria-pressed="false" data-ar="رئيسية" data-en="Mains">رئيسية</button>
+                <button class="chip" data-action="appFilter" data-self="1" data-arg0="grill" aria-pressed="false" data-ar="مشويات" data-en="Grill">مشويات</button>
+                <button class="chip" data-action="appFilter" data-self="1" data-arg0="desserts" aria-pressed="false" data-ar="حلويات" data-en="Desserts">حلويات</button>
+              </div>
+            </div>
+            <div class="app-list" id="app-dishes"></div>
+          </div>
+          <div class="app-screen" data-app-screen="track" hidden>
+            <div class="app-card">
+              <h3 data-ar="طلبك الحالي" data-en="Your current order">طلبك الحالي</h3>
+              <div id="app-track-summary"><p data-ar="لسه مفيش طلب — ضيف أطباق من القائمة." data-en="No order yet — add dishes from the menu.">لسه مفيش طلب — ضيف أطباق من القائمة.</p></div>
+              <button class="app-cta" data-action="sendOrder" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+            </div>
+            <div class="app-card">
+              <div class="app-row"><h3 data-ar="حالة الطلب" data-en="Order status">حالة الطلب</h3><span class="app-chip"><span data-ar="المتوقع:" data-en="ETA:">المتوقع:</span> <b data-ar="•• دقيقة" data-en="•• min">•• دقيقة</b></span></div>
+              <ol class="tracksteps app-tracksteps">
+                <li class="track-step" data-track-step="0"><span class="t-dot" aria-hidden="true"></span><b data-ar="استلمنا الطلب" data-en="Order received">استلمنا الطلب</b></li>
+                <li class="track-step" data-track-step="1"><span class="t-dot" aria-hidden="true"></span><b data-ar="بيتحضر" data-en="Preparing">بيتحضر</b></li>
+                <li class="track-step" data-track-step="2"><span class="t-dot" aria-hidden="true"></span><b data-ar="في الطريق / جاهز" data-en="On its way / ready">في الطريق / جاهز</b></li>
+              </ol>
+              <button class="app-cta secondary" data-action="advanceTrack" data-ar="محاكاة تقدم" data-en="Simulate progress">محاكاة تقدم</button>
+            </div>
+          </div>
+          <div class="app-screen" data-app-screen="profile" hidden>
+            <div class="app-card app-loy">
+              <div class="app-row"><h3 data-ar="بطاقة الولاء" data-en="Loyalty card">بطاقة الولاء</h3><span class="app-loypoints" data-ar="•• نقطة" data-en="•• points">•• نقطة</span></div>
+              <span class="loy-bar" aria-hidden="true"><span class="loy-fill"></span></span>
+              <p data-ar="الهدية الجاية: طبق مجاني عند اكتمال النقاط." data-en="Next reward: a free dish when your points complete.">الهدية الجاية: طبق مجاني عند اكتمال النقاط.</p>
+            </div>
+            <div class="app-card">
+              <h3 data-ar="عنوان التوصيل المحفوظ" data-en="Saved delivery address">عنوان التوصيل المحفوظ</h3>
+              <p data-ar="شارع ••• — حي ••• — مدينة •••" data-en="••• Street — ••• District — ••• City">شارع ••• — حي ••• — مدينة •••</p>
+              <p class="app-muted" data-ar="طلبك الحالي:" data-en="Your current order:">طلبك الحالي:</p>
+              <p><b id="app-profile-count">٠ أصناف</b> · <span data-ar="الإجمالي: •• ج.م" data-en="Total: •• EGP">الإجمالي: •• ج.م</span></p>
+            </div>
+            <div class="app-card">
+              <h3 data-ar="طلبات سابقة" data-en="Past orders">طلبات سابقة</h3>
+              <ul class="app-past">
+                <li><span data-ar="طلب •• — مشويات للعائلة" data-en="Order •• — family grill">طلب •• — مشويات للعائلة</span><span data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span></li>
+                <li><span data-ar="طلب •• — فيليه سمك" data-en="Order •• — fish fillet">طلب •• — فيليه سمك</span><span data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span></li>
+              </ul>
+              <button class="app-cta secondary" data-action="reorder" data-ar="أعد طلب المعتاد" data-en="Reorder the usual">أعد طلب المعتاد</button>
+            </div>
+          </div>
+        </div>
+        <nav class="app-bottomnav" aria-label="App navigation / تنقل التطبيق">
+          <button data-app-target="home" aria-current="page"><span aria-hidden="true">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+          <button data-app-target="menu"><span aria-hidden="true">☰</span><span data-ar="القائمة" data-en="Menu">القائمة</span></button>
+          <button data-app-target="track"><span aria-hidden="true">◎</span><span data-ar="التتبع" data-en="Track">التتبع</span></button>
+          <button data-app-target="profile"><span aria-hidden="true">◉</span><span data-ar="حسابي" data-en="Profile">حسابي</span></button>
+        </nav>
+      </div>
+    </div></div>
   </div>
 </section>
 

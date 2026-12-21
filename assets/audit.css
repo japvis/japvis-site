@@ -89,3 +89,7 @@ footer .flinks a:hover{color:var(--txt)}
 .wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:70}
 @media(max-width:760px){.nav nav{display:none}.hero{padding:64px 0 44px}}
 @media(max-width:560px){form{padding:20px}section{padding:56px 0}header .btn{display:none}.brand img.logo{width:40px;height:40px}.brand .wm{font-size:18px;letter-spacing:3px}.langbtn{padding:6px 12px}.sample{padding:22px 18px}}
+
+a{min-height:44px}
+.btn,button{min-height:48px}
+input,select{min-height:48px}

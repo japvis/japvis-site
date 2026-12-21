@@ -3,15 +3,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 var LANG='ar';
 var CATNAME={women:{ar:'نسائي',en:'Women'},men:{ar:'رجالي',en:'Men'},acc:{ar:'إكسسوارات',en:'Accessories'}};
 var PRODUCTS=[
- {id:1,cat:'women',ar:'فستان ساتان أخضر زمردي',en:'Emerald satin dress',dar:'ساتان انسيابي بقصّة انسيابية وحزام خصر قابل للتعديل.',den:'Flowing satin, wrap silhouette, adjustable waist tie.',price:1450,old:1890,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#14532d,#22c55e)',colors:[{ar:'زمردي',en:'Emerald',hex:'#166534',g:'linear-gradient(160deg,#14532d,#22c55e)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'},{ar:'عنّابي',en:'Burgundy',hex:'#7f1d2d',g:'linear-gradient(160deg,#7f1d2d,#be123c)'}],tag:'new'},
- {id:2,cat:'women',ar:'بلوزة حرير عاجية',en:'Ivory silk blouse',dar:'حرير طبيعي بياقة كلاسيكية وأزرار لؤلؤية.',den:'Natural silk, classic collar, pearl buttons.',price:890,old:0,sizes:['S','M','L'],g:'linear-gradient(160deg,#f5eedd,#d9c9a3)',colors:[{ar:'عاجي',en:'Ivory',hex:'#e9dfc9',g:'linear-gradient(160deg,#f5eedd,#d9c9a3)'},{ar:'أبيض',en:'White',hex:'#ffffff',g:'linear-gradient(160deg,#ffffff,#e5e0d3)'}],tag:'best'},
- {id:3,cat:'women',ar:'تنورة بليسيه وردية',en:'Rose pleated skirt',dar:'بليسيه خفيف بطول ميدي وحزام مطاطي مريح.',den:'Light pleats, midi length, comfortable elastic waist.',price:760,old:980,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#f9a8d4,#be185d)',colors:[{ar:'وردي',en:'Rose',hex:'#ec4899',g:'linear-gradient(160deg,#f9a8d4,#be185d)'},{ar:'بيج',en:'Beige',hex:'#d6c3a3',g:'linear-gradient(160deg,#e7dcc3,#a68a5b)'}],tag:'new'},
- {id:4,cat:'men',ar:'قميص كتان بيج',en:'Beige linen shirt',dar:'كتان صيفي بقصّة عصرية وياقة صغيرة.',den:'Summer linen, modern cut, small collar.',price:720,old:0,sizes:['M','L','XL','XXL'],g:'linear-gradient(160deg,#e7dcc3,#a68a5b)',colors:[{ar:'بيج',en:'Beige',hex:'#c9b18a',g:'linear-gradient(160deg,#e7dcc3,#a68a5b)'},{ar:'أبيض',en:'White',hex:'#ffffff',g:'linear-gradient(160deg,#ffffff,#e5e0d3)'},{ar:'سماوي',en:'Sky',hex:'#7dd3fc',g:'linear-gradient(160deg,#bae6fd,#0284c7)'}],tag:'best'},
- {id:5,cat:'men',ar:'جاكيت جينز أسود',en:'Black denim jacket',dar:'جينز متين بأزرار معدنية وجيوب عملية.',den:'Durable denim, metal buttons, practical pockets.',price:1180,old:1450,sizes:['M','L','XL'],g:'linear-gradient(160deg,#374151,#111827)',colors:[{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'},{ar:'كحلي',en:'Navy',hex:'#1e3a8a',g:'linear-gradient(160deg,#1e3a8a,#3b82f6)'}],tag:'new'},
- {id:6,cat:'men',ar:'بنطلون تشينو كحلي',en:'Navy chino trousers',dar:'تشينو قطني بقصّة سليم وخصر مريح.',den:'Cotton chinos, slim fit, comfortable waist.',price:640,old:0,sizes:['30','32','34','36'],g:'linear-gradient(160deg,#1e3a8a,#3b82f6)',colors:[{ar:'كحلي',en:'Navy',hex:'#1e3a8a',g:'linear-gradient(160deg,#1e3a8a,#3b82f6)'},{ar:'رمادي',en:'Grey',hex:'#6b7280',g:'linear-gradient(160deg,#9ca3af,#374151)'}],tag:'best'},
- {id:7,cat:'acc',ar:'شنطة يد جلد طبيعي',en:'Natural leather handbag',dar:'جلد طبيعي بخياطة يدوية وبطانة قماشية.',den:'Genuine leather, hand stitching, fabric lining.',price:1650,old:2100,sizes:['One Size'],g:'linear-gradient(160deg,#92400e,#451a03)',colors:[{ar:'بني',en:'Brown',hex:'#92400e',g:'linear-gradient(160deg,#92400e,#451a03)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:'leather'},
- {id:8,cat:'acc',ar:'نظارة شمسية كلاسيك',en:'Classic sunglasses',dar:'إطار خفيف وعدسات مستقطبة بحماية UV400.',den:'Light frame, polarized UV400 lenses.',price:480,old:0,sizes:['One Size'],g:'linear-gradient(160deg,#f59e0b,#92400e)',colors:[{ar:'ذهبي',en:'Gold',hex:'#f59e0b',g:'linear-gradient(160deg,#f59e0b,#92400e)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:'new'},
- {id:9,cat:'acc',ar:'ساعة بسيطة بسوار جلد',en:'Minimal leather-strap watch',dar:'مينا بيضاء نظيفة وسوار جلد بني ومقاومة ماء 5ATM.',den:'Clean white dial, brown leather strap, 5ATM water resistance.',price:1320,old:1690,sizes:['One Size'],g:'linear-gradient(160deg,#78350f,#1c1917)',colors:[{ar:'بني',en:'Brown',hex:'#78350f',g:'linear-gradient(160deg,#78350f,#1c1917)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:'leather'}
+ {id:1,img:'assets/img/p1-dress.webp',cat:'women',ar:'فستان ساتان أخضر زمردي',en:'Emerald satin dress',dar:'ساتان انسيابي بقصّة انسيابية وحزام خصر قابل للتعديل.',den:'Flowing satin, wrap silhouette, adjustable waist tie.',price:1450,old:1890,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#14532d,#22c55e)',colors:[{ar:'زمردي',en:'Emerald',hex:'#166534',g:'linear-gradient(160deg,#14532d,#22c55e)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'},{ar:'عنّابي',en:'Burgundy',hex:'#7f1d2d',hue:-40,g:'linear-gradient(160deg,#7f1d2d,#be123c)'}],tag:'new'},
+ {id:2,img:'assets/img/p2-blouse.webp',cat:'women',ar:'بلوزة حرير عاجية',en:'Ivory silk blouse',dar:'حرير طبيعي بياقة كلاسيكية وأزرار لؤلؤية.',den:'Natural silk, classic collar, pearl buttons.',price:890,old:0,sizes:['S','M','L'],g:'linear-gradient(160deg,#f5eedd,#d9c9a3)',colors:[{ar:'عاجي',en:'Ivory',hex:'#e9dfc9',g:'linear-gradient(160deg,#f5eedd,#d9c9a3)'},{ar:'أبيض',en:'White',hex:'#ffffff',g:'linear-gradient(160deg,#ffffff,#e5e0d3)'}],tag:'best'},
+ {id:3,img:'assets/img/p3-skirt.webp',cat:'women',ar:'تنورة بليسيه وردية',en:'Rose pleated skirt',dar:'بليسيه خفيف بطول ميدي وحزام مطاطي مريح.',den:'Light pleats, midi length, comfortable elastic waist.',price:760,old:980,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#f9a8d4,#be185d)',colors:[{ar:'وردي',en:'Rose',hex:'#ec4899',g:'linear-gradient(160deg,#f9a8d4,#be185d)'},{ar:'بيج',en:'Beige',hex:'#d6c3a3',hue:25,g:'linear-gradient(160deg,#e7dcc3,#a68a5b)'}],tag:'new'},
+ {id:4,img:'assets/img/p4-shirt.webp',tag:'new',cat:'men',ar:'قميص كتان بيج',en:'Beige linen shirt',dar:'كتان صيفي بقصّة عصرية وياقة صغيرة.',den:'Summer linen, modern cut, small collar.',price:720,old:0,sizes:['M','L','XL','XXL'],g:'linear-gradient(160deg,#e7dcc3,#a68a5b)',colors:[{ar:'بيج',en:'Beige',hex:'#c9b18a',g:'linear-gradient(160deg,#e7dcc3,#a68a5b)'},{ar:'أبيض',en:'White',hex:'#ffffff',g:'linear-gradient(160deg,#ffffff,#e5e0d3)'},{ar:'سماوي',en:'Sky',hex:'#7dd3fc',hue:55,g:'linear-gradient(160deg,#bae6fd,#0284c7)'}],tag:'best'},
+ {id:5,img:'assets/img/p5-jacket.webp',cat:'men',ar:'جاكيت جينز أسود',en:'Black denim jacket',dar:'جينز متين بأزرار معدنية وجيوب عملية.',den:'Durable denim, metal buttons, practical pockets.',price:1180,old:1450,sizes:['M','L','XL'],g:'linear-gradient(160deg,#374151,#111827)',colors:[{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'},{ar:'كحلي',en:'Navy',hex:'#1e3a8a',hue:35,g:'linear-gradient(160deg,#1e3a8a,#3b82f6)'}],tag:'best'},
+ {id:6,img:'assets/img/p6-trousers.webp',tag:'best',cat:'men',ar:'بنطلون تشينو كحلي',en:'Navy chino trousers',dar:'تشينو قطني بقصّة سليم وخصر مريح.',den:'Cotton chinos, slim fit, comfortable waist.',price:640,old:0,sizes:['30','32','34','36'],g:'linear-gradient(160deg,#1e3a8a,#3b82f6)',colors:[{ar:'كحلي',en:'Navy',hex:'#1e3a8a',hue:35,g:'linear-gradient(160deg,#1e3a8a,#3b82f6)'},{ar:'رمادي',en:'Grey',hex:'#6b7280',g:'linear-gradient(160deg,#9ca3af,#374151)'}],tag:'best'},
+ {id:7,img:'assets/img/p7-bag.webp',cat:'acc',ar:'شنطة يد جلد طبيعي',en:'Natural leather handbag',dar:'جلد طبيعي بخياطة يدوية وبطانة قماشية.',den:'Genuine leather, hand stitching, fabric lining.',price:1650,old:2100,sizes:['One Size'],g:'linear-gradient(160deg,#92400e,#451a03)',colors:[{ar:'بني',en:'Brown',hex:'#92400e',g:'linear-gradient(160deg,#92400e,#451a03)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:'leather'},
+ {id:8,img:'assets/img/p8-sunglasses.webp',cat:'acc',ar:'نظارة شمسية كلاسيك',en:'Classic sunglasses',dar:'إطار خفيف وعدسات مستقطبة بحماية UV400.',den:'Light frame, polarized UV400 lenses.',price:480,old:0,sizes:['One Size'],g:'linear-gradient(160deg,#f59e0b,#92400e)',colors:[{ar:'ذهبي',en:'Gold',hex:'#f59e0b',g:'linear-gradient(160deg,#f59e0b,#92400e)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:''},
+ {id:9,img:'assets/img/p9-watch.webp',tag:'',cat:'acc',ar:'ساعة بسيطة بسوار جلد',en:'Minimal leather-strap watch',dar:'مينا بيضاء نظيفة وسوار جلد بني ومقاومة ماء 5ATM.',den:'Clean white dial, brown leather strap, 5ATM water resistance.',price:1320,old:1690,sizes:['One Size'],g:'linear-gradient(160deg,#78350f,#1c1917)',colors:[{ar:'بني',en:'Brown',hex:'#78350f',g:'linear-gradient(160deg,#78350f,#1c1917)'},{ar:'أسود',en:'Black',hex:'#141310',g:'linear-gradient(160deg,#374151,#111827)'}],tag:'leather'}
 ];
 var cart=[];var modalId=null,modalSize=null,modalColor=0,modalQtyVal=1;
 var wishlist={};var wishOnly=false;
@@ -36,7 +36,7 @@ function shirtSVG(){return '<svg width="90" height="90" viewBox="0 0 24 24" fill
 function dotsHTML(p){return '<span class="dots" aria-hidden="true">'+(p.colors||[]).map(function(c){return '<span class="dot" data-bg="'+c.hex+'"></span>';}).join('')+'</span>';}
 function wishBtnHTML(p,cls){var on=!!wishlist[p.id];return '<button class="wishheart '+(cls||'')+(on?' on':'')+'" data-action="toggleWish" data-arg0="'+p.id+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+(LANG==='ar'?'المفضلة: ':'Wishlist: ')+esc(pname(p))+'">'+heartSVG()+'</button>';}
 function prodCardHTML(p){
-  return '<div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+(p.tag==='new'?'<span class="newtag">'+(LANG==='ar'?'جديد':'NEW')+'</span>':'')+'<div class="shape">'+shirtSVG()+'</div></div>'+wishBtnHTML(p,'prod-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+esc(pname(p))+'</h3>'+dotsHTML(p)+'<div class="row"><span><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</span><button class="addbtn" data-action="openModal" data-arg0="'+p.id+'">'+(LANG==='ar'?'عرض سريع':'Quick view')+'</button></div></div>';
+  return '<div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+(p.tag==='new'?'<span class="newtag">'+(LANG==='ar'?'جديد':'NEW')+'</span>':'')+'<img class="pimg" src="'+p.img+'" alt="'+esc(pname(p))+'" loading="lazy" width="496" height="496"></div>'+wishBtnHTML(p,'prod-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+esc(pname(p))+'</h3>'+dotsHTML(p)+'<div class="row"><span><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</span><button class="addbtn" data-action="openModal" data-arg0="'+p.id+'">'+(LANG==='ar'?'عرض سريع':'Quick view')+'</button></div></div>';
 }
 function renderProducts(){
   var el=document.getElementById('products');if(!el)return;el.innerHTML='';
@@ -52,10 +52,10 @@ function renderProducts(){
   if(!shown){el.innerHTML='<p class="u-fa5dda">'+(wishOnly?(LANG==='ar'?'المفضلة فاضية — حط قلب على القطع اللي تعجبك':'Your wishlist is empty — heart the pieces you love'):(LANG==='ar'?'لا توجد قطع هنا':'No pieces here'))+'</p>';}
 }
 function railCardHTML(p){
-  return '<div class="rail-card"><div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<div class="shape">'+shirtSVG()+'</div></div>'+wishBtnHTML(p,'rail-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+esc(pname(p))+'</h3><div class="row"><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</div></div></div>';
+  return '<div class="rail-card"><div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<img class="pimg" src="'+p.img+'" alt="'+esc(pname(p))+'" loading="lazy" width="496" height="496"></div>'+wishBtnHTML(p,'rail-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+esc(pname(p))+'</h3><div class="row"><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</div></div></div>';
 }
 function renderRails(){
-  var map={'rail-new':function(p){return p.tag==='new';},'rail-best':function(p){return p.tag==='best'||p.old;},'rail-leather':function(p){return p.tag==='leather'||p.cat==='acc';}};
+  var map={'rail-new':function(p){return p.tag==='new';},'rail-best':function(p){return p.tag==='best';},'rail-leather':function(p){return p.cat==='acc';}};
   Object.keys(map).forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     el.innerHTML=PRODUCTS.filter(map[id]).map(railCardHTML).join('');
@@ -89,7 +89,7 @@ function openModal(id){
   var p=PRODUCTS.find(function(x){return x.id===id});if(!p)return;
   modalId=id;modalSize=p.sizes[0];modalColor=0;modalQtyVal=1;
   document.getElementById('mqtyVal').textContent='1';
-  document.getElementById('mart').style.background=p.g;
+  var _mi=document.getElementById('martimg');if(_mi){_mi.src=p.img;_mi.alt=pname(p);_mi.style.filter='';}document.getElementById('mart').style.background=p.g;
   document.getElementById('mcat').textContent=CATNAME[p.cat][LANG];
   document.getElementById('mname').textContent=pname(p);
   document.getElementById('mdesc').textContent=pdesc(p);
@@ -100,7 +100,7 @@ function openModal(id){
     var b=document.createElement('button');b.className='swatch'+(i===0?' on':'');b.setAttribute('aria-pressed',i===0?'true':'false');
     b.setAttribute('aria-label',(LANG==='ar'?'لون ':'Colour ')+(LANG==='ar'?c.ar:c.en));
     b.innerHTML='<span class="sw-dot" data-bg="'+c.hex+'"></span><span>'+esc(LANG==='ar'?c.ar:c.en)+'</span>';
-    b.onclick=function(){modalColor=i;document.getElementById('mart').style.background=c.g;mc.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});b.classList.add('on');b.setAttribute('aria-pressed','true');};
+    b.onclick=function(){modalColor=i;document.getElementById('mart').style.background=c.g;var _mi2=document.getElementById('martimg');if(_mi2){_mi2.style.filter=c.hue?('hue-rotate('+c.hue+'deg) saturate(1.05)'):'';}mc.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});b.classList.add('on');b.setAttribute('aria-pressed','true');};
     mc.appendChild(b);
   });
   var sz=document.getElementById('msizes');sz.innerHTML='';
@@ -117,7 +117,7 @@ function addToCart(id,size,qty,color){
   if(found)found.qty+=qty;else cart.push({id:id,size:size,qty:qty,color:color});
   renderCart();
 }
-function changeQty(idx,delta){if(!cart[idx])return;cart[idx].qty+=delta;if(cart[idx].qty<1)cart.splice(idx,1);renderCart();}
+function changeQty(idx,delta){if(!cart[idx])return;cart[idx].qty=Math.min(9,cart[idx].qty+delta);if(cart[idx].qty<1)cart.splice(idx,1);renderCart();}
 function cartTotals(){var sub=0;cart.forEach(function(c){var p=PRODUCTS.find(function(x){return x.id===c.id});sub+=p.price*c.qty;});return{sub:sub};}
 function renderCart(){
   var count=cartCount();
@@ -141,15 +141,15 @@ function goCheckout(){closeCart();document.getElementById('checkout').scrollInto
 function orderText(name){
   var lines=cart.map(function(c){var p=PRODUCTS.find(function(x){return x.id===c.id});return '- '+pname(p)+' ('+(LANG==='ar'?'مقاس':'size')+' '+c.size+'، '+(LANG==='ar'?'لون':'colour')+' '+cname(p,c.color)+') × '+c.qty+' = '+money();});
   var ship=shipFree()?(LANG==='ar'?'مجاني':'Free'):money();
-  return (LANG==='ar')?('أهلًا متجر الأناقة، أنا '+name+'. عايز أطلب:\n'+lines.join('\n')+'\nالمجموع الفرعي: '+money()+'\nالشحن: '+ship+'\nالإجمالي: '+money()):('Hello Al Anaqa, I am '+name+'. I would like to order:\n'+lines.join('\n')+'\nSubtotal: '+money()+'\nShipping: '+ship+'\nTotal: '+money());
+  return (LANG==='ar')?('أهلًا متجر الأناقة، '+(name?('أنا '+name+'. '):'')+'عايز أطلب:\n'+lines.join('\n')+'\nالمجموع الفرعي: '+money()+'\nالشحن: '+ship+'\nالإجمالي: '+money()):('Hello Al Anaqa, '+(name?('I am '+name+'. '):'')+'I would like to order:\n'+lines.join('\n')+'\nSubtotal: '+money()+'\nShipping: '+ship+'\nTotal: '+money());
 }
 function sendWhatsApp(){
-  if(!cart.length){alert(LANG==='ar'?'السلة فاضية، ضيف منتج الأول':'Cart is empty, add an item first');return;}
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(orderText('')),'_blank','noopener,noreferrer');
+  if(!cart.length){toast(LANG==='ar'?'السلة فاضية، ضيف منتج الأول':'Cart is empty, add an item first');return;}
+  if(!guardSend())return;window.open('https://wa.me/201009888012?text='+encodeURIComponent(orderText('')),'_blank','noopener,noreferrer');
 }
 function checkout(e){
   e.preventDefault();
-  if(!cart.length){alert(LANG==='ar'?'السلة فاضية، اختار منتجات الأول':'Cart is empty, pick items first');return;}
+  if(!cart.length){toast(LANG==='ar'?'السلة فاضية، اختار منتجات الأول':'Cart is empty, pick items first');return;}
   var n=document.getElementById('c-name').value,ph=document.getElementById('c-phone').value,ci=document.getElementById('c-city').value,pay=document.getElementById('c-pay').value,ad=document.getElementById('c-addr').value;
   var c=document.getElementById('confirm');
   c.innerHTML=(LANG==='ar')?('<b>طلبك جاهز يا '+esc(n)+'</b><br>الإجمالي: '+money()+' — '+esc(pay)+'<br>هنفتح واتساب دلوقتي لتأكيد الطلب والتوصيل.'):('<b>Order ready, '+esc(n)+'</b><br>Total: '+money()+' — '+esc(pay)+'<br>Opening WhatsApp to confirm your order.');
@@ -161,7 +161,7 @@ function checkout(e){
 function appCardHTML(p){
   var sel=appSizeSel[p.id]||p.sizes[0];
   var chips=p.sizes.map(function(s){return '<button class="app-size'+(s===sel?' on':'')+'" data-action="appPickSize" data-arg0="'+p.id+'" data-arg1="'+esc(s)+'" aria-pressed="'+(s===sel?'true':'false')+'">'+esc(s)+'</button>';}).join('');
-  return '<div class="app-prod"><div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<div class="shape">'+shirtSVG()+'</div></div>'+wishBtnHTML(p,'app-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><b>'+esc(pname(p))+'</b>'+dotsHTML(p)+'<div class="row"><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</div><div class="app-sizes" role="group" aria-label="'+(LANG==='ar'?'المقاس':'Size')+'">'+chips+'</div><button class="app-add" data-action="appAdd" data-arg0="'+p.id+'">'+(LANG==='ar'?'ضيف للسلة':'Add to bag')+'</button></div></div>';
+  return '<div class="app-prod"><div class="art" data-bg="'+p.g+'" data-action="openModal" data-arg0="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(pname(p))+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<img class="pimg" src="'+p.img+'" alt="'+esc(pname(p))+'" loading="lazy" width="496" height="496"></div>'+wishBtnHTML(p,'app-wish')+'<div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><b>'+esc(pname(p))+'</b>'+dotsHTML(p)+'<div class="row"><span class="price">'+money()+'</span>'+(p.old?'<span class="old">'+money()+'</span>':'')+'</div><div class="app-sizes" role="group" aria-label="'+(LANG==='ar'?'المقاس':'Size')+'">'+chips+'</div><button class="app-add" data-action="appAdd" data-arg0="'+p.id+'">'+(LANG==='ar'?'ضيف للسلة':'Add to bag')+'</button></div></div>';
 }
 function renderApp(){
   var rail=document.getElementById('appHomeRail');
@@ -254,3 +254,12 @@ document.addEventListener('keydown',function(e){
   if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.dataset.action==='openModal'){e.preventDefault();openModal(Number(e.target.dataset.arg0));}
 });
 renderProducts();renderRails();renderCart();renderApp();syncWishUI();
+
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
+
+function saveFashion(){try{localStorage.setItem('japvis-fashion-state',JSON.stringify({cart:cart,wishlist:wishlist}));}catch(e){}}
+function loadFashion(){try{var raw=localStorage.getItem('japvis-fashion-state');if(!raw)return;var st=JSON.parse(raw);if(Array.isArray(st.cart))cart=st.cart;if(st.wishlist)wishlist=st.wishlist;}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='japvis-fashion-state'){loadFashion();renderCart();renderProducts();renderRails();}});
+loadFashion();
+var __rc=renderCart;renderCart=function(){__rc();saveFashion();};

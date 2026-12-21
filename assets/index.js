@@ -22,8 +22,29 @@ function tab(btn,id){
 }
 function sendWA(e){
   e.preventDefault();
-  function selText(id){var el=document.getElementById(id),o=el.options[el.selectedIndex];return (o&&o.dataset[LANG])?o.dataset[LANG]:el.value;}
-  var n=document.getElementById('f-name').value.trim(),t=selText('f-type'),c=selText('f-country'),s=selText('f-stage'),m=document.getElementById('f-msg').value.trim();
-  var txt=(LANG==='ar')?('أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. مرحلة الشركة: '+s+'. '+m):('Hello JAPVIS, I am '+n+' from '+c+'. I want to start a project: '+t+'. Company stage: '+s+'. '+m);
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
+  function selText(id){var el=document.getElementById(id);if(!el)return '';var o=el.options[el.selectedIndex];return (o&&o.dataset[LANG])?o.dataset[LANG]:el.value;}
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  var n=val('f-name'),ph=val('f-phone'),em=val('f-email'),t=selText('f-type'),c=selText('f-country'),s=selText('f-stage'),b=selText('f-budget'),tm=selText('f-timing'),m=val('f-msg');
+  var src=window.__leadSource?(' '+(LANG==='ar'?'(وصلت من: ':'(Source: ')+window.__leadSource+')'):'';
+  var txt=(LANG==='ar')
+    ?('أهلًا JAPVIS، أنا '+n+' من '+c+'.\nنوع المشروع: '+t+'\nمرحلة الشركة: '+s+'\nالميزانية التقريبية: '+b+'\nبداية المشروع: '+tm+'\nرقمي: '+ph+(em?('\nبريدي: '+em):'')+(m?('\nعن المشروع: '+m):'')+src)
+    :('Hello JAPVIS, I am '+n+' from '+c+'.\nProject type: '+t+'\nCompany stage: '+s+'\nApproximate budget: '+b+'\nStart timing: '+tm+'\nMy number: '+ph+(em?('\nMy email: '+em):'')+(m?('\nAbout the project: '+m):'')+src);
+  var url='https://wa.me/201009888012?text='+encodeURIComponent(txt);
+  var conf=document.getElementById('formConfirm');if(conf){conf.hidden=false;var cw=document.getElementById('confirmWa');if(cw)cw.href=url;conf.scrollIntoView({behavior:'smooth',block:'center'});}
+  window.open(url,'_blank','noopener,noreferrer');
 }
+document.addEventListener('DOMContentLoaded',function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('lang')==='en'){applyLang('en');}
+  var typeMap={website:0,store:1,booking:2,restaurant:1,app:3,system:4,care:5};
+  var srcMap={store:'نموذج متجر الملابس',booking:'نموذج حجز العيادة',restaurant:'نموذج المطعم',website:'الموقع',app:'الموقع'};
+  var tp=q.get('type');
+  if(tp&&typeMap[tp]!==undefined){var sel=document.getElementById('f-type');if(sel)sel.selectedIndex=typeMap[tp];window.__leadSource=srcMap[tp]||'';}
+  document.querySelectorAll('[data-type]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var k=a.getAttribute('data-type');var sel=document.getElementById('f-type');
+      if(sel&&typeMap[k]!==undefined)sel.selectedIndex=typeMap[k];
+      window.__leadSource=srcMap[k]||'';
+    });
+  });
+});

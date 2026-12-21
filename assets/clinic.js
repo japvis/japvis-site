@@ -4,7 +4,7 @@ var LANG='ar';
 var SERVICES=[
  {id:1,ar:'كشف وفحص شامل',en:'Check-up & full exam',dar:'فحص كامل وخطة علاج مكتوبة مع أشعة عند الحاجة.',den:'Full examination and a written treatment plan, X-ray if needed.'},
  {id:2,ar:'تنظيف وتلميع',en:'Cleaning & polishing',dar:'إزالة جير وتلميع وحماية من التسوس بالفلورايد.',den:'Scaling, polishing and fluoride protection.'},
- {id:3,ar:'تبييض بالليزر',en:'Laser whitening',dar:'تبييض في جلسة واحدة بنتيجة ملحوظة من أول مرة.',den:'Whitening in one session with a noticeable result from the first visit.'},
+ {id:3,ar:'تبييض بالليزر',en:'Laser whitening',dar:'تبييض بالليزر بإشراف طبيب الأسنان بعد فحص وتقييم الحالة.',den:'Laser whitening supervised by the dentist after an examination and assessment.'},
  {id:4,ar:'حشو تجميلي',en:'Cosmetic filling',dar:'حشو بلون السن بمادة تجميلية عالية الجودة.',den:'Tooth-coloured premium cosmetic filling.'},
  {id:5,ar:'تركيب زرعة',en:'Dental implant',dar:'زرعة تيتانيوم سويسرية مع تاج زيركون وضمان مكتوب.',den:'Swiss titanium implant with zirconia crown and written warranty.'},
  {id:6,ar:'تقويم شفاف',en:'Clear aligners',dar:'تقويم شفاف قابل للإزالة مع متابعة رقمية شهرية.',den:'Removable clear aligners with monthly digital follow-up.'}
@@ -100,19 +100,19 @@ function renderSummary(){
 }
 function confirmBooking(e){
   e.preventDefault();
-  if(!sel.svc||!sel.doc||!sel.slot){alert(LANG==='ar'?'اختار الخدمة والدكتور والموعد الأول':'Please choose service, doctor and time first');return;}
+  if(!sel.svc||!sel.doc||!sel.slot){toast(LANG==='ar'?'اختار الخدمة والدكتور والموعد الأول':'Please choose service, doctor and time first');return;}
   var n=document.getElementById('p-name').value,ph=document.getElementById('p-phone').value;
   var s=SERVICES.find(function(x){return x.id===sel.svc});var d=DOCTORS.find(function(x){return x.id===sel.doc});
   var when=dayLabel(sel.day)+' '+sel.slot;
   lastBooking={svc:sel.svc,doc:sel.doc,day:sel.day,slot:sel.slot,name:n};
   var c=document.getElementById('confirm');
   var waMsg=(LANG==='ar')?('أهلًا '+n+'، تم تأكيد حجزك في عيادة النور.\nالخدمة: '+s.ar+'\nالدكتور: '+d.ar+'\nالموعد: '+when+'\nهنبعتلك تذكير قبل الموعد بوقت كافٍ. نورتنا!'):('Hello '+n+', your booking at Al Noor Clinic is confirmed.\nService: '+s.en+'\nDoctor: '+d.en+'\nWhen: '+when+'\nWe will remind you well before your visit. See you soon!');
-  c.innerHTML='<h3 class="u-13076d">'+(LANG==='ar'?'تم الحجز بنجاح':'Booking confirmed')+'</h3><p class="u-d38315">'+(LANG==='ar'?'دي رسالة التأكيد اللي هتوصل للمريض على واتساب:':'This is the confirmation the patient receives on WhatsApp:')+'</p><div class="wa-preview"><div class="bubble">'+esc(waMsg).replace(/\n/g,'<br>')+'<small>'+sel.slot+' ✓✓</small></div></div><div class="u-69ac03"><button class="btn" data-action="sendWA">'+(LANG==='ar'?'ابعت التأكيد واتساب':'Send confirmation on WhatsApp')+'</button></div>';
+  c.innerHTML='<h3 class="u-13076d">'+(LANG==='ar'?'تم الحجز بنجاح':'Booking confirmed')+'</h3><p class="u-d38315">'+(LANG==='ar'?'دي رسالة التأكيد اللي هتوصل للمريض على واتساب:':'This is the confirmation the patient receives on WhatsApp:')+'</p><div class="wa-preview"><div class="bubble">'+esc(waMsg).replace(/\n/g,'<br>')+'<small>'+sel.slot+' ✓✓</small></div></div><div class="u-69ac03"><button class="btn" data-action="sendWA">'+(LANG==='ar'?'عايز نظام حجز زي ده لعيادتي':'I want a booking system like this')+'</button></div>';
   c.classList.add('show');c.scrollIntoView({behavior:'smooth'});
-  window._waMsg=waMsg;window._phone=ph;
+  window._waMsg=waMsg;window._phone=ph;window._leadInfo=(LANG==='ar'?s.ar:s.en)+' — '+(LANG==='ar'?d.ar:d.en)+' — '+when+' — '+n+' / '+ph;
   renderApp();
 }
-function sendWA(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(window._waMsg||''),'_blank','noopener,noreferrer');}
+function sendWA(){if(!guardSend())return;var lead=(LANG==='ar')?('أهلًا JAPVIS، جرّبت نموذج حجز العيادة على موقعكم وعايز نظام حجز زي ده لعيادتي.\n(حجز تجريبي: '+(window._leadInfo||'')+')'):('Hello JAPVIS, I tried the clinic booking demo on your site and I want a booking system like this for my clinic.\n(Demo booking: '+(window._leadInfo||'')+')');window.open('https://wa.me/201009888012?text='+encodeURIComponent(lead),'_blank','noopener,noreferrer');}
 
 /* ---------- Before/after sliders ---------- */
 function initBA(){
@@ -232,3 +232,12 @@ function applyLang(l){
 }
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
 renderServices();renderDoctors();renderDays();renderSlots();renderSummary();renderApp();initBA();
+
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
+
+function saveClinic(){try{localStorage.setItem('japvis-clinic-state',JSON.stringify({sel:sel}));}catch(e){}}
+function loadClinic(){try{var raw=localStorage.getItem('japvis-clinic-state');if(!raw)return;var st=JSON.parse(raw);if(st.sel)sel=st.sel;}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='japvis-clinic-state'){loadClinic();renderServices();renderDoctors();renderDays();renderSlots();renderSummary();renderApp();}});
+loadClinic();
+var __rs=renderSummary;renderSummary=function(){__rs();saveClinic();};

@@ -2,20 +2,20 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 
 var LANG='ar';
 var DISHES=[
- {id:1,cat:'starters',ar:'حمص بالطحينة والصنوبر',en:'Hummus with pine nuts',dar:'حمص كريمي بزيت زيتون بكر وصنوبر محمص وخبز ساخن.',den:'Silky hummus, virgin olive oil, toasted pine nuts, warm bread.',price:95,tag:'pop',g:'linear-gradient(135deg,#e8c97a,#b9842e)'},
- {id:2,cat:'starters',ar:'سلطة الذوق الخاصة',en:'Al Thawq signature salad',dar:'خضار موسمية وجبن ماعز وعسل وجوز محمص.',den:'Seasonal greens, goat cheese, honey and toasted walnuts.',price:120,tag:'chef',g:'linear-gradient(135deg,#7fae4c,#3d6b24)'},
- {id:3,cat:'starters',ar:'شوربة عدس بالليمون',en:'Lentil soup with lemon',dar:'عدس أصفر بكمون وليمون وخبز محمص بالثوم.',den:'Golden lentils, cumin, lemon and garlic croutons.',price:75,tag:null,g:'linear-gradient(135deg,#e67e22,#a34d12)'},
- {id:4,cat:'mains',ar:'فيليه سمك بالزبدة والليمون',en:'Butter-lemon fish fillet',dar:'فيليه قاروص بزبدة بنية وليمون وأعشاب، مع أرز بالزعفران.',den:'Sea bass fillet, brown butter, lemon herbs, saffron rice.',price:340,tag:'chef',g:'linear-gradient(135deg,#4f8cff,#274b8f)'},
- {id:5,cat:'mains',ar:'دجاج محشي بالأرز والمكسرات',en:'Stuffed chicken, rice & nuts',dar:'نصف دجاجة محشية أرز بالخلطة والمكسرات، صوص دبس رمان.',den:'Half chicken stuffed with spiced rice and nuts, pomegranate sauce.',price:280,tag:'pop',g:'linear-gradient(135deg,#c0392b,#6e1f16)'},
- {id:6,cat:'mains',ar:'باستا الكريمة والفطر',en:'Creamy mushroom pasta',dar:'فيتوتشيني بصوص كريمة وفطر بري وبارميزان.',den:'Fettuccine, cream sauce, wild mushrooms, parmesan.',price:230,tag:null,g:'linear-gradient(135deg,#f3ead9,#b8a888)'},
- {id:7,cat:'grill',ar:'مشويات مشكلة للعائلة',en:'Family mixed grill',dar:'كباب وكفتة وريش ودجاج مشوي، خبز وطحينة وسلطة. تكفي ٤ أفراد.',den:'Kebab, kofta, ribs and grilled chicken with bread, tahini and salad. Serves 4.',price:720,tag:'pop',g:'linear-gradient(135deg,#8e5b2f,#4a2d12)'},
- {id:8,cat:'grill',ar:'ستيك ريب آي ٣٠٠ جرام',en:'Ribeye steak 300g',dar:'ريب آي معتق على الفحم، زبدة أعشاب وبطاطس مهروسة.',den:'Dry-aged ribeye over charcoal, herb butter, mashed potatoes.',price:560,tag:'chef',g:'linear-gradient(135deg,#6e1f16,#2b0d08)'},
- {id:9,cat:'desserts',ar:'كنافة نابلسية',en:'Nablus kunafa',dar:'كنافة ناعمة بجبن عكاوي وقطر خفيف وفستق حلبي.',den:'Fine kunafa, Akkawi cheese, light syrup, Aleppo pistachio.',price:110,tag:'pop',g:'linear-gradient(135deg,#f1c40f,#b8860b)'},
- {id:10,cat:'desserts',ar:'تشيز كيك التوت',en:'Berry cheesecake',dar:'تشيز كيك مخبوز بصوص توت بري طازج.',den:'Baked cheesecake with fresh berry coulis.',price:130,tag:'new',g:'linear-gradient(135deg,#9b59b6,#4a235a)'}
+ {id:1,img:'assets/img/d-hummus.webp',cat:'starters',ar:'حمص بالطحينة والصنوبر',en:'Hummus with pine nuts',dar:'حمص كريمي بزيت زيتون بكر وصنوبر محمص وخبز ساخن.',den:'Silky hummus, virgin olive oil, toasted pine nuts, warm bread.',price:95,tag:'pop',g:'linear-gradient(135deg,#e8c97a,#b9842e)'},
+ {id:2,img:'assets/img/d-salad.webp',cat:'starters',ar:'سلطة الذوق الخاصة',en:'Al Thawq signature salad',dar:'خضار موسمية وجبن ماعز وعسل وجوز محمص.',den:'Seasonal greens, goat cheese, honey and toasted walnuts.',price:120,tag:'chef',g:'linear-gradient(135deg,#7fae4c,#3d6b24)'},
+ {id:3,img:'assets/img/d-soup.webp',cat:'starters',ar:'شوربة عدس بالليمون',en:'Lentil soup with lemon',dar:'عدس أصفر بكمون وليمون وخبز محمص بالثوم.',den:'Golden lentils, cumin, lemon and garlic croutons.',price:75,tag:null,g:'linear-gradient(135deg,#e67e22,#a34d12)'},
+ {id:4,img:'assets/img/d-grilled-chicken.webp',cat:'mains',ar:'دجاج مشوي بالأرز والخضار',en:'Grilled chicken with rice & vegetables',dar:'صدر دجاج مشوي على الفحم مع أرز متبل وخضار مشوية.',den:'Charcoal-grilled chicken breast with spiced rice and grilled vegetables.',price:340,tag:'chef',g:'linear-gradient(135deg,#4f8cff,#274b8f)'},
+ {id:5,img:'assets/img/d-oriental-rice.webp',cat:'mains',ar:'دجاج محشي بالأرز والمكسرات',en:'Stuffed chicken, rice & nuts',dar:'نصف دجاجة محشية أرز بالخلطة والمكسرات، صوص دبس رمان.',den:'Half chicken stuffed with spiced rice and nuts, pomegranate sauce.',price:280,tag:'pop',g:'linear-gradient(135deg,#c0392b,#6e1f16)'},
+ {id:6,img:'assets/img/d-pasta.webp',cat:'mains',ar:'باستا الكريمة والفطر',en:'Creamy mushroom pasta',dar:'فيتوتشيني بصوص كريمة وفطر بري وبارميزان.',den:'Fettuccine, cream sauce, wild mushrooms, parmesan.',price:230,tag:null,g:'linear-gradient(135deg,#f3ead9,#b8a888)'},
+ {id:7,img:'assets/img/d-skewers.webp',cat:'grill',ar:'مشويات مشكلة للعائلة',en:'Family mixed grill',dar:'كباب وكفتة وريش ودجاج مشوي، خبز وطحينة وسلطة. تكفي ٤ أفراد.',den:'Kebab, kofta, ribs and grilled chicken with bread, tahini and salad. Serves 4.',price:720,tag:'pop',g:'linear-gradient(135deg,#8e5b2f,#4a2d12)'},
+ {id:8,img:'assets/img/d-platter.webp',cat:'grill',ar:'ستيك ريب آي ٣٠٠ جرام',en:'Ribeye steak 300g',dar:'ريب آي معتق على الفحم، زبدة أعشاب وبطاطس مهروسة.',den:'Dry-aged ribeye over charcoal, herb butter, mashed potatoes.',price:560,tag:'chef',g:'linear-gradient(135deg,#6e1f16,#2b0d08)'},
+ {id:9,img:'assets/img/d-kunafa.webp',cat:'desserts',ar:'كنافة نابلسية',en:'Nablus kunafa',dar:'كنافة ناعمة بجبن عكاوي وقطر خفيف وفستق حلبي.',den:'Fine kunafa, Akkawi cheese, light syrup, Aleppo pistachio.',price:110,tag:'pop',g:'linear-gradient(135deg,#f1c40f,#b8860b)'},
+ {id:10,img:'assets/img/d-juice.webp',cat:'desserts',ar:'عصير برتقال بالنعناع',en:'Orange mint juice',dar:'عصير برتقال طبيعي يُعصر عند الطلب مع نعناع طازج.',den:'Fresh-squeezed orange juice with fresh mint.',price:130,tag:'new',g:'linear-gradient(135deg,#9b59b6,#4a235a)'}
 ];
 var COMBOS=[
  {id:'c1',ar:'كومبو العيلة',en:'Family combo',dar:'مشويات مشكلة + حمص + سلطة الذوق + كنافة — وليمة كاملة للعيلة.',den:'Mixed grill + hummus + signature salad + kunafa — a full family feast.',price:990,g:'linear-gradient(135deg,#8e5b2f,#4a2d12)'},
- {id:'c2',ar:'كومبو البحر',en:'Sea combo',dar:'فيليه سمك + شوربة عدس + تشيز كيك توت — غداء خفيف ومتكامل.',den:'Fish fillet + lentil soup + berry cheesecake — a light, complete lunch.',price:540,g:'linear-gradient(135deg,#4f8cff,#274b8f)'},
+ {id:'c2',ar:'كومبو المشويات',en:'Grill combo',dar:'دجاج مشوي + شوربة عدس + كنافة — غداء متكامل.',den:'Grilled chicken + lentil soup + kunafa — a complete lunch.',price:540,g:'linear-gradient(135deg,#4f8cff,#274b8f)'},
  {id:'c3',ar:'كومبو الثنائي',en:'Duo combo',dar:'دجاج محشي + باستا كريمة + كنافة — عشاء لشخصين على ذوقكم.',den:'Stuffed chicken + creamy pasta + kunafa — dinner for two, your way.',price:610,g:'linear-gradient(135deg,#c0392b,#6e1f16)'}
 ];
 var EXTRAS=[
@@ -81,7 +81,7 @@ function renderDishes(){
     shown++;
     var div=document.createElement('div');div.className='dish';
     var tag=d.tag?'<span class="tag">'+esc(TAGS[d.tag][LANG])+'</span>':'';
-    div.innerHTML='<div class="art" data-bg="'+d.g+'" aria-hidden="true"></div>'+tag+'<h3>'+esc(LANG==='ar'?d.ar:d.en)+'</h3><p>'+esc(LANG==='ar'?d.dar:d.den)+'</p><div class="row"><button class="addbtn" data-action="openCustomize" data-arg0="'+d.id+'">'+t('خصّص واطلب','Customize & add')+'</button><span class="price">'+priceTxt()+'</span></div>';
+    div.innerHTML='<img class="dimg" src="'+d.img+'" alt="'+esc(LANG==='ar'?d.ar:d.en)+'" loading="lazy" width="496" height="496">'+tag+'<h3>'+esc(LANG==='ar'?d.ar:d.en)+'</h3><p>'+esc(LANG==='ar'?d.dar:d.den)+'</p><div class="row"><button class="addbtn" data-action="openCustomize" data-arg0="'+d.id+'">'+t('خصّص واطلب','Customize & add')+'</button><span class="price">'+priceTxt()+'</span></div>';
     el.appendChild(div);
   });
   var nr=document.getElementById('noresults');if(nr)nr.hidden=shown>0;
@@ -168,7 +168,7 @@ function renderCart(){
 }
 function lineQty(idx,delta){
   var l=cartLines[idx];if(!l)return;
-  l.qty+=delta;
+  l.qty=Math.min(20,l.qty+delta);
   if(l.qty<=0)cartLines.splice(idx,1);
   renderCart();
 }
@@ -179,8 +179,10 @@ function sendOrder(){
     var opts=lineOpts(l);
     return '- '+lineTitle(l)+(opts?' ('+opts+')':'')+' × '+l.qty+' = '+priceTxt();
   });
-  var txt=(LANG==='ar')?('أهلًا مطعم الذوق، عايز أطلب:\n'+lines.join('\n')+'\nالإجمالي: •• ج.م ('+countTxt(cartCount())+')'):('Hello Al Thawq, I would like to order:\n'+lines.join('\n')+'\nTotal: •• EGP ('+countTxt(cartCount())+')');
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
+  var cname=((document.getElementById('coName')||{}).value||'').trim();var cphone=((document.getElementById('coPhone')||{}).value||'').trim();var caddr=((document.getElementById('coAddr')||{}).value||'').trim();
+  var who=(cname?((LANG==='ar'?'الاسم: ':'Name: ')+cname+'\n'):'')+(cphone?((LANG==='ar'?'الهاتف: ':'Phone: ')+cphone+'\n'):'')+(caddr?((LANG==='ar'?'العنوان: ':'Address: ')+caddr+'\n'):'');
+  var txt=(LANG==='ar')?('أهلًا مطعم الذوق، عايز أطلب:\n'+lines.join('\n')+'\nالإجمالي: •• ج.م ('+countTxt(cartCount())+')\n'+who+'(نموذج تجريبي من موقع JAPVIS)'):('Hello Al Thawq, I would like to order:\n'+lines.join('\n')+'\nTotal: •• EGP ('+countTxt(cartCount())+')\n'+who+'(Demo from the JAPVIS website)');
+  if(!guardSend())return;window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
   trackStep=0;renderTracking();showTrack();
 }
 
@@ -266,3 +268,12 @@ var appSearch=document.getElementById('app-search');
 if(appSearch)appSearch.addEventListener('input',function(){appQuery=appSearch.value.trim();renderApp();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCustomize();});
 renderDishes();renderCombos();renderCart();renderTracking();renderApp();
+
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');var s=document.createElement('span');s.textContent=msg;d.appendChild(s);document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+var __sending=false;function guardSend(){if(__sending)return false;__sending=true;setTimeout(function(){__sending=false;},1600);return true;}
+
+function saveRest(){try{localStorage.setItem('japvis-restaurant-state',JSON.stringify({cartLines:cartLines}));}catch(e){}}
+function loadRest(){try{var raw=localStorage.getItem('japvis-restaurant-state');if(!raw)return;var st=JSON.parse(raw);if(Array.isArray(st.cartLines))cartLines=st.cartLines;}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='japvis-restaurant-state'){loadRest();renderCart();}});
+loadRest();
+var __rc2=renderCart;renderCart=function(){__rc2();saveRest();};

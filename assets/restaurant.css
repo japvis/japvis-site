@@ -259,3 +259,13 @@ div.app-shell{--app-bg:#f7ecd4;--app-bar:#fff8ea;--app-radius:18px;color:var(--i
   .cats.tiles .tile,.dish .addbtn{transition:none}
   .cust-card,.cartbar.pulse,.track-step.on .t-dot{animation:none}
 }
+
+.dimg{width:78px;height:78px;object-fit:cover;border-radius:50%;flex:0 0 auto;border:2px solid #e7ddc8}
+.combo-img{width:100%;height:150px;border-radius:14px}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.addbtn{min-height:48px;padding:0 18px}
+.cattile{min-height:64px}
+.chip{min-height:44px}
+.cofield{display:block;text-align:start;margin:10px 0}
+.cofield span{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px;color:#4a3f2a}
+.cofield input{width:100%;min-height:48px;border:1px solid #d8cdb2;border-radius:10px;padding:10px 12px;font:inherit;background:#fffdf7;box-sizing:border-box}

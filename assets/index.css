@@ -8,9 +8,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filt
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
 .brand{display:flex;align-items:center;gap:11px}
 .brand img.logo{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
-.brand .wm{font-family:'Space Grotesk','Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:6px;line-height:1}
+.brand .wm{font-family:'Manrope','Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:6px;line-height:1}
 .brand .wm small{display:block;font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;font-size:11px;color:var(--mut);letter-spacing:0;font-weight:700;margin-top:4px}
-.brand .wm small .ts{letter-spacing:3px;font-family:'Space Grotesk',sans-serif;font-size:10px}
+.brand .wm small .ts{letter-spacing:3px;font-family:'Manrope',sans-serif;font-size:10px}
 .nav nav{display:flex;gap:24px;font-weight:700;font-size:15px}
 .nav nav a{color:var(--mut)}
 .nav nav a:hover{color:var(--txt)}
@@ -24,7 +24,7 @@ html[lang=en] .hero h1{font-family:'Manrope',sans-serif;letter-spacing:-.5px;lin
 .hero p{color:var(--mut);font-size:19px;max-width:760px;margin:20px auto 32px}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0;margin-top:64px}
-.marquee div{display:flex;gap:44px;white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--mut);animation:mv 26s linear infinite;width:max-content}
+.marquee div{display:flex;gap:44px;white-space:nowrap;font-family:'Manrope',sans-serif;font-weight:700;color:var(--mut);animation:mv 26s linear infinite;width:max-content}
 @keyframes mv{to{transform:translateX(-50%)}}
 html[dir=rtl] .marquee div{animation-direction:reverse}
 section{padding:78px 0}
@@ -43,7 +43,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .rowitem{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 6px;border-bottom:1px solid var(--line)}
 .rowitem h3{font-size:24px;font-weight:900}
 .rowitem p{color:var(--mut);font-size:15px;max-width:560px}
-.rowitem .num{font-family:'Space Grotesk',sans-serif;color:var(--acc);font-weight:700;font-size:15px}
+.rowitem .num{font-family:'Manrope',sans-serif;color:var(--acc);font-weight:700;font-size:15px}
 .demo{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}
 .tag{display:inline-block;background:rgba(125,232,195,.12);color:var(--gold);border:1px solid rgba(125,232,195,.4);padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .demo h3{margin:12px 0 6px;font-size:21px;font-weight:900}
@@ -54,7 +54,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .ok{color:var(--acc);font-weight:900}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;text-align:center}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 12px}
-.step b{display:block;font-family:'Space Grotesk',sans-serif;font-size:27px;color:var(--acc)}
+.step b{display:block;font-family:'Manrope',sans-serif;font-size:27px;color:var(--acc)}
 .step span{font-weight:900}
 .step p{color:var(--mut);font-size:13px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
@@ -69,7 +69,7 @@ html[dir=rtl] .check li:before{content:"◂ "}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .member{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .member b{display:block;font-size:18px;font-weight:900}
-.member span{color:var(--acc);font-weight:800;font-size:14px;font-family:'Space Grotesk','Cairo',sans-serif}
+.member span{color:var(--acc);font-weight:800;font-size:14px;font-family:'Manrope','Cairo',sans-serif}
 .member p{color:var(--mut);font-size:13px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
 summary{font-weight:900;cursor:pointer;text-align:start}

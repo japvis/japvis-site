@@ -48,6 +48,38 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .tag{display:inline-block;background:rgba(125,232,195,.12);color:var(--gold);border:1px solid rgba(125,232,195,.4);padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .demo h3{margin:12px 0 6px;font-size:21px;font-weight:900}
 .demo p{color:var(--mut);font-size:15px}
+.demo .mini{height:96px;border-radius:14px;margin-bottom:18px;position:relative;overflow:hidden}
+/* بطاقة العيادة: هادئة مستديرة */
+.demo-clinic{background:linear-gradient(170deg,#f2faf7,#e4f2ec);border-color:#cfe6dc;border-radius:28px;color:#12312a}
+.demo-clinic .mini{background:#fff;border:1px solid #cfe6dc;border-radius:20px}
+.demo-clinic .mini:before{content:"";position:absolute;inset:auto 14px 18px 14px;height:34px;background:linear-gradient(90deg,transparent 0 18%,#0e9f8a 18% 20%,transparent 20% 34%,#0e9f8a 34% 36%,transparent 36% 52%,#0e9f8a 52% 54%,transparent 54% 70%,#0e9f8a 70% 72%,transparent 72%);opacity:.85}
+.demo-clinic .mini:after{content:"✓";position:absolute;top:12px;inset-inline-end:12px;width:30px;height:30px;border-radius:50%;background:#0b7c6a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.demo-clinic .tag{background:#fff3d6;color:#7a5510;border-color:#e8b64c}
+.demo-clinic p{color:#47655a}
+.demo-clinic .phone{background:#fff;border-color:#cfe6dc;color:#12312a}
+.demo-clinic .phone .r{border-color:#e2f0ea}
+.demo-clinic .ok{color:#096355}
+.demo-clinic .btn{background:linear-gradient(135deg,#0b7c6a,#096355);color:#fff;border-radius:999px}
+/* بطاقة المتجر: تحريرية حادة */
+.demo-fashion{background:#f4f1ec;border:2px solid #141310;border-radius:0;color:#141310}
+.demo-fashion .mini{border-radius:0;background:linear-gradient(90deg,#14532d 0 34%,#f4f1ec 34% 36%,#111827 36% 64%,#f4f1ec 64% 66%,#92400e 66% 100%)}
+.demo-fashion .tag{background:#141310;color:#fff;border-color:#141310;border-radius:0;letter-spacing:2px}
+.demo-fashion h3{font-size:30px;letter-spacing:-.5px;line-height:1.2}
+.demo-fashion p{color:#5c564a}
+.demo-fashion .phone{background:#fff;border:1px solid #141310;border-radius:0;color:#141310}
+.demo-fashion .phone .r{border-color:#d9d2c4}
+.demo-fashion .ok{color:#8a3d1f}
+.demo-fashion .btn{background:#141310;color:#fff;border-radius:0;letter-spacing:2px}
+/* بطاقة المطعم: دافئة ذهبية */
+.demo-rest{background:linear-gradient(170deg,#1d1409,#120c07);border:1px solid #3d2c15;border-top:3px double #b9842e;border-radius:6px;color:#fdf6ea}
+.demo-rest .mini{border-radius:6px;background:radial-gradient(circle at 50% 50%,#f7e8c8 0 22%,#e8c97a 23% 30%,#a8722a 31% 38%,#f3ead9 39% 54%,#8a6424 55% 58%,transparent 59%),radial-gradient(300px 120px at 50% 0,rgba(232,182,76,.25),transparent)}
+.demo-rest .tag{background:transparent;color:#e8b64c;border-color:#e8b64c;border-radius:2px}
+.demo-rest h3{color:#e8b64c}
+.demo-rest p{color:#d3ba93}
+.demo-rest .phone{background:#120c07;border-color:#3d2c15}
+.demo-rest .phone .r{border-color:#3d2c15}
+.demo-rest .ok{color:#e8b64c}
+.demo-rest .btn{background:linear-gradient(135deg,#e8b64c,#b9842e);color:#1a1002;border-radius:3px}
 .phone{background:#06090b;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:14px}
 .phone .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
 .phone .r:last-child{border:0}

@@ -4,12 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مطعم الذوق — نموذج JAPVIS | Al Thawq Restaurant Demo</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://japvis-site.pages.dev/demo-restaurant.html">
 <meta property="og:url" content="https://japvis-site.pages.dev/demo-restaurant.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مطعم الذوق — نموذج JAPVIS | Al Thawq Restaurant Demo">
+<meta property="og:description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مطعم الذوق — نموذج JAPVIS | Al Thawq Restaurant Demo">
+<meta name="twitter:description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
 <meta property="og:image" content="https://japvis-site.pages.dev/og-image.jpg">
 <meta name="description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335d0a5'/%3E%3Cstop offset='1' stop-color='%234f8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 10h20c8 0 13 5 13 12v14c0 9-6 15-15 15-5 0-9-2-12-6l6-5c2 2 4 3 6 3 4 0 7-3 7-8V18H8z'/%3E%3Cpath fill='url(%23g)' d='M34 18l10 20 10-20h8L45 52h-6L24 18z' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -90,22 +96,42 @@ form .btn{width:100%;margin-top:20px}
 footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
 .wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:70}
 @media(max-width:640px){.frow{grid-template-columns:1fr}.hero{padding:60px 0 40px}}
+
+/* JAPVIS quality pack: focus, motion, targets, landmarks */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:16px;top:-70px;z-index:200;background:var(--acc,#00d890);color:#03130d;font-weight:900;padding:10px 18px;border-radius:10px;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc,#00d890);outline-offset:2px}
+input,select,textarea{border-color:var(--mut)}
+.langbtn,.menubtn{min-height:44px}
+.qty button{min-width:44px;min-height:44px}
+.sizes button{min-height:44px}
+.drawer{visibility:hidden}
+.drawer.show{visibility:visible}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
+.svc-title{display:block;font-family:'Readex Pro','Manrope',sans-serif;font-size:1.17em;font-weight:700}
+.menubtn{display:none}
+.nav{position:relative}
+@media(max-width:760px){.menubtn{display:inline-block}.nav nav.open{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px;z-index:70;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">
-      <img src="japvis-icon.jpg" alt="JAPVIS" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none">
+      <img src="assets/icon-88.webp" alt="JAPVIS" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none" width="44" height="44" decoding="async" fetchpriority="high">
       <span class="wm">JAPVIS<small data-ar="نموذج مطعم" data-en="Restaurant demo">نموذج مطعم</small></span>
     </a>
     <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
     <div style="display:flex;gap:8px">
-      <button class="langbtn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="hero">
   <div class="wrap">
@@ -126,18 +152,18 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
     <p class="sub" data-ar="اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد." data-en="Pick a category, add dishes, send your order on WhatsApp. Try it — the cart really works.">اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد.</p>
     <div class="tablehint"><span data-ar="📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر." data-en="📱 Order from your table: scan the QR code on your table, browse the menu and order from your phone — no need to call the waiter.">📱 اطلب من الترابيزة: امسح كود QR اللي على ترابيزتك، شوف المنيو واطلب من موبايلك من غير ما تنادي الويتر.</span></div>
     <div class="cats">
-      <button class="on" onclick="filterCat(this,'all')" data-ar="الكل" data-en="All">الكل</button>
-      <button onclick="filterCat(this,'starters')" data-ar="مقبلات" data-en="Starters">مقبلات</button>
-      <button onclick="filterCat(this,'mains')" data-ar="أطباق رئيسية" data-en="Mains">أطباق رئيسية</button>
-      <button onclick="filterCat(this,'grill')" data-ar="مشويات" data-en="Grill">مشويات</button>
-      <button onclick="filterCat(this,'desserts')" data-ar="حلويات" data-en="Desserts">حلويات</button>
+      <button class="on" data-action="filterCat" data-self="1" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
+      <button data-action="filterCat" data-self="1" data-arg0="starters" aria-pressed="false" data-ar="مقبلات" data-en="Starters">مقبلات</button>
+      <button data-action="filterCat" data-self="1" data-arg0="mains" aria-pressed="false" data-ar="أطباق رئيسية" data-en="Mains">أطباق رئيسية</button>
+      <button data-action="filterCat" data-self="1" data-arg0="grill" aria-pressed="false" data-ar="مشويات" data-en="Grill">مشويات</button>
+      <button data-action="filterCat" data-self="1" data-arg0="desserts" aria-pressed="false" data-ar="حلويات" data-en="Desserts">حلويات</button>
     </div>
     <div class="grid" id="dishes"></div>
     <div class="cartbar" id="cartbar">
       <div class="cartitems" id="cartitems"></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <b id="carttotal" style="font-size:20px;color:var(--gold)"></b>
-        <button class="btn" onclick="sendOrder()" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+        <button class="btn" data-action="sendOrder" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
       </div>
     </div>
   </div>
@@ -150,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
     <div class="qrwrap">
       <div class="tent">
         <div class="tlogo">Al Thawq</div>
-        <img src="qr-restaurant-menu.png" alt="QR code — restaurant menu">
+        <img src="qr-restaurant-menu.png" alt="QR code — restaurant menu" width="444" height="444" decoding="async" loading="lazy">
         <div class="scan" data-ar="امسح الكود وشوف المنيو واطلب من موبايلك" data-en="Scan for the menu & order from your phone">امسح الكود وشوف المنيو واطلب من موبايلك</div>
         <div class="scan2" data-ar="حامل ترابيزة قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي" data-en="Printable table tent — try scanning it with your phone now">حامل ترابيزة قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي</div>
       </div>
@@ -178,26 +204,27 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
   <div class="wrap">
     <h2 data-ar="احجز طاولتك" data-en="Reserve your table">احجز طاولتك</h2>
     <p class="sub" data-ar="املأ البيانات وهنأكد الحجز على واتساب في دقائق." data-en="Fill in the details and we'll confirm on WhatsApp within minutes.">املأ البيانات وهنأكد الحجز على واتساب في دقائق.</p>
-    <form onsubmit="reserve(event)">
-      <label data-ar="الاسم" data-en="Name">الاسم</label>
-      <input id="r-name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
+    <form data-submit="reserve">
+      <label data-ar="الاسم" data-en="Name" for="r-name">الاسم</label>
+      <input id="r-name" type="text" autocomplete="name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
       <div class="frow">
-        <div><label data-ar="اليوم" data-en="Date">اليوم</label><input id="r-date" type="date" required></div>
-        <div><label data-ar="الوقت" data-en="Time">الوقت</label>
+        <div><label data-ar="اليوم" data-en="Date" for="r-date">اليوم</label><input id="r-date" type="date" required></div>
+        <div><label data-ar="الوقت" data-en="Time" for="r-time">الوقت</label>
           <select id="r-time"><option>13:00</option><option>15:00</option><option>18:00</option><option>19:30</option><option>21:00</option><option>22:30</option></select></div>
       </div>
       <div class="frow">
-        <div><label data-ar="عدد الضيوف" data-en="Guests">عدد الضيوف</label>
+        <div><label data-ar="عدد الضيوف" data-en="Guests" for="r-guests">عدد الضيوف</label>
           <select id="r-guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></div>
-        <div><label data-ar="المكان" data-en="Seating">المكان</label>
+        <div><label data-ar="المكان" data-en="Seating" for="r-seat">المكان</label>
           <select id="r-seat"><option data-ar="داخلي" data-en="Indoor">داخلي</option><option data-ar="تراس خارجي" data-en="Outdoor terrace">تراس خارجي</option><option data-ar="قاعة خاصة" data-en="Private room">قاعة خاصة</option></select></div>
       </div>
       <button class="btn" type="submit" data-ar="تأكيد الحجز على واتساب" data-en="Confirm reservation on WhatsApp">تأكيد الحجز على واتساب</button>
     </form>
-    <div class="confirm" id="confirm"></div>
+    <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لشكل موقع مطعم نصنعه لعملائنا. مطعم الذوق اسم افتراضي للعرض." data-en="An illustrative demo of the restaurant sites we build. Al Thawq is a fictional name for display.">نموذج توضيحي لشكل موقع مطعم نصنعه لعملائنا. مطعم الذوق اسم افتراضي للعرض.</span></p>
@@ -208,6 +235,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 <a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
 var LANG='ar';
 var DISHES=[
  {id:1,cat:'starters',ar:'حمص بالطحينة والصنوبر',en:'Hummus with pine nuts',dar:'حمص كريمي بزيت زيتون بكر وصنوبر محمص وخبز ساخن.',den:'Silky hummus, virgin olive oil, toasted pine nuts, warm bread.',price:95,stars:5,g:'linear-gradient(135deg,#e8c97a,#b9842e)'},
@@ -228,7 +257,7 @@ function renderDishes(){
   DISHES.forEach(function(d){
     if(window._cat&&window._cat!=='all'&&d.cat!==window._cat)return;
     var div=document.createElement('div');div.className='dish';
-    div.innerHTML='<div class="art" style="background:'+d.g+'"></div><div class="stars">'+stars(d.stars)+'</div><h3>'+(LANG==='ar'?d.ar:d.en)+'</h3><p>'+(LANG==='ar'?d.dar:d.den)+'</p><div class="row"><span class="price">'+d.price+' '+(LANG==='ar'?'ج.م':'EGP')+'</span><button class="addbtn" onclick="addDish('+d.id+')">'+(LANG==='ar'?'ضيف للطلب':'Add to order')+'</button></div>';
+    div.innerHTML='<div class="art" style="background:'+d.g+'"></div><div class="stars">'+stars(d.stars)+'</div><h3>'+(LANG==='ar'?d.ar:d.en)+'</h3><p>'+(LANG==='ar'?d.dar:d.den)+'</p><div class="row"><span class="price">'+d.price+' '+(LANG==='ar'?'ج.م':'EGP')+'</span><button class="addbtn" data-action="addDish" data-arg0="'+d.id+'">'+(LANG==='ar'?'ضيف للطلب':'Add to order')+'</button></div>';
     el.appendChild(div);
   });
 }
@@ -250,16 +279,16 @@ function sendOrder(){
   var lines=[],total=0;
   Object.keys(cart).forEach(function(id){var d=DISHES.find(function(x){return x.id==id});total+=d.price*cart[id];lines.push('- '+(LANG==='ar'?d.ar:d.en)+' × '+cart[id]+' = '+(d.price*cart[id]));});
   var txt=(LANG==='ar')?('أهلًا مطعم الذوق، عايز أطلب:\n'+lines.join('\n')+'\nالإجمالي: '+total+' ج.م'):('Hello Al Thawq, I would like to order:\n'+lines.join('\n')+'\nTotal: '+total+' EGP');
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
 }
 function reserve(e){
   e.preventDefault();
   var n=document.getElementById('r-name').value,d=document.getElementById('r-date').value,t=document.getElementById('r-time').value,g=document.getElementById('r-guests').value,s=document.getElementById('r-seat').value;
   var c=document.getElementById('confirm');
-  c.innerHTML=(LANG==='ar')?('<b>طلب الحجز جاهز يا '+n+'</b><br>'+d+' الساعة '+t+' — '+g+' ضيوف ('+s+')<br>هنفتح واتساب دلوقتي لتأكيد الحجز.'):('<b>Reservation ready, '+n+'</b><br>'+d+' at '+t+' — '+g+' guests ('+s+')<br>Opening WhatsApp to confirm.');
+  c.innerHTML=(LANG==='ar')?('<b>طلب الحجز جاهز يا '+esc(n)+'</b><br>'+d+' الساعة '+t+' — '+g+' ضيوف ('+s+')<br>هنفتح واتساب دلوقتي لتأكيد الحجز.'):('<b>Reservation ready, '+esc(n)+'</b><br>'+d+' at '+t+' — '+g+' guests ('+s+')<br>Opening WhatsApp to confirm.');
   c.classList.add('show');
   var txt=(LANG==='ar')?('أهلًا مطعم الذوق، أنا '+n+'. عايز أحجز طاولة يوم '+d+' الساعة '+t+' لعدد '+g+' ضيوف ('+s+').'):('Hello Al Thawq, I am '+n+'. I would like to reserve a table on '+d+' at '+t+' for '+g+' guests ('+s+').');
-  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');},700);
+  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');},700);
 }
 function applyLang(l){
   LANG=l;var root=document.getElementById('root');root.lang=l;root.dir=(l==='ar'?'rtl':'ltr');
@@ -271,6 +300,18 @@ function applyLang(l){
 }
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
 renderDishes();
+</script>
+
+<script>
+(function(){
+function args(el){var a=[];if(el.dataset.self)a.push(el);for(var i=0;el.dataset['arg'+i]!==undefined;i++){var v=el.dataset['arg'+i];a.push(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);}return a;}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;if(el.dataset.selfTarget&&e.target!==el)return;var fn=window[el.dataset.action];if(typeof fn==='function'){fn.apply(el,args(el));if(el.dataset.action==='filterCat'||el.dataset.action==='tab'){document.querySelectorAll('[data-action="'+el.dataset.action+'"]').forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});}}});
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-submit]');if(!f)return;var fn=window[f.dataset.submit];if(typeof fn==='function')fn(e);});
+window.toggleMenu=function(btn){var n=document.getElementById('siteNav');if(!n)return;var open=n.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','sgmodal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('show');});var d=document.getElementById('drawer');if(d&&d.classList.contains('show')){d.classList.remove('show');d.setAttribute('inert','');}}});
+var v=document.getElementById('introVideo');
+if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+})();
 </script>
 </body>
 </html>

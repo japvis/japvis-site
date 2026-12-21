@@ -4,12 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>متجر الأناقة — نموذج JAPVIS | Al Anaqa Fashion Demo</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://japvis-site.pages.dev/demo-fashion.html">
 <meta property="og:url" content="https://japvis-site.pages.dev/demo-fashion.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="متجر الأناقة — نموذج JAPVIS | Al Anaqa Fashion Demo">
+<meta property="og:description" content="JAPVIS demo: chic fashion e-commerce store with filters, quick view, cart and checkout.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="متجر الأناقة — نموذج JAPVIS | Al Anaqa Fashion Demo">
+<meta name="twitter:description" content="JAPVIS demo: chic fashion e-commerce store with filters, quick view, cart and checkout.">
 <meta property="og:image" content="https://japvis-site.pages.dev/og-image.jpg">
 <meta name="description" content="JAPVIS demo: chic fashion e-commerce store with filters, quick view, cart and checkout.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335d0a5'/%3E%3Cstop offset='1' stop-color='%234f8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 10h20c8 0 13 5 13 12v14c0 9-6 15-15 15-5 0-9-2-12-6l6-5c2 2 4 3 6 3 4 0 7-3 7-8V18H8z'/%3E%3Cpath fill='url(%23g)' d='M34 18l10 20 10-20h8L45 52h-6L24 18z' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -111,23 +117,43 @@ form .btn{width:100%;margin-top:20px}
 footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
 .wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:70}
 @media(max-width:640px){.frow{grid-template-columns:1fr}.hero{padding:56px 0 36px}}
+
+/* JAPVIS quality pack: focus, motion, targets, landmarks */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:16px;top:-70px;z-index:200;background:var(--acc,#00d890);color:#03130d;font-weight:900;padding:10px 18px;border-radius:10px;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc,#00d890);outline-offset:2px}
+input,select,textarea{border-color:var(--mut)}
+.langbtn,.menubtn{min-height:44px}
+.qty button{min-width:44px;min-height:44px}
+.sizes button{min-height:44px}
+.drawer{visibility:hidden}
+.drawer.show{visibility:visible}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
+.svc-title{display:block;font-family:'Readex Pro','Manrope',sans-serif;font-size:1.17em;font-weight:700}
+.menubtn{display:none}
+.nav{position:relative}
+@media(max-width:760px){.menubtn{display:inline-block}.nav nav.open{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px;z-index:70;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">
-      <img src="japvis-icon.jpg" alt="JAPVIS" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none">
+      <img src="assets/icon-88.webp" alt="JAPVIS" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none" width="44" height="44" decoding="async" fetchpriority="high">
       <span class="wm">JAPVIS<small data-ar="نموذج متجر أزياء" data-en="Fashion store demo">نموذج متجر أزياء</small></span>
     </a>
     <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="langbtn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
-      <button class="cartbtn" onclick="openCart()"><span data-ar="السلة" data-en="Cart">السلة</span> (<span id="cartcount">0</span>)</button>
+      <button class="cartbtn" data-action="openCart"><span data-ar="السلة" data-en="Cart">السلة</span> (<span id="cartcount" aria-live="polite">0</span>)</button>
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="hero">
   <div class="wrap">
@@ -143,10 +169,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
     <h2 data-ar="التشكيلة" data-en="The Collection">التشكيلة</h2>
     <p class="sub" data-ar="فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد." data-en="Filter by category and tap any product for quick view and size selection. The cart and totals really work.">فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد.</p>
     <div class="filters">
-      <button class="on" onclick="filterCat(this,'all')" data-ar="الكل" data-en="All">الكل</button>
-      <button onclick="filterCat(this,'women')" data-ar="نسائي" data-en="Women">نسائي</button>
-      <button onclick="filterCat(this,'men')" data-ar="رجالي" data-en="Men">رجالي</button>
-      <button onclick="filterCat(this,'acc')" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+      <button class="on" data-action="filterCat" data-self="1" data-arg0="all" aria-pressed="true" data-ar="الكل" data-en="All">الكل</button>
+      <button data-action="filterCat" data-self="1" data-arg0="women" aria-pressed="false" data-ar="نسائي" data-en="Women">نسائي</button>
+      <button data-action="filterCat" data-self="1" data-arg0="men" aria-pressed="false" data-ar="رجالي" data-en="Men">رجالي</button>
+      <button data-action="filterCat" data-self="1" data-arg0="acc" aria-pressed="false" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
     </div>
     <div class="grid" id="products"></div>
   </div>
@@ -159,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
     <div class="qrwrap">
       <div class="windowcard">
         <div class="wlogo">AL ANAQA</div>
-        <img src="qr-fashion-store.png" alt="QR code — fashion store catalog">
+        <img src="qr-fashion-store.png" alt="QR code — fashion store catalog" width="444" height="444" decoding="async" loading="lazy">
         <div class="scan" data-ar="امسح وشوف الكتالوج" data-en="Scan for the catalog">امسح وشوف الكتالوج</div>
         <div class="scan2" data-ar="ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي" data-en="Printable shop-window sticker — try scanning it with your phone now">ملصق واجهة محل قابل للطباعة — جرّب تمسحه بموبايلك دلوقتي</div>
       </div>
@@ -187,26 +213,26 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
   <div class="wrap">
     <h2 data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</h2>
     <p class="sub" data-ar="بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب." data-en="After picking your items in the cart, fill in delivery details and we'll confirm on WhatsApp.">بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب.</p>
-    <form onsubmit="checkout(event)">
-      <label data-ar="الاسم" data-en="Name">الاسم</label>
-      <input id="c-name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
-      <label data-ar="رقم الموبايل (واتساب)" data-en="Mobile (WhatsApp)">رقم الموبايل (واتساب)</label>
-      <input id="c-phone" required data-ar-ph="01xxxxxxxxx" data-en-ph="01xxxxxxxxx" placeholder="01xxxxxxxxx">
+    <form data-submit="checkout">
+      <label data-ar="الاسم" data-en="Name" for="c-name">الاسم</label>
+      <input id="c-name" type="text" autocomplete="name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
+      <label data-ar="رقم الموبايل (واتساب)" data-en="Mobile (WhatsApp)" for="c-phone">رقم الموبايل (واتساب)</label>
+      <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" required data-ar-ph="01xxxxxxxxx" data-en-ph="01xxxxxxxxx" placeholder="01xxxxxxxxx">
       <div class="frow">
-        <div><label data-ar="المدينة" data-en="City">المدينة</label>
+        <div><label data-ar="المدينة" data-en="City" for="c-city">المدينة</label>
           <select id="c-city"><option data-ar="القاهرة" data-en="Cairo">القاهرة</option><option data-ar="الجيزة" data-en="Giza">الجيزة</option><option data-ar="الإسكندرية" data-en="Alexandria">الإسكندرية</option><option data-ar="مدينة أخرى" data-en="Other city">مدينة أخرى</option></select></div>
-        <div><label data-ar="طريقة الدفع" data-en="Payment">طريقة الدفع</label>
+        <div><label data-ar="طريقة الدفع" data-en="Payment" for="c-pay">طريقة الدفع</label>
           <select id="c-pay"><option data-ar="كاش عند الاستلام" data-en="Cash on delivery">كاش عند الاستلام</option><option data-ar="بطاقة أونلاين" data-en="Card online">بطاقة أونلاين</option><option data-ar="تقسيط ٤ دفعات" data-en="4 installments">تقسيط ٤ دفعات</option></select></div>
       </div>
-      <label data-ar="العنوان" data-en="Address">العنوان</label>
-      <input id="c-addr" required data-ar-ph="الشارع، رقم العمارة، علامة مميزة" data-en-ph="Street, building, landmark" placeholder="الشارع، رقم العمارة، علامة مميزة">
+      <label data-ar="العنوان" data-en="Address" for="c-addr">العنوان</label>
+      <input id="c-addr" type="text" autocomplete="street-address" required data-ar-ph="الشارع، رقم العمارة، علامة مميزة" data-en-ph="Street, building, landmark" placeholder="الشارع، رقم العمارة، علامة مميزة">
       <button class="btn" type="submit" data-ar="تأكيد الطلب على واتساب" data-en="Confirm order on WhatsApp">تأكيد الطلب على واتساب</button>
     </form>
-    <div class="confirm" id="confirm"></div>
+    <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
   </div>
 </section>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mname" data-action="closeModal" data-self-target="1">
   <div class="mbox">
     <div class="mart" id="mart"></div>
     <div class="mbody">
@@ -214,26 +240,26 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
       <h3 id="mname" style="font-size:24px"></h3>
       <p id="mdesc" style="color:var(--mut)"></p>
       <div style="margin-top:10px"><span class="price" id="mprice"></span><span class="old" id="mold"></span></div>
-      <label style="margin-top:16px" data-ar="المقاس" data-en="Size">المقاس</label>
+      <label style="margin-top:16px" data-ar="المقاس" data-en="Size" for="sg-chest">المقاس</label>
       <div class="sizes" id="msizes"></div>
-      <button class="btn ghost" style="margin-top:6px" onclick="openSizeGuide()" data-ar="📐 دليل المقاسات — مقاسك الصح في ثواني" data-en="📐 Size guide — your right size in seconds">📐 دليل المقاسات — مقاسك الصح في ثواني</button>
+      <button class="btn ghost" style="margin-top:6px" data-action="openSizeGuide" data-ar="📐 دليل المقاسات — مقاسك الصح في ثواني" data-en="📐 Size guide — your right size in seconds">📐 دليل المقاسات — مقاسك الصح في ثواني</button>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button class="btn" onclick="addFromModal()" data-ar="ضيف للسلة" data-en="Add to cart">ضيف للسلة</button>
-        <button class="btn ghost" onclick="closeModal()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+        <button class="btn" data-action="addFromModal" data-ar="ضيف للسلة" data-en="Add to cart">ضيف للسلة</button>
+        <button class="btn ghost" data-action="closeModal" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal" id="sgmodal" onclick="if(event.target===this)closeSizeGuide()">
+<div class="modal" id="sgmodal" role="dialog" aria-modal="true" aria-labelledby="sgtitle" data-action="closeSizeGuide" data-self-target="1">
   <div class="mbox">
     <div class="mbody">
-      <h3 style="font-size:23px" data-ar="دليل المقاسات التفاعلي" data-en="Interactive size guide">دليل المقاسات التفاعلي</h3>
+      <h3 id="sgtitle" style="font-size:23px" data-ar="دليل المقاسات التفاعلي" data-en="Interactive size guide">دليل المقاسات التفاعلي</h3>
       <p style="color:var(--mut)" data-ar="دخّل مقاساتك بالسنتيمتر وهنقولك المقاس المناسب، وهنظلّله لك في الجدول." data-en="Enter your measurements in centimetres and we will suggest your size and highlight it in the table.">دخّل مقاساتك بالسنتيمتر وهنقولك المقاس المناسب، وهنظلّله لك في الجدول.</p>
       <div class="sgcalc">
-        <div class="fld"><label data-ar="الصدر (سم)" data-en="Chest (cm)">الصدر (سم)</label><input id="sg-chest" type="number" min="60" max="160" placeholder="96"></div>
-        <div class="fld"><label data-ar="الوسط (سم)" data-en="Waist (cm)">الوسط (سم)</label><input id="sg-waist" type="number" min="50" max="160" placeholder="80"></div>
-        <button class="btn" onclick="calcSize()" data-ar="احسب مقاسي" data-en="Find my size">احسب مقاسي</button>
+        <div class="fld"><label data-ar="الصدر (سم)" data-en="Chest (cm)" for="sg-chest">الصدر (سم)</label><input id="sg-chest" type="number" min="60" max="160" placeholder="96"></div>
+        <div class="fld"><label data-ar="الوسط (سم)" data-en="Waist (cm)" for="sg-waist">الوسط (سم)</label><input id="sg-waist" type="number" min="50" max="160" placeholder="80"></div>
+        <button class="btn" data-action="calcSize" data-ar="احسب مقاسي" data-en="Find my size">احسب مقاسي</button>
       </div>
       <div class="sgresult" id="sgresult"></div>
       <table class="sgtable">
@@ -246,25 +272,26 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
       </table>
       <p style="color:var(--mut);font-size:13px;margin-top:12px" data-ar="بين مقاسين؟ اختار الأكبر لراحة أكتر. ولو مقاسك خلص، سجّل رقمك وهنبعتلك تنبيه واتساب أول ما يرجع." data-en="Between sizes? Go one up for comfort. If your size is sold out, leave your number and we will WhatsApp you when it is back.">بين مقاسين؟ اختار الأكبر لراحة أكتر. ولو مقاسك خلص، سجّل رقمك وهنبعتلك تنبيه واتساب أول ما يرجع.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button class="btn dark" onclick="applySize()" data-ar="استخدم المقاس المقترح" data-en="Use suggested size">استخدم المقاس المقترح</button>
-        <button class="btn ghost" onclick="closeSizeGuide()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+        <button class="btn dark" data-action="applySize" data-ar="استخدم المقاس المقترح" data-en="Use suggested size">استخدم المقاس المقترح</button>
+        <button class="btn ghost" data-action="closeSizeGuide" data-ar="إغلاق" data-en="Close">إغلاق</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="drawer" id="drawer">
-  <header><b data-ar="سلة التسوق" data-en="Shopping cart">سلة التسوق</b><button class="langbtn" onclick="closeCart()">✕</button></header>
+<div class="drawer" id="drawer" role="dialog" aria-label="سلة التسوق" inert>
+  <div class="drawer-head"><b data-ar="سلة التسوق" data-en="Shopping cart">سلة التسوق</b><button class="langbtn" data-action="closeCart" aria-label="إغلاق السلة">✕</button></div>
   <div class="citems" id="citems"></div>
   <div class="cfoot">
-    <div class="line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><span id="subtotal">0</span></div>
+    <div class="line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><span id="subtotal" aria-live="polite">0</span></div>
     <div class="line"><span data-ar="الشحن" data-en="Shipping">الشحن</span><span id="shipping">0</span></div>
-    <div class="total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span id="grandtotal">0</span></div>
-    <button class="btn dark" style="width:100%;margin-top:10px" onclick="goCheckout()" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
-    <button class="btn" style="width:100%;margin-top:8px" onclick="sendWhatsApp()" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+    <div class="total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span id="grandtotal" aria-live="polite">0</span></div>
+    <button class="btn dark" style="width:100%;margin-top:10px" data-action="goCheckout" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
+    <button class="btn" style="width:100%;margin-top:8px" data-action="sendWhatsApp" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
   </div>
 </div>
 
+</main>
 <footer>
   <div class="wrap">
     <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لشكل متجر أزياء نصنعه لعملائنا. متجر الأناقة اسم افتراضي للعرض." data-en="An illustrative demo of the fashion stores we build. Al Anaqa is a fictional name for display.">نموذج توضيحي لشكل متجر أزياء نصنعه لعملائنا. متجر الأناقة اسم افتراضي للعرض.</span></p>
@@ -275,6 +302,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 <a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
 var LANG='ar';
 var CATNAME={women:{ar:'نسائي',en:'Women'},men:{ar:'رجالي',en:'Men'},acc:{ar:'إكسسوارات',en:'Accessories'}};
 var PRODUCTS=[
@@ -295,7 +324,7 @@ function renderProducts(){
   PRODUCTS.forEach(function(p){
     if(window._cat&&window._cat!=='all'&&p.cat!==window._cat)return;
     var div=document.createElement('div');div.className='prod';
-    div.innerHTML='<div class="art" style="background:'+p.g+'" onclick="openModal('+p.id+')">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<div class="shape"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+(LANG==='ar'?p.ar:p.en)+'</h3><div class="row"><span><span class="price">'+money(p.price)+'</span>'+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</span><button class="addbtn" onclick="openModal('+p.id+')">'+(LANG==='ar'?'اختار المقاس':'Pick size')+'</button></div></div>';
+    div.innerHTML='<div class="art" style="background:'+p.g+'" data-action="openModal" data-arg0="'+p.id+'">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<div class="shape"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+(LANG==='ar'?p.ar:p.en)+'</h3><div class="row"><span><span class="price">'+money(p.price)+'</span>'+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</span><button class="addbtn" data-action="openModal" data-arg0="'+p.id+'">'+(LANG==='ar'?'اختار المقاس':'Pick size')+'</button></div></div>';
     el.appendChild(div);
   });
 }
@@ -309,8 +338,8 @@ function openModal(id){
   document.getElementById('mprice').textContent=money(p.price);
   document.getElementById('mold').textContent=p.old?money(p.old):'';
   var sz=document.getElementById('msizes');sz.innerHTML='';
-  p.sizes.forEach(function(s,i){var b=document.createElement('button');b.textContent=s;if(i===0)b.className='on';b.onclick=function(){modalSize=s;sz.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.className='on';};sz.appendChild(b);});
-  document.getElementById('modal').classList.add('show');
+  p.sizes.forEach(function(s,i){var b=document.createElement('button');b.textContent=s;if(i===0)b.className='on';b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=function(){modalSize=s;sz.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});b.className='on';b.setAttribute('aria-pressed','true');};sz.appendChild(b);});
+  document.getElementById('modal').classList.add('show');var fb=document.querySelector('#modal .mbody button');if(fb)fb.focus();
 }
 function closeModal(){document.getElementById('modal').classList.remove('show');}
 function addFromModal(){addToCart(modalId,modalSize);closeModal();openCart();}
@@ -326,14 +355,14 @@ function renderCart(){
   document.getElementById('cartcount').textContent=count;
   var el=document.getElementById('citems');
   if(!cart.length){el.innerHTML='<p style="color:var(--mut);text-align:center;padding:30px 0">'+(LANG==='ar'?'السلة فاضية — ضيف منتجات من التشكيلة':'Your cart is empty — add items from the collection')+'</p>';}
-  else{el.innerHTML='';cart.forEach(function(c,i){var p=PRODUCTS.find(function(x){return x.id===c.id});var d=document.createElement('div');d.className='citem';d.innerHTML='<div><b>'+(LANG==='ar'?p.ar:p.en)+'</b><br><span style="color:var(--mut);font-size:13px">'+(LANG==='ar'?'مقاس':'Size')+' '+c.size+' · '+money(p.price)+'</span></div><div class="qty"><button onclick="changeQty('+i+',-1)">−</button><b>'+c.qty+'</b><button onclick="changeQty('+i+',1)">+</button></div>';el.appendChild(d);});}
+  else{el.innerHTML='';cart.forEach(function(c,i){var p=PRODUCTS.find(function(x){return x.id===c.id});var d=document.createElement('div');d.className='citem';d.innerHTML='<div><b>'+(LANG==='ar'?p.ar:p.en)+'</b><br><span style="color:var(--mut);font-size:13px">'+(LANG==='ar'?'مقاس':'Size')+' '+c.size+' · '+money(p.price)+'</span></div><div class="qty"><button data-action="changeQty" data-arg0="'+i+'" data-arg1="-1" aria-label="تقليل الكمية">−</button><b>'+c.qty+'</b><button data-action="changeQty" data-arg0="'+i+'" data-arg1="1" aria-label="زيادة الكمية">+</button></div>';el.appendChild(d);});}
   var t=cartTotals();
   document.getElementById('subtotal').textContent=money(t.sub);
   document.getElementById('shipping').textContent=t.ship===0?(t.sub>0?(LANG==='ar'?'مجاني':'Free'):money(0)):money(t.ship);
   document.getElementById('grandtotal').textContent=money(t.total);
 }
-function openCart(){document.getElementById('drawer').classList.add('show');}
-function closeCart(){document.getElementById('drawer').classList.remove('show');}
+function openCart(){var d=document.getElementById('drawer');d.removeAttribute('inert');d.classList.add('show');var c=d.querySelector('button');if(c)c.focus();}
+function closeCart(){var d=document.getElementById('drawer');d.classList.remove('show');d.setAttribute('inert','');}
 function goCheckout(){closeCart();document.getElementById('checkout').scrollIntoView({behavior:'smooth'});}
 function orderText(name){
   var t=cartTotals();var lines=cart.map(function(c){var p=PRODUCTS.find(function(x){return x.id===c.id});return '- '+(LANG==='ar'?p.ar:p.en)+' ('+(LANG==='ar'?'مقاس':'size')+' '+c.size+') × '+c.qty+' = '+(p.price*c.qty);});
@@ -341,21 +370,21 @@ function orderText(name){
 }
 function sendWhatsApp(){
   if(!cart.length){alert(LANG==='ar'?'السلة فاضية، ضيف منتج الأول':'Cart is empty, add an item first');return;}
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(orderText('')),'_blank');
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(orderText('')),'_blank','noopener,noreferrer');
 }
 function checkout(e){
   e.preventDefault();
   if(!cart.length){alert(LANG==='ar'?'السلة فاضية، اختار منتجات الأول':'Cart is empty, pick items first');return;}
   var n=document.getElementById('c-name').value,ph=document.getElementById('c-phone').value,ci=document.getElementById('c-city').value,pay=document.getElementById('c-pay').value,ad=document.getElementById('c-addr').value;
   var t=cartTotals();var c=document.getElementById('confirm');
-  c.innerHTML=(LANG==='ar')?('<b>طلبك جاهز يا '+n+'</b><br>الإجمالي: '+money(t.total)+' — '+pay+'<br>هنفتح واتساب دلوقتي لتأكيد الطلب والتوصيل.'):('<b>Order ready, '+n+'</b><br>Total: '+money(t.total)+' — '+pay+'<br>Opening WhatsApp to confirm your order.');
+  c.innerHTML=(LANG==='ar')?('<b>طلبك جاهز يا '+esc(n)+'</b><br>الإجمالي: '+money(t.total)+' — '+esc(pay)+'<br>هنفتح واتساب دلوقتي لتأكيد الطلب والتوصيل.'):('<b>Order ready, '+esc(n)+'</b><br>Total: '+money(t.total)+' — '+esc(pay)+'<br>Opening WhatsApp to confirm your order.');
   c.classList.add('show');
   var txt=orderText(n)+'\n'+(LANG==='ar'?'الموبايل: ':'Mobile: ')+ph+'\n'+(LANG==='ar'?'المدينة: ':'City: ')+ci+'\n'+(LANG==='ar'?'العنوان: ':'Address: ')+ad+'\n'+(LANG==='ar'?'الدفع: ':'Payment: ')+pay;
-  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');},700);
+  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');},700);
 }
 var SIZES=[{s:'S',cMin:86,cMax:91,wMin:71,wMax:76},{s:'M',cMin:92,cMax:97,wMin:77,wMax:82},{s:'L',cMin:98,cMax:104,wMin:83,wMax:89},{s:'XL',cMin:105,cMax:112,wMin:90,wMax:97},{s:'XXL',cMin:113,cMax:120,wMin:98,wMax:106}];
 var suggestedSize=null;
-function openSizeGuide(){document.getElementById('sgmodal').classList.add('show');}
+function openSizeGuide(){document.getElementById('sgmodal').classList.add('show');var i=document.getElementById('sg-chest');if(i)i.focus();}
 function closeSizeGuide(){document.getElementById('sgmodal').classList.remove('show');}
 function calcSize(){
   var chest=parseFloat(document.getElementById('sg-chest').value);
@@ -399,6 +428,18 @@ function applyLang(l){
 }
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
 renderProducts();renderCart();
+</script>
+
+<script>
+(function(){
+function args(el){var a=[];if(el.dataset.self)a.push(el);for(var i=0;el.dataset['arg'+i]!==undefined;i++){var v=el.dataset['arg'+i];a.push(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);}return a;}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;if(el.dataset.selfTarget&&e.target!==el)return;var fn=window[el.dataset.action];if(typeof fn==='function'){fn.apply(el,args(el));if(el.dataset.action==='filterCat'||el.dataset.action==='tab'){document.querySelectorAll('[data-action="'+el.dataset.action+'"]').forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});}}});
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-submit]');if(!f)return;var fn=window[f.dataset.submit];if(typeof fn==='function')fn(e);});
+window.toggleMenu=function(btn){var n=document.getElementById('siteNav');if(!n)return;var open=n.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','sgmodal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('show');});var d=document.getElementById('drawer');if(d&&d.classList.contains('show')){d.classList.remove('show');d.setAttribute('inert','');}}});
+var v=document.getElementById('introVideo');
+if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+})();
 </script>
 </body>
 </html>

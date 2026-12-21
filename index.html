@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAPVIS جابفيس — مواقع وتطبيقات للشركات | Web & App Studio</title>
 <meta name="description" content="JAPVIS — Arabic web & app studio for companies in Egypt and the Gulf. Websites, e-commerce, booking systems and mobile apps, delivered complete.">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <meta name="theme-color" content="#050607">
 <meta property="og:type" content="website">
@@ -119,16 +120,37 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 .video-box video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#050607}
 @media(max-width:760px){.nav nav{display:none}.hero{padding:64px 0 44px}.rowitem{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){form{padding:20px}section{padding:56px 0}header .btn{display:none}.brand img.logo{width:40px;height:40px}.brand .wm{font-size:18px;letter-spacing:3px}.langbtn{padding:6px 12px}}
+
+/* JAPVIS quality pack: focus, motion, targets, landmarks */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:16px;top:-70px;z-index:200;background:var(--acc,#00d890);color:#03130d;font-weight:900;padding:10px 18px;border-radius:10px;transition:top .2s}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc,#00d890);outline-offset:2px}
+input,select,textarea{border-color:var(--mut)}
+.langbtn,.menubtn{min-height:44px}
+.qty button{min-width:44px;min-height:44px}
+.sizes button{min-height:44px}
+.drawer{visibility:hidden}
+.drawer.show{visibility:visible}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
+.svc-title{display:block;font-family:'Readex Pro','Manrope',sans-serif;font-size:1.17em;font-weight:700}
+.menubtn{display:none}
+.nav{position:relative}
+@media(max-width:760px){.menubtn{display:inline-block}.nav nav.open{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px;z-index:70;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "JAPVIS جابفيس", "url": "https://japvis-site.pages.dev/", "logo": "https://japvis-site.pages.dev/assets/logo-192.webp", "sameAs": ["https://www.instagram.com/japvis.agency/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+20-100-988-8012", "contactType": "sales"}}, {"@type": "WebSite", "name": "JAPVIS جابفيس", "url": "https://japvis-site.pages.dev/", "inLanguage": ["ar", "en"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "الموقع هيبقى ملكي؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. الدومين والاستضافة وحسابات المتاجر باسمك، والكود بيتنقل لك بالكامل بعد سداد قيمة المشروع."}}, {"@type": "Question", "name": "الدفع إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "على مراحل مرتبطة بالتسليم: بداية المشروع، اعتماد التصميم، الإطلاق. مفيش دفع كامل مقدمًا."}}, {"@type": "Question", "name": "بتشتغلوا عن بُعد؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، كل الشغل أونلاين: اجتماعات ومعاينات وتسليم رقمي، من غير ما تحتاج تتحرك."}}, {"@type": "Question", "name": "لو احتجت تعديلات بعد الإطلاق؟", "acceptedAnswer": {"@type": "Answer", "text": "فيه خطط صيانة تشمل تحديثات وتعديلات ومتابعة، أو تعديلات منفصلة بسعر متفق عليه قبل التنفيذ."}}, {"@type": "Question", "name": "بتضمنوا مبيعات؟", "acceptedAnswer": {"@type": "Answer", "text": "بنضمن تسليم كامل شغال بسرعة وفحص جودة مكتوب. المبيعات بتعتمد على منتجك وسوقك وتسويقك، ومش بنبيع وعود مش في إيدنا."}}, {"@type": "Question", "name": "السعر بيتحدد إزاي وليه مش مكتوب؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن كل مشروع ليه نطاق مختلف، والسعر الجاهز بيبقى تخمين. بنفهم احتياجك الأول وبنبعتلك عرض سعر مكتوب ومفصّل ببنود ومدة خلال ٢٤ ساعة، وانت تقرر من غير التزام."}}, {"@type": "Question", "name": "المشروع بياخد وقت قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "حسب النطاق: صفحة هبوط أيام، موقع شركة أسابيع، متجر أو نظام حجز أطول شوية، وتطبيق موبايل من ٦ لـ ١٠ أسابيع غالبًا. الجدول المؤرخ بيبقى مكتوب في عرض السعر قبل ما نبدأ."}}, {"@type": "Question", "name": "أنا في الخليج، الشغل عن بُعد هيبقى مريح؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. فرق التوقيت بين مصر والخليج ساعة تقريبًا، فالاجتماعات والمعاينات في نفس يوم الشغل. كل مرحلة ليها رابط معاينة واعتماد مكتوب، فانت شايف كل حاجة لحظة بلحظة."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#">
-      <img class="logo" src="logo-hd/japvis-icon-master.png" alt="JAPVIS">
+    <a class="brand" href="/">
+      <img class="logo" src="assets/logo-96.webp" srcset="assets/logo-96.webp 96w, assets/logo-192.webp 192w" sizes="48px" alt="JAPVIS" width="48" height="48" decoding="async" fetchpriority="high">
       <span class="wm">JAPVIS<small><span class="ts">TECH STUDIO</span> · جابفيس</small></span>
     </a>
-    <nav>
+    <nav id="siteNav">
       <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
       <a href="#work" data-ar="نماذج" data-en="Work">نماذج</a>
       <a href="#process" data-ar="طريقة الشغل" data-en="Process">طريقة الشغل</a>
@@ -136,11 +158,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
       <a href="#faq" data-ar="أسئلة" data-en="FAQ">أسئلة</a>
     </nav>
     <div style="display:flex;gap:10px;align-items:center">
-      <button class="langbtn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="menubtn langbtn" data-action="toggleMenu" data-self="1" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">☰</button>
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="btn" href="#start" data-ar="ابدأ مشروعك" data-en="Start a project">ابدأ مشروعك</a>
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="hero">
   <div class="wrap">
@@ -162,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <h2 data-ar="شوفنا في ٣٠ ثانية" data-en="See us in 30 seconds">شوفنا في ٣٠ ثانية</h2>
     <p class="sub" data-ar="فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق." data-en="A short video showing how we build your website and app — and deliver them complete, from first screen to launch.">فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق.</p>
     <div class="video-box">
-      <video id="introVideo" controls autoplay muted loop playsinline poster="japvis-intro-poster-final.jpg" src="japvis-intro-30s-final.mp4" data-ar-src="japvis-intro-30s-final.mp4" data-en-src="japvis-intro-30s-final-en.mp4" data-ar-poster="japvis-intro-poster-final.jpg" data-en-poster="japvis-intro-poster-final-en.jpg"></video>
+      <video id="introVideo" controls muted loop playsinline preload="none" poster="japvis-intro-poster-final.jpg" src="japvis-intro-30s-final.mp4" data-ar-src="japvis-intro-30s-final.mp4" data-en-src="japvis-intro-30s-final-en.mp4" data-ar-poster="japvis-intro-poster-final.jpg" data-en-poster="japvis-intro-poster-final-en.jpg"></video>
     </div>
   </div>
 </section>
@@ -189,13 +213,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <div class="grid">
       <div class="demo"><span class="tag" data-ar="نموذج توضيحي" data-en="Demo">نموذج توضيحي</span><h3 data-ar="حجز عيادة" data-en="Clinic booking">حجز عيادة</h3><p data-ar="العميل يختار الخدمة والموعد، والتأكيد يوصله واتساب." data-en="Patient picks service & time; confirmation lands on WhatsApp.">العميل يختار الخدمة والموعد، والتأكيد يوصله واتساب.</p>
         <div class="phone"><div class="r"><span data-ar="تنظيف وتلميع" data-en="Cleaning & polish">تنظيف وتلميع</span><b data-ar="السبت ١٢:٠٠" data-en="Sat 12:00">السبت ١٢:٠٠</b></div><div class="r"><span data-ar="الحالة" data-en="Status">الحالة</span><span class="ok" data-ar="تم التأكيد ✓" data-en="Confirmed ✓">تم التأكيد ✓</span></div><div class="r"><span data-ar="التذكير" data-en="Reminder">التذكير</span><span data-ar="قبل الموعد بساعتين" data-en="2 hours before">قبل الموعد بساعتين</span></div></div>
-        <a class="btn" href="demo-clinic.html" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
+        <a class="btn" href="demo-clinic.html" aria-label="جرّب نموذج العيادة الحي" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
       <div class="demo"><span class="tag" data-ar="نموذج توضيحي" data-en="Demo">نموذج توضيحي</span><h3 data-ar="متجر بسلة حية" data-en="Store with live cart">متجر بسلة حية</h3><p data-ar="منتجات ودفع وشحن وإشعار طلب على واتساب." data-en="Products, checkout, shipping and WhatsApp order alerts.">منتجات ودفع وشحن وإشعار طلب على واتساب.</p>
         <div class="phone"><div class="r"><span data-ar="منتج × ٢" data-en="Item × 2">منتج × ٢</span><b>420</b></div><div class="r"><span data-ar="الشحن" data-en="Shipping">الشحن</span><b>60</b></div><div class="r"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span class="ok">480</span></div></div>
-        <a class="btn" href="demo-fashion.html" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
+        <a class="btn" href="demo-fashion.html" aria-label="جرّب نموذج المتجر الحي" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
       <div class="demo"><span class="tag" data-ar="نموذج توضيحي" data-en="Demo">نموذج توضيحي</span><h3 data-ar="مطعم بقائمة وحجز" data-en="Restaurant menu & reservations">مطعم بقائمة وحجز</h3><p data-ar="قائمة تفاعلية وطلبات واتساب وحجز طاولات بتأكيد فوري." data-en="Interactive menu, WhatsApp orders and table reservations with instant confirmation.">قائمة تفاعلية وطلبات واتساب وحجز طاولات بتأكيد فوري.</p>
         <div class="phone"><div class="r"><span data-ar="طلب جديد" data-en="New order">طلب جديد</span><span class="ok" data-ar="وصل ✓" data-en="Received ✓">وصل ✓</span></div><div class="r"><span data-ar="حجز طاولة" data-en="Table reserved">حجز طاولة</span><span data-ar="اليوم ٢١:٠٠" data-en="Today 21:00">اليوم ٢١:٠٠</span></div><div class="r"><span data-ar="التأكيد" data-en="Confirmation">التأكيد</span><span>WhatsApp</span></div></div>
-        <a class="btn" href="demo-restaurant.html" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
+        <a class="btn" href="demo-restaurant.html" aria-label="جرّب نموذج المطعم الحي" style="margin-top:16px" data-ar="جرّب النموذج الحي" data-en="Try the live demo">جرّب النموذج الحي</a></div>
     </div>
   </div>
 </section>
@@ -253,10 +277,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <h2 data-ar="هنحتاج منك إيه؟" data-en="What we need from you">هنحتاج منك إيه؟</h2>
     <p class="sub" data-ar="عشان نسلّمك كامل من أول مرة، دي قائمة الاستلام لكل نوع مشروع." data-en="So we deliver complete from day one — the intake checklist for each project type.">عشان نسلّمك كامل من أول مرة، دي قائمة الاستلام لكل نوع مشروع.</p>
     <div class="tabs">
-      <button class="on" onclick="tab(this,'t-web')" data-ar="موقع" data-en="Website">موقع</button>
-      <button onclick="tab(this,'t-store')" data-ar="متجر" data-en="Store">متجر</button>
-      <button onclick="tab(this,'t-app')" data-ar="تطبيق" data-en="App">تطبيق</button>
-      <button onclick="tab(this,'t-sys')" data-ar="نظام داخلي" data-en="Internal system">نظام داخلي</button>
+      <button class="on" data-action="tab" data-self="1" data-arg0="t-web" aria-pressed="true" data-ar="موقع" data-en="Website">موقع</button>
+      <button data-action="tab" data-self="1" data-arg0="t-store" aria-pressed="false" data-ar="متجر" data-en="Store">متجر</button>
+      <button data-action="tab" data-self="1" data-arg0="t-app" aria-pressed="false" data-ar="تطبيق" data-en="App">تطبيق</button>
+      <button data-action="tab" data-self="1" data-arg0="t-sys" aria-pressed="false" data-ar="نظام داخلي" data-en="Internal system">نظام داخلي</button>
     </div>
     <div class="check" id="t-web"><ul>
       <li data-ar="الشعار وملفات الهوية (لو موجودة)" data-en="Logo & brand files (if any)">الشعار وملفات الهوية (لو موجودة)</li>
@@ -325,11 +349,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <h2 data-ar="ابدأ مشروعك" data-en="Start your project">ابدأ مشروعك</h2>
     <p class="sub" data-ar="املأ البيانات وهنفتح لك واتساب برسالة جاهزة. عرض السعر المكتوب بيوصلك خلال ٢٤ ساعة." data-en="Fill this in and we'll open WhatsApp with a ready message. Your written quote arrives within 24 hours.">املأ البيانات وهنفتح لك واتساب برسالة جاهزة. عرض السعر المكتوب بيوصلك خلال ٢٤ ساعة.</p>
     <div style="text-align:center;margin-bottom:26px">
-      <img src="qr-japvis-site.png" alt="QR code — JAPVIS website" style="width:120px;height:120px;background:#fff;padding:8px;border-radius:14px">
+      <img src="qr-japvis-site.png" alt="QR code — JAPVIS website" style="width:120px;height:120px;background:#fff;padding:8px;border-radius:14px" width="396" height="396" decoding="async" loading="lazy">
       <div style="font-weight:900;margin-top:8px" data-ar="امسح وافتح الموقع" data-en="Scan to open">امسح وافتح الموقع</div>
       <div style="color:var(--mut);font-size:13px" data-ar="شاركه مع فريقك أو اطبعه على كارتك" data-en="Share it with your team or print it on your card">شاركه مع فريقك أو اطبعه على كارتك</div>
     </div>
-    <form onsubmit="sendWA(event)">
+    <form data-submit="sendWA">
       <label for="f-name" data-ar="اسمك واسم الشركة" data-en="Your name & company">اسمك واسم الشركة</label>
       <input id="f-name" type="text" autocomplete="name" dir="auto" required data-ar-ph="مثال: أحمد — شركة النور" data-en-ph="e.g. Ahmed — Al Noor Co." placeholder="مثال: أحمد — شركة النور">
       <label for="f-type" data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
@@ -363,9 +387,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
-    <img src="logo-hd/japvis-logo-lockup-hd.png" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px">
+    <img src="assets/lockup-380.webp" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px" width="190" height="186" decoding="async" loading="lazy">
     <p style="margin-top:10px" data-ar="استوديو ويب وتطبيقات للشركات — مصر والخليج" data-en="Web & app studio for companies — Egypt & Gulf">استوديو ويب وتطبيقات للشركات — مصر والخليج</p>
     <p><span data-ar="واتساب:" data-en="WhatsApp:">واتساب:</span> <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:900"> <bdi dir="ltr">+20 100 988 8012</bdi></a></p>
     <p style="margin-top:10px;font-size:13px">© 2026 JAPVIS — <span data-ar="كل الحقوق محفوظة" data-en="All rights reserved">كل الحقوق محفوظة</span></p>
@@ -401,8 +426,20 @@ function sendWA(e){
   function selText(id){var el=document.getElementById(id),o=el.options[el.selectedIndex];return (o&&o.dataset[LANG])?o.dataset[LANG]:el.value;}
   var n=document.getElementById('f-name').value.trim(),t=selText('f-type'),c=selText('f-country'),s=selText('f-stage'),m=document.getElementById('f-msg').value.trim();
   var txt=(LANG==='ar')?('أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. مرحلة الشركة: '+s+'. '+m):('Hello JAPVIS, I am '+n+' from '+c+'. I want to start a project: '+t+'. Company stage: '+s+'. '+m);
-  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
 }
+</script>
+
+<script>
+(function(){
+function args(el){var a=[];if(el.dataset.self)a.push(el);for(var i=0;el.dataset['arg'+i]!==undefined;i++){var v=el.dataset['arg'+i];a.push(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);}return a;}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;if(el.dataset.selfTarget&&e.target!==el)return;var fn=window[el.dataset.action];if(typeof fn==='function'){fn.apply(el,args(el));if(el.dataset.action==='filterCat'||el.dataset.action==='tab'){document.querySelectorAll('[data-action="'+el.dataset.action+'"]').forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});}}});
+document.addEventListener('submit',function(e){var f=e.target.closest('[data-submit]');if(!f)return;var fn=window[f.dataset.submit];if(typeof fn==='function')fn(e);});
+window.toggleMenu=function(btn){var n=document.getElementById('siteNav');if(!n)return;var open=n.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','sgmodal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('show');});var d=document.getElementById('drawer');if(d&&d.classList.contains('show')){d.classList.remove('show');d.setAttribute('inert','');}}});
+var v=document.getElementById('introVideo');
+if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
+})();
 </script>
 </body>
 </html>

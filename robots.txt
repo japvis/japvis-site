@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://japvis-site.pages.dev/sitemap.xml

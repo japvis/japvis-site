@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الأناقة — نموذج JAPVIS | Al Anaqa Fashion Demo</title>
+<meta name="description" content="JAPVIS demo: chic fashion e-commerce store with filters, quick view, cart and checkout.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335d0a5'/%3E%3Cstop offset='1' stop-color='%234f8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 10h20c8 0 13 5 13 12v14c0 9-6 15-15 15-5 0-9-2-12-6l6-5c2 2 4 3 6 3 4 0 7-3 7-8V18H8z'/%3E%3Cpath fill='url(%23g)' d='M34 18l10 20 10-20h8L45 52h-6L24 18z' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--bg2:#f1eade;--card:#ffffff;--line:#e5dac8;--txt:#221c14;--mut:#7d6f5c;--acc:#b4552d;--acc2:#8a3d1f;--dark:#221c14}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden}
+html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
+h1,h2,h3{font-family:'Readex Pro','Manrope',sans-serif}
+html[lang=en] h1,html[lang=en] h2{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px}
+.brand .wm{font-weight:800;font-size:19px;letter-spacing:1px;line-height:1.1;color:var(--dark)}
+.brand .wm small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.demobadge{background:#f7e8dd;border:1px solid var(--acc);color:var(--acc2);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800}
+.langbtn,.backbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
+.cartbtn{background:var(--dark);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-family:inherit;font-weight:800;cursor:pointer}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:900;padding:12px 26px;border-radius:14px;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--dark)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{padding:76px 0 50px;text-align:center;background:radial-gradient(900px 420px at 50% -120px,rgba(180,85,45,.16),transparent)}
+.hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--acc2);padding:5px 16px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,6.6vw,66px);font-weight:700;line-height:1.25}
+.hero h1 b{color:var(--acc)}
+.hero p{color:var(--mut);font-size:18px;max-width:640px;margin:18px auto 30px}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4.2vw,38px);font-weight:700;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:620px;margin:10px auto 32px}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:8px 22px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer}
+.filters button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(34,28,20,.1)}
+.prod .art{height:210px;position:relative;cursor:pointer}
+.prod .art .shape{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.prod .body{padding:16px 18px 20px}
+.prod .cat{font-size:12px;color:var(--acc2);font-weight:800;letter-spacing:.5px}
+.prod h3{font-size:18px;margin:2px 0 6px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:19px;font-weight:900}
+.old{color:var(--mut);text-decoration:line-through;font-size:14px;margin-inline-start:6px}
+.addbtn{background:var(--dark);color:#fff;border:0;border-radius:12px;padding:9px 18px;font-family:inherit;font-weight:800;cursor:pointer}
+.sale{position:absolute;top:12px;inset-inline-start:12px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px}
+.modal{position:fixed;inset:0;background:rgba(34,28,20,.55);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:22px;max-width:640px;width:100%;overflow:hidden;max-height:92vh;overflow-y:auto}
+.mbox .mart{height:240px}
+.mbox .mbody{padding:24px}
+.sizes{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.sizes button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer}
+.sizes button.on{background:var(--dark);color:#fff}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:95;box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(-110%);transition:.3s;display:flex;flex-direction:column}
+html[dir=ltr] .drawer{transform:translateX(110%)}
+.drawer.show{transform:translateX(0)}
+.drawer header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
+.citems{flex:1;overflow-y:auto;padding:16px 20px}
+.citem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:900;cursor:pointer}
+.cfoot{padding:18px 20px;border-top:1px solid var(--line)}
+.cfoot .line{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut)}
+.cfoot .total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;color:var(--txt);padding:8px 0}
+form{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
+form .btn{width:100%;margin-top:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.confirm{display:none;max-width:620px;margin:20px auto 0;background:#e9f7f1;border:1px solid #35d0a5;border-radius:16px;padding:20px;text-align:center}
+.confirm.show{display:block}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.feat b{display:block;font-size:17px;margin-bottom:6px;color:var(--acc2)}
+.feat p{color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:70}
+@media(max-width:640px){.frow{grid-template-columns:1fr}.hero{padding:56px 0 36px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d0a5"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path fill="url(#lg)" d="M6 9h21c8 0 13 5 13 12v14c0 10-6 16-16 16-5 0-10-2-13-7l7-5c2 2 4 3 6 3 4 0 7-3 7-8V17H6z"/><path fill="url(#lg)" opacity=".85" d="M33 17l10 21 10-21h9L45 53h-7L23 17z"/><circle cx="55" cy="10" r="4" fill="#35d0a5"/></svg>
+      <span class="wm">JAPVIS<small data-ar="نموذج متجر أزياء" data-en="Fashion store demo">نموذج متجر أزياء</small></span>
+    </a>
+    <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="langbtn" onclick="toggleLang()" id="langBtn">EN</button>
+      <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
+      <button class="cartbtn" onclick="openCart()"><span data-ar="السلة" data-en="Cart">السلة</span> (<span id="cartcount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker" data-ar="متجر الأناقة — تشكيلة الموسم الجديد" data-en="Al Anaqa — the new season collection">متجر الأناقة — تشكيلة الموسم الجديد</span>
+    <h1><span data-ar="أناقتك تبدأ" data-en="Your elegance begins">أناقتك تبدأ</span><br><b data-ar="بضغطة واحدة" data-en="with one tap">بضغطة واحدة</b></h1>
+    <p data-ar="تصفح، اختار مقاسك، واطلب — الدفع عند الاستلام أو أونلاين، والتأكيد يوصلك واتساب." data-en="Browse, pick your size, order — cash on delivery or online, confirmation on WhatsApp.">تصفح، اختار مقاسك، واطلب — الدفع عند الاستلام أو أونلاين، والتأكيد يوصلك واتساب.</p>
+    <a class="btn" href="#shop" data-ar="تسوق الآن" data-en="Shop now">تسوق الآن</a>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <h2 data-ar="التشكيلة" data-en="The Collection">التشكيلة</h2>
+    <p class="sub" data-ar="فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد." data-en="Filter by category and tap any product for quick view and size selection. The cart and totals really work.">فلتر حسب القسم، واضغط على أي منتج للعرض السريع واختيار المقاس. السلة والحساب شغالين بجد.</p>
+    <div class="filters">
+      <button class="on" onclick="filterCat(this,'all')" data-ar="الكل" data-en="All">الكل</button>
+      <button onclick="filterCat(this,'women')" data-ar="نسائي" data-en="Women">نسائي</button>
+      <button onclick="filterCat(this,'men')" data-ar="رجالي" data-en="Men">رجالي</button>
+      <button onclick="filterCat(this,'acc')" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</button>
+    </div>
+    <div class="grid" id="products"></div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 data-ar="تسوق بثقة" data-en="Shop with confidence">تسوق بثقة</h2>
+    <div class="feat" style="margin-top:32px">
+      <div><b data-ar="شحن سريع" data-en="Fast shipping">شحن سريع</b><p data-ar="توصيل خلال ٢–٤ أيام عمل، وشحن مجاني للطلبات فوق ١٥٠٠ ج.م." data-en="Delivery in 2–4 business days, free shipping over EGP 1,500.">توصيل خلال ٢–٤ أيام عمل، وشحن مجاني للطلبات فوق ١٥٠٠ ج.م.</p></div>
+      <div><b data-ar="استبدال سهل" data-en="Easy exchange">استبدال سهل</b><p data-ar="استبدال المقاس خلال ١٤ يوم من غير أسئلة." data-en="Size exchange within 14 days, no questions asked.">استبدال المقاس خلال ١٤ يوم من غير أسئلة.</p></div>
+      <div><b data-ar="دفع مرن" data-en="Flexible payment">دفع مرن</b><p data-ar="كاش عند الاستلام، بطاقة، أو تقسيط على ٤ دفعات." data-en="Cash on delivery, card, or 4 installments.">كاش عند الاستلام، بطاقة، أو تقسيط على ٤ دفعات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="checkout">
+  <div class="wrap">
+    <h2 data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</h2>
+    <p class="sub" data-ar="بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب." data-en="After picking your items in the cart, fill in delivery details and we'll confirm on WhatsApp.">بعد ما تختار منتجاتك من السلة، املأ بيانات التوصيل وهنأكد الطلب واتساب.</p>
+    <form onsubmit="checkout(event)">
+      <label data-ar="الاسم" data-en="Name">الاسم</label>
+      <input id="c-name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
+      <label data-ar="رقم الموبايل (واتساب)" data-en="Mobile (WhatsApp)">رقم الموبايل (واتساب)</label>
+      <input id="c-phone" required data-ar-ph="01xxxxxxxxx" data-en-ph="01xxxxxxxxx" placeholder="01xxxxxxxxx">
+      <div class="frow">
+        <div><label data-ar="المدينة" data-en="City">المدينة</label>
+          <select id="c-city"><option data-ar="القاهرة" data-en="Cairo">القاهرة</option><option data-ar="الجيزة" data-en="Giza">الجيزة</option><option data-ar="الإسكندرية" data-en="Alexandria">الإسكندرية</option><option data-ar="مدينة أخرى" data-en="Other city">مدينة أخرى</option></select></div>
+        <div><label data-ar="طريقة الدفع" data-en="Payment">طريقة الدفع</label>
+          <select id="c-pay"><option data-ar="كاش عند الاستلام" data-en="Cash on delivery">كاش عند الاستلام</option><option data-ar="بطاقة أونلاين" data-en="Card online">بطاقة أونلاين</option><option data-ar="تقسيط ٤ دفعات" data-en="4 installments">تقسيط ٤ دفعات</option></select></div>
+      </div>
+      <label data-ar="العنوان" data-en="Address">العنوان</label>
+      <input id="c-addr" required data-ar-ph="الشارع، رقم العمارة، علامة مميزة" data-en-ph="Street, building, landmark" placeholder="الشارع، رقم العمارة، علامة مميزة">
+      <button class="btn" type="submit" data-ar="تأكيد الطلب على واتساب" data-en="Confirm order on WhatsApp">تأكيد الطلب على واتساب</button>
+    </form>
+    <div class="confirm" id="confirm"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <div class="mart" id="mart"></div>
+    <div class="mbody">
+      <div class="cat" id="mcat" style="color:var(--acc2);font-weight:800;font-size:13px"></div>
+      <h3 id="mname" style="font-size:24px"></h3>
+      <p id="mdesc" style="color:var(--mut)"></p>
+      <div style="margin-top:10px"><span class="price" id="mprice"></span><span class="old" id="mold"></span></div>
+      <label style="margin-top:16px" data-ar="المقاس" data-en="Size">المقاس</label>
+      <div class="sizes" id="msizes"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" onclick="addFromModal()" data-ar="ضيف للسلة" data-en="Add to cart">ضيف للسلة</button>
+        <button class="btn ghost" onclick="closeModal()" data-ar="إغلاق" data-en="Close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <header><b data-ar="سلة التسوق" data-en="Shopping cart">سلة التسوق</b><button class="langbtn" onclick="closeCart()">✕</button></header>
+  <div class="citems" id="citems"></div>
+  <div class="cfoot">
+    <div class="line"><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span><span id="subtotal">0</span></div>
+    <div class="line"><span data-ar="الشحن" data-en="Shipping">الشحن</span><span id="shipping">0</span></div>
+    <div class="total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><span id="grandtotal">0</span></div>
+    <button class="btn dark" style="width:100%;margin-top:10px" onclick="goCheckout()" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="sendWhatsApp()" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لشكل متجر أزياء نصنعه لعملائنا. متجر الأناقة اسم افتراضي للعرض." data-en="An illustrative demo of the fashion stores we build. Al Anaqa is a fictional name for display.">نموذج توضيحي لشكل متجر أزياء نصنعه لعملائنا. متجر الأناقة اسم افتراضي للعرض.</span></p>
+    <p style="margin-top:8px"><a href="index.html" style="color:var(--acc2);font-weight:900" data-ar="عايز متجر زي ده؟ كلّم JAPVIS" data-en="Want a store like this? Talk to JAPVIS">عايز متجر زي ده؟ كلّم JAPVIS</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+
+<script>
+var LANG='ar';
+var CATNAME={women:{ar:'نسائي',en:'Women'},men:{ar:'رجالي',en:'Men'},acc:{ar:'إكسسوارات',en:'Accessories'}};
+var PRODUCTS=[
+ {id:1,cat:'women',ar:'فستان ساتان أخضر زمردي',en:'Emerald satin dress',dar:'ساتان انسيابي بقصّة انسيابية وحزام خصر قابل للتعديل.',den:'Flowing satin, wrap silhouette, adjustable waist tie.',price:1450,old:1890,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#14532d,#22c55e)'},
+ {id:2,cat:'women',ar:'بلوزة حرير عاجية',en:'Ivory silk blouse',dar:'حرير طبيعي بياقة كلاسيكية وأزرار لؤلؤية.',den:'Natural silk, classic collar, pearl buttons.',price:890,old:0,sizes:['S','M','L'],g:'linear-gradient(160deg,#f5eedd,#d9c9a3)'},
+ {id:3,cat:'women',ar:'تنورة بليسيه وردية',en:'Rose pleated skirt',dar:'بليسيه خفيف بطول ميدي وحزام مطاطي مريح.',den:'Light pleats, midi length, comfortable elastic waist.',price:760,old:980,sizes:['S','M','L','XL'],g:'linear-gradient(160deg,#f9a8d4,#be185d)'},
+ {id:4,cat:'men',ar:'قميص كتان بيج',en:'Beige linen shirt',dar:'كتان صيفي بقصّة عصرية وياقة صغيرة.',den:'Summer linen, modern cut, small collar.',price:720,old:0,sizes:['M','L','XL','XXL'],g:'linear-gradient(160deg,#e7dcc3,#a68a5b)'},
+ {id:5,cat:'men',ar:'جاكيت جينز أسود',en:'Black denim jacket',dar:'جينز متين بأزرار معدنية وجيوب عملية.',den:'Durable denim, metal buttons, practical pockets.',price:1180,old:1450,sizes:['M','L','XL'],g:'linear-gradient(160deg,#374151,#111827)'},
+ {id:6,cat:'men',ar:'بنطلون تشينو كحلي',en:'Navy chino trousers',dar:'تشينو قطني بقصّة سليم وخصر مريح.',den:'Cotton chinos, slim fit, comfortable waist.',price:640,old:0,sizes:['30','32','34','36'],g:'linear-gradient(160deg,#1e3a8a,#3b82f6)'},
+ {id:7,cat:'acc',ar:'شنطة يد جلد طبيعي',en:'Natural leather handbag',dar:'جلد طبيعي بخياطة يدوية وبطانة قماشية.',den:'Genuine leather, hand stitching, fabric lining.',price:1650,old:2100,sizes:['One Size'],g:'linear-gradient(160deg,#92400e,#451a03)'},
+ {id:8,cat:'acc',ar:'نظارة شمسية كلاسيك',en:'Classic sunglasses',dar:'إطار خفيف وعدسات مستقطبة بحماية UV400.',den:'Light frame, polarized UV400 lenses.',price:480,old:0,sizes:['One Size'],g:'linear-gradient(160deg,#f59e0b,#92400e)'},
+ {id:9,cat:'acc',ar:'ساعة بسيطة بسوار جلد',en:'Minimal leather-strap watch',dar:'مينا بيضاء نظيفة وسوار جلد بني ومقاومة ماء 5ATM.',den:'Clean white dial, brown leather strap, 5ATM water resistance.',price:1320,old:1690,sizes:['One Size'],g:'linear-gradient(160deg,#78350f,#1c1917)'}
+];
+var cart=[];var modalId=null,modalSize=null;
+function money(n){return n.toLocaleString(LANG==='ar'?'ar-EG':'en-US')+' '+(LANG==='ar'?'ج.م':'EGP');}
+function renderProducts(){
+  var el=document.getElementById('products');el.innerHTML='';
+  PRODUCTS.forEach(function(p){
+    if(window._cat&&window._cat!=='all'&&p.cat!==window._cat)return;
+    var div=document.createElement('div');div.className='prod';
+    div.innerHTML='<div class="art" style="background:'+p.g+'" onclick="openModal('+p.id+')">'+(p.old?'<span class="sale">'+(LANG==='ar'?'خصم':'SALE')+'</span>':'')+'<div class="shape"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div></div><div class="body"><span class="cat">'+CATNAME[p.cat][LANG]+'</span><h3>'+(LANG==='ar'?p.ar:p.en)+'</h3><div class="row"><span><span class="price">'+money(p.price)+'</span>'+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</span><button class="addbtn" onclick="openModal('+p.id+')">'+(LANG==='ar'?'اختار المقاس':'Pick size')+'</button></div></div>';
+    el.appendChild(div);
+  });
+}
+function filterCat(btn,cat){document.querySelectorAll('.filters button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');window._cat=cat;renderProducts();}
+function openModal(id){
+  var p=PRODUCTS.find(function(x){return x.id===id});modalId=id;modalSize=p.sizes[0];
+  document.getElementById('mart').style.background=p.g;
+  document.getElementById('mcat').textContent=CATNAME[p.cat][LANG];
+  document.getElementById('mname').textContent=(LANG==='ar'?p.ar:p.en);
+  document.getElementById('mdesc').textContent=(LANG==='ar'?p.dar:p.den);
+  document.getElementById('mprice').textContent=money(p.price);
+  document.getElementById('mold').textContent=p.old?money(p.old):'';
+  var sz=document.getElementById('msizes');sz.innerHTML='';
+  p.sizes.forEach(function(s,i){var b=document.createElement('button');b.textContent=s;if(i===0)b.className='on';b.onclick=function(){modalSize=s;sz.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.className='on';};sz.appendChild(b);});
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function addFromModal(){addToCart(modalId,modalSize);closeModal();openCart();}
+function addToCart(id,size){
+  var found=cart.find(function(c){return c.id===id&&c.size===size});
+  if(found)found.qty++;else cart.push({id:id,size:size,qty:1});
+  renderCart();
+}
+function changeQty(idx,delta){cart[idx].qty+=delta;if(cart[idx].qty<1)cart.splice(idx,1);renderCart();}
+function cartTotals(){var sub=0;cart.forEach(function(c){var p=PRODUCTS.find(function(x){return x.id===c.id});sub+=p.price*c.qty;});var ship=sub===0?0:(sub>=1500?0:60);return{sub:sub,ship:ship,total:sub+ship};}
+function renderCart(){
+  var count=cart.reduce(function(a,c){return a+c.qty},0);
+  document.getElementById('cartcount').textContent=count;
+  var el=document.getElementById('citems');
+  if(!cart.length){el.innerHTML='<p style="color:var(--mut);text-align:center;padding:30px 0">'+(LANG==='ar'?'السلة فاضية — ضيف منتجات من التشكيلة':'Your cart is empty — add items from the collection')+'</p>';}
+  else{el.innerHTML='';cart.forEach(function(c,i){var p=PRODUCTS.find(function(x){return x.id===c.id});var d=document.createElement('div');d.className='citem';d.innerHTML='<div><b>'+(LANG==='ar'?p.ar:p.en)+'</b><br><span style="color:var(--mut);font-size:13px">'+(LANG==='ar'?'مقاس':'Size')+' '+c.size+' · '+money(p.price)+'</span></div><div class="qty"><button onclick="changeQty('+i+',-1)">−</button><b>'+c.qty+'</b><button onclick="changeQty('+i+',1)">+</button></div>';el.appendChild(d);});}
+  var t=cartTotals();
+  document.getElementById('subtotal').textContent=money(t.sub);
+  document.getElementById('shipping').textContent=t.ship===0?(t.sub>0?(LANG==='ar'?'مجاني':'Free'):money(0)):money(t.ship);
+  document.getElementById('grandtotal').textContent=money(t.total);
+}
+function openCart(){document.getElementById('drawer').classList.add('show');}
+function closeCart(){document.getElementById('drawer').classList.remove('show');}
+function goCheckout(){closeCart();document.getElementById('checkout').scrollIntoView({behavior:'smooth'});}
+function orderText(name){
+  var t=cartTotals();var lines=cart.map(function(c){var p=PRODUCTS.find(function(x){return x.id===c.id});return '- '+(LANG==='ar'?p.ar:p.en)+' ('+(LANG==='ar'?'مقاس':'size')+' '+c.size+') × '+c.qty+' = '+(p.price*c.qty);});
+  return (LANG==='ar')?('أهلًا متجر الأناقة، أنا '+name+'. عايز أطلب:\n'+lines.join('\n')+'\nالمجموع الفرعي: '+t.sub+'\nالشحن: '+t.ship+'\nالإجمالي: '+t.total+' ج.م'):('Hello Al Anaqa, I am '+name+'. I would like to order:\n'+lines.join('\n')+'\nSubtotal: '+t.sub+'\nShipping: '+t.ship+'\nTotal: '+t.total+' EGP');
+}
+function sendWhatsApp(){
+  if(!cart.length){alert(LANG==='ar'?'السلة فاضية، ضيف منتج الأول':'Cart is empty, add an item first');return;}
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(orderText('')),'_blank');
+}
+function checkout(e){
+  e.preventDefault();
+  if(!cart.length){alert(LANG==='ar'?'السلة فاضية، اختار منتجات الأول':'Cart is empty, pick items first');return;}
+  var n=document.getElementById('c-name').value,ph=document.getElementById('c-phone').value,ci=document.getElementById('c-city').value,pay=document.getElementById('c-pay').value,ad=document.getElementById('c-addr').value;
+  var t=cartTotals();var c=document.getElementById('confirm');
+  c.innerHTML=(LANG==='ar')?('<b>طلبك جاهز يا '+n+'</b><br>الإجمالي: '+money(t.total)+' — '+pay+'<br>هنفتح واتساب دلوقتي لتأكيد الطلب والتوصيل.'):('<b>Order ready, '+n+'</b><br>Total: '+money(t.total)+' — '+pay+'<br>Opening WhatsApp to confirm your order.');
+  c.classList.add('show');
+  var txt=orderText(n)+'\n'+(LANG==='ar'?'الموبايل: ':'Mobile: ')+ph+'\n'+(LANG==='ar'?'المدينة: ':'City: ')+ci+'\n'+(LANG==='ar'?'العنوان: ':'Address: ')+ad+'\n'+(LANG==='ar'?'الدفع: ':'Payment: ')+pay;
+  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');},700);
+}
+function applyLang(l){
+  LANG=l;var root=document.getElementById('root');root.lang=l;root.dir=(l==='ar'?'rtl':'ltr');
+  document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.dataset[l];});
+  document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.dataset[l+'Ph'];});
+  document.getElementById('langBtn').textContent=(l==='ar'?'EN':'عربي');
+  document.title=(l==='ar'?'متجر الأناقة — نموذج JAPVIS':'Al Anaqa Fashion — JAPVIS Demo');
+  renderProducts();renderCart();
+}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
+renderProducts();renderCart();
+</script>
+</body>
+</html>

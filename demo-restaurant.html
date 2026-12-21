@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم الذوق — نموذج JAPVIS | Al Thawq Restaurant Demo</title>
+<meta name="description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335d0a5'/%3E%3Cstop offset='1' stop-color='%234f8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 10h20c8 0 13 5 13 12v14c0 9-6 15-15 15-5 0-9-2-12-6l6-5c2 2 4 3 6 3 4 0 7-3 7-8V18H8z'/%3E%3Cpath fill='url(%23g)' d='M34 18l10 20 10-20h8L45 52h-6L24 18z' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a07;--bg2:#171008;--card:#1d1409;--line:#3a2a16;--txt:#fdf6ea;--mut:#cdb894;--gold:#e8b64c;--gold2:#b9842e;--acc:#35d0a5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden}
+html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
+h1,h2,h3{font-family:'Readex Pro','Manrope',sans-serif}
+html[lang=en] h1,html[lang=en] h2{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:60;background:rgba(13,10,7,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px}
+.brand .wm{font-weight:800;font-size:19px;letter-spacing:1px;line-height:1.1}
+.brand .wm small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.demobadge{background:rgba(232,182,76,.14);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800}
+.langbtn,.backbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1002;font-weight:900;padding:12px 26px;border-radius:14px;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{padding:84px 0 56px;text-align:center;position:relative;background:radial-gradient(900px 420px at 50% -100px,rgba(232,182,76,.22),transparent),radial-gradient(700px 380px at 85% 10%,rgba(185,132,46,.16),transparent)}
+.hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--gold);padding:5px 16px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:700;line-height:1.25}
+.hero h1 b{color:var(--gold)}
+.hero p{color:var(--mut);font-size:18px;max-width:680px;margin:18px auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.plate{width:220px;height:220px;margin:44px auto 6px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#f7e8c8 0 26%,#e8c97a 27% 34%,#a8722a 35% 44%,#f3ead9 45% 62%,#d9c9a3 63% 68%,#8a6424 69% 72%,transparent 73%);position:relative;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.plate:before{content:"";position:absolute;inset:52px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#7fae4c 0 12%,transparent 13%),radial-gradient(circle at 62% 40%,#c0392b 0 10%,transparent 11%),radial-gradient(circle at 50% 60%,#e67e22 0 14%,transparent 15%),radial-gradient(circle at 30% 58%,#8e5b2f 0 9%,transparent 10%),radial-gradient(circle at 68% 64%,#f1c40f 0 8%,transparent 9%)}
+.steam{position:absolute;left:50%;top:-38px;width:8px;height:44px;border-radius:8px;background:linear-gradient(to top,transparent,rgba(253,246,234,.55),transparent);filter:blur(3px);animation:up 2.6s ease-in-out infinite}
+.steam.s2{margin-left:-34px;animation-delay:.7s}.steam.s3{margin-left:30px;animation-delay:1.3s}
+@keyframes up{0%,100%{transform:translateY(4px);opacity:.4}50%{transform:translateY(-8px);opacity:.9}}
+section{padding:70px 0}
+h2{font-size:clamp(27px,4.4vw,40px);font-weight:700;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:640px;margin:10px auto 36px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.cats button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:8px 22px;border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer}
+.cats button.on{background:var(--gold);color:#1a1002;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;transition:.25s}
+.dish:hover{transform:translateY(-4px);border-color:var(--gold)}
+.dish .art{height:130px;border-radius:14px;margin-bottom:16px;position:relative;overflow:hidden}
+.dish h3{font-size:20px;margin-bottom:4px}
+.dish p{color:var(--mut);font-size:14px;min-height:44px}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font-size:21px;font-weight:900;color:var(--gold)}
+.addbtn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1002;border:0;border-radius:12px;padding:9px 20px;font-family:inherit;font-weight:900;cursor:pointer}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px}
+.cartbar{position:sticky;bottom:14px;z-index:50;background:rgba(29,20,9,.96);border:1px solid var(--gold);border-radius:18px;padding:16px 20px;display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.cartbar.show{display:flex}
+.cartitems{font-size:14px;color:var(--mut)}
+.cartitems b{color:var(--txt)}
+form{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
+form .btn{width:100%;margin-top:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.confirm{display:none;max-width:640px;margin:20px auto 0;background:rgba(53,208,165,.1);border:1px solid var(--acc);border-radius:16px;padding:20px;text-align:center}
+.confirm.show{display:block}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.feat b{display:block;font-size:17px;margin-bottom:6px;color:var(--gold)}
+.feat p{color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:70}
+@media(max-width:640px){.frow{grid-template-columns:1fr}.hero{padding:60px 0 40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d0a5"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path fill="url(#lg)" d="M6 9h21c8 0 13 5 13 12v14c0 10-6 16-16 16-5 0-10-2-13-7l7-5c2 2 4 3 6 3 4 0 7-3 7-8V17H6z"/><path fill="url(#lg)" opacity=".85" d="M33 17l10 21 10-21h9L45 53h-7L23 17z"/><circle cx="55" cy="10" r="4" fill="#35d0a5"/></svg>
+      <span class="wm">JAPVIS<small data-ar="نموذج مطعم" data-en="Restaurant demo">نموذج مطعم</small></span>
+    </a>
+    <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
+    <div style="display:flex;gap:8px">
+      <button class="langbtn" onclick="toggleLang()" id="langBtn">EN</button>
+      <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker" data-ar="مطعم الذوق — تجربة طعام فاخرة" data-en="Al Thawq — a fine dining experience">مطعم الذوق — تجربة طعام فاخرة</span>
+    <h1><span data-ar="نكهات تُروى…" data-en="Flavours that tell">نكهات تُروى…</span><br><b data-ar="وطاولة تنتظرك" data-en="a story, a table awaits">وطاولة تنتظرك</b></h1>
+    <p data-ar="اطلب من القائمة، احجز طاولتك، وكل ده من موبايلك — والتأكيد يوصلك واتساب فورًا." data-en="Order from the menu, reserve your table, all from your phone — confirmation lands on WhatsApp instantly.">اطلب من القائمة، احجز طاولتك، وكل ده من موبايلك — والتأكيد يوصلك واتساب فورًا.</p>
+    <div class="cta">
+      <a class="btn" href="#menu" data-ar="شوف القائمة واطلب" data-en="See menu & order">شوف القائمة واطلب</a>
+      <a class="btn ghost" href="#reserve" data-ar="احجز طاولة" data-en="Reserve a table">احجز طاولة</a>
+    </div>
+    <div class="plate"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 data-ar="القائمة" data-en="The Menu">القائمة</h2>
+    <p class="sub" data-ar="اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد." data-en="Pick a category, add dishes, send your order on WhatsApp. Try it — the cart really works.">اختار قسم، ضيف أطباقك، وابعت الطلب واتساب. جرّب بنفسك — السلة شغالة بجد.</p>
+    <div class="cats">
+      <button class="on" onclick="filterCat(this,'all')" data-ar="الكل" data-en="All">الكل</button>
+      <button onclick="filterCat(this,'starters')" data-ar="مقبلات" data-en="Starters">مقبلات</button>
+      <button onclick="filterCat(this,'mains')" data-ar="أطباق رئيسية" data-en="Mains">أطباق رئيسية</button>
+      <button onclick="filterCat(this,'grill')" data-ar="مشويات" data-en="Grill">مشويات</button>
+      <button onclick="filterCat(this,'desserts')" data-ar="حلويات" data-en="Desserts">حلويات</button>
+    </div>
+    <div class="grid" id="dishes"></div>
+    <div class="cartbar" id="cartbar">
+      <div class="cartitems" id="cartitems"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <b id="carttotal" style="font-size:20px;color:var(--gold)"></b>
+        <button class="btn" onclick="sendOrder()" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 data-ar="ليه الضيوف بيحبونا؟" data-en="Why guests love us">ليه الضيوف بيحبونا؟</h2>
+    <div class="feat" style="margin-top:34px">
+      <div><b data-ar="مكونات طازجة يوميًا" data-en="Fresh daily ingredients">مكونات طازجة يوميًا</b><p data-ar="خضار ولحوم بتوصل كل صباح من موردين موثوقين." data-en="Produce and meats arrive every morning from trusted suppliers.">خضار ولحوم بتوصل كل صباح من موردين موثوقين.</p></div>
+      <div><b data-ar="طلب في دقيقتين" data-en="Order in two minutes">طلب في دقيقتين</b><p data-ar="من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا." data-en="No calls, no waiting — your order goes by WhatsApp and is confirmed instantly.">من غير مكالمات ومن غير انتظار — طلبك بيتبعت واتساب ويتأكد فورًا.</p></div>
+      <div><b data-ar="حجز مضمون" data-en="Guaranteed reservation">حجز مضمون</b><p data-ar="طاولتك بتتحجز باسمك وتوصلك رسالة تذكير قبل الموعد." data-en="Your table is held under your name with a reminder before your visit.">طاولتك بتتحجز باسمك وتوصلك رسالة تذكير قبل الموعد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <h2 data-ar="احجز طاولتك" data-en="Reserve your table">احجز طاولتك</h2>
+    <p class="sub" data-ar="املأ البيانات وهنأكد الحجز على واتساب في دقائق." data-en="Fill in the details and we'll confirm on WhatsApp within minutes.">املأ البيانات وهنأكد الحجز على واتساب في دقائق.</p>
+    <form onsubmit="reserve(event)">
+      <label data-ar="الاسم" data-en="Name">الاسم</label>
+      <input id="r-name" required data-ar-ph="اسمك الكريم" data-en-ph="Your name" placeholder="اسمك الكريم">
+      <div class="frow">
+        <div><label data-ar="اليوم" data-en="Date">اليوم</label><input id="r-date" type="date" required></div>
+        <div><label data-ar="الوقت" data-en="Time">الوقت</label>
+          <select id="r-time"><option>13:00</option><option>15:00</option><option>18:00</option><option>19:30</option><option>21:00</option><option>22:30</option></select></div>
+      </div>
+      <div class="frow">
+        <div><label data-ar="عدد الضيوف" data-en="Guests">عدد الضيوف</label>
+          <select id="r-guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></div>
+        <div><label data-ar="المكان" data-en="Seating">المكان</label>
+          <select id="r-seat"><option data-ar="داخلي" data-en="Indoor">داخلي</option><option data-ar="تراس خارجي" data-en="Outdoor terrace">تراس خارجي</option><option data-ar="قاعة خاصة" data-en="Private room">قاعة خاصة</option></select></div>
+      </div>
+      <button class="btn" type="submit" data-ar="تأكيد الحجز على واتساب" data-en="Confirm reservation on WhatsApp">تأكيد الحجز على واتساب</button>
+    </form>
+    <div class="confirm" id="confirm"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لشكل موقع مطعم نصنعه لعملائنا. مطعم الذوق اسم افتراضي للعرض." data-en="An illustrative demo of the restaurant sites we build. Al Thawq is a fictional name for display.">نموذج توضيحي لشكل موقع مطعم نصنعه لعملائنا. مطعم الذوق اسم افتراضي للعرض.</span></p>
+    <p style="margin-top:8px"><a href="index.html" style="color:var(--gold);font-weight:900" data-ar="عايز موقع زي ده لمطعمك؟ كلّم JAPVIS" data-en="Want a site like this? Talk to JAPVIS">عايز موقع زي ده لمطعمك؟ كلّم JAPVIS</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+
+<script>
+var LANG='ar';
+var DISHES=[
+ {id:1,cat:'starters',ar:'حمص بالطحينة والصنوبر',en:'Hummus with pine nuts',dar:'حمص كريمي بزيت زيتون بكر وصنوبر محمص وخبز ساخن.',den:'Silky hummus, virgin olive oil, toasted pine nuts, warm bread.',price:95,stars:5,g:'linear-gradient(135deg,#e8c97a,#b9842e)'},
+ {id:2,cat:'starters',ar:'سلطة الذوق الخاصة',en:'Al Thawq signature salad',dar:'خضار موسمية وجبن ماعز وعسل وجوز محمص.',den:'Seasonal greens, goat cheese, honey and toasted walnuts.',price:120,stars:5,g:'linear-gradient(135deg,#7fae4c,#3d6b24)'},
+ {id:3,cat:'starters',ar:'شوربة عدس بالليمون',en:'Lentil soup with lemon',dar:'عدس أصفر بكمون وليمون وخبز محمص بالثوم.',den:'Golden lentils, cumin, lemon and garlic croutons.',price:75,stars:4,g:'linear-gradient(135deg,#e67e22,#a34d12)'},
+ {id:4,cat:'mains',ar:'فيليه سمك بالزبدة والليمون',en:'Butter-lemon fish fillet',dar:'فيليه قاروص بزبدة بنية وليمون وأعشاب، مع أرز بالزعفران.',den:'Sea bass fillet, brown butter, lemon herbs, saffron rice.',price:340,stars:5,g:'linear-gradient(135deg,#4f8cff,#274b8f)'},
+ {id:5,cat:'mains',ar:'دجاج محشي بالأرز والمكسرات',en:'Stuffed chicken, rice & nuts',dar:'نصف دجاجة محشية أرز بالخلطة والمكسرات، صوص دبس رمان.',den:'Half chicken stuffed with spiced rice and nuts, pomegranate sauce.',price:280,stars:5,g:'linear-gradient(135deg,#c0392b,#6e1f16)'},
+ {id:6,cat:'mains',ar:'باستا الكريمة والفطر',en:'Creamy mushroom pasta',dar:'فيتوتشيني بصوص كريمة وفطر بري وبارميزان.',den:'Fettuccine, cream sauce, wild mushrooms, parmesan.',price:230,stars:4,g:'linear-gradient(135deg,#f3ead9,#b8a888)'},
+ {id:7,cat:'grill',ar:'مشويات مشكلة للعائلة',en:'Family mixed grill',dar:'كباب وكفتة وريش ودجاج مشوي، خبز وطحينة وسلطة. تكفي ٤ أفراد.',den:'Kebab, kofta, ribs and grilled chicken with bread, tahini and salad. Serves 4.',price:720,stars:5,g:'linear-gradient(135deg,#8e5b2f,#4a2d12)'},
+ {id:8,cat:'grill',ar:'ستيك ريب آي ٣٠٠ جرام',en:'Ribeye steak 300g',dar:'ريب آي معتق على الفحم، زبدة أعشاب وبطاطس مهروسة.',den:'Dry-aged ribeye over charcoal, herb butter, mashed potatoes.',price:560,stars:5,g:'linear-gradient(135deg,#6e1f16,#2b0d08)'},
+ {id:9,cat:'desserts',ar:'كنافة نابلسية',en:'Nablus kunafa',dar:'كنافة ناعمة بجبن عكاوي وقطر خفيف وفستق حلبي.',den:'Fine kunafa, Akkawi cheese, light syrup, Aleppo pistachio.',price:110,stars:5,g:'linear-gradient(135deg,#f1c40f,#b8860b)'},
+ {id:10,cat:'desserts',ar:'تشيز كيك التوت',en:'Berry cheesecake',dar:'تشيز كيك مخبوز بصوص توت بري طازج.',den:'Baked cheesecake with fresh berry coulis.',price:130,stars:4,g:'linear-gradient(135deg,#9b59b6,#4a235a)'}
+];
+var cart={};
+function stars(n){var s='';for(var i=0;i<5;i++)s+=(i<n?'★':'☆');return s;}
+function renderDishes(){
+  var el=document.getElementById('dishes');el.innerHTML='';
+  DISHES.forEach(function(d){
+    if(window._cat&&window._cat!=='all'&&d.cat!==window._cat)return;
+    var div=document.createElement('div');div.className='dish';
+    div.innerHTML='<div class="art" style="background:'+d.g+'"></div><div class="stars">'+stars(d.stars)+'</div><h3>'+(LANG==='ar'?d.ar:d.en)+'</h3><p>'+(LANG==='ar'?d.dar:d.den)+'</p><div class="row"><span class="price">'+d.price+' '+(LANG==='ar'?'ج.م':'EGP')+'</span><button class="addbtn" onclick="addDish('+d.id+')">'+(LANG==='ar'?'ضيف للطلب':'Add to order')+'</button></div>';
+    el.appendChild(div);
+  });
+}
+function filterCat(btn,cat){
+  document.querySelectorAll('.cats button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');window._cat=cat;renderDishes();
+}
+function addDish(id){cart[id]=(cart[id]||0)+1;renderCart();}
+function renderCart(){
+  var bar=document.getElementById('cartbar'),items=document.getElementById('cartitems'),tot=document.getElementById('carttotal');
+  var ids=Object.keys(cart);var total=0,lines=[];
+  ids.forEach(function(id){var d=DISHES.find(function(x){return x.id==id});total+=d.price*cart[id];lines.push('<b>'+(LANG==='ar'?d.ar:d.en)+'</b> × '+cart[id]);});
+  if(!ids.length){bar.classList.remove('show');return;}
+  bar.classList.add('show');
+  items.innerHTML=lines.join(' · ');
+  tot.textContent=(LANG==='ar'?'الإجمالي: ':'Total: ')+total+' '+(LANG==='ar'?'ج.م':'EGP');
+}
+function sendOrder(){
+  var lines=[],total=0;
+  Object.keys(cart).forEach(function(id){var d=DISHES.find(function(x){return x.id==id});total+=d.price*cart[id];lines.push('- '+(LANG==='ar'?d.ar:d.en)+' × '+cart[id]+' = '+(d.price*cart[id]));});
+  var txt=(LANG==='ar')?('أهلًا مطعم الذوق، عايز أطلب:\n'+lines.join('\n')+'\nالإجمالي: '+total+' ج.م'):('Hello Al Thawq, I would like to order:\n'+lines.join('\n')+'\nTotal: '+total+' EGP');
+  window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
+}
+function reserve(e){
+  e.preventDefault();
+  var n=document.getElementById('r-name').value,d=document.getElementById('r-date').value,t=document.getElementById('r-time').value,g=document.getElementById('r-guests').value,s=document.getElementById('r-seat').value;
+  var c=document.getElementById('confirm');
+  c.innerHTML=(LANG==='ar')?('<b>طلب الحجز جاهز يا '+n+'</b><br>'+d+' الساعة '+t+' — '+g+' ضيوف ('+s+')<br>هنفتح واتساب دلوقتي لتأكيد الحجز.'):('<b>Reservation ready, '+n+'</b><br>'+d+' at '+t+' — '+g+' guests ('+s+')<br>Opening WhatsApp to confirm.');
+  c.classList.add('show');
+  var txt=(LANG==='ar')?('أهلًا مطعم الذوق، أنا '+n+'. عايز أحجز طاولة يوم '+d+' الساعة '+t+' لعدد '+g+' ضيوف ('+s+').'):('Hello Al Thawq, I am '+n+'. I would like to reserve a table on '+d+' at '+t+' for '+g+' guests ('+s+').');
+  setTimeout(function(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');},700);
+}
+function applyLang(l){
+  LANG=l;var root=document.getElementById('root');root.lang=l;root.dir=(l==='ar'?'rtl':'ltr');
+  document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.dataset[l];});
+  document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.dataset[l+'Ph'];});
+  document.getElementById('langBtn').textContent=(l==='ar'?'EN':'عربي');
+  document.title=(l==='ar'?'مطعم الذوق — نموذج JAPVIS':'Al Thawq Restaurant — JAPVIS Demo');
+  renderDishes();renderCart();
+}
+function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
+renderDishes();
+</script>
+</body>
+</html>

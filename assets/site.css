@@ -165,3 +165,115 @@ body.has-salesbar .wa-float{display:none!important}
   body[data-view="app"] .device-stage{padding-top:var(--app-frame-top-space)}
   body[data-view="app"] .phone-frame{height:calc(100dvh - var(--demo-header-h,58px) - var(--demo-viewbar-h,80px) - var(--app-frame-top-space));min-height:380px}
 }
+
+/* ===== Visual upgrade Phase 1 (2026-12-22): Liquid Glass control layer + scroll motion + bento =====
+   Glass = controls only (nav, view switcher, sales bar, chips). Content stays solid.
+   Fallbacks: no backdrop-filter / reduced transparency / more contrast -> solid surfaces. */
+:root{--glass-blur:14px}
+header{top:0;padding-top:10px;background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav{position:relative;border-radius:22px;padding:10px 16px;
+  background:color-mix(in srgb,var(--card) 72%,transparent);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(170%);backdrop-filter:blur(var(--glass-blur)) saturate(170%);
+  border:1px solid color-mix(in srgb,var(--txt) 16%,transparent);
+  box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06)}
+.langbtn,.menubtn{background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid color-mix(in srgb,var(--txt) 20%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media(max-width:760px){.nav nav.open{background:color-mix(in srgb,var(--card) 88%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid color-mix(in srgb,var(--txt) 16%,transparent);border-radius:18px;
+  box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}}
+/* nav underline draw (AR-safe) */
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;inset-inline:4px;bottom:4px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)));transform:scaleX(0);transform-origin:center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.nav nav a:hover::after,.nav nav a:focus-visible::after{transform:scaleX(1)}
+.btn{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,216,144,.22)}}
+/* demo view switcher: morphing glass pill */
+.viewbar{background:color-mix(in srgb,var(--card) 76%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+.viewtabs{background:color-mix(in srgb,var(--card) 52%,transparent);
+  border:2px solid color-mix(in srgb,var(--txt) 62%,transparent);border-radius:999px;
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  box-shadow:0 14px 34px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.35)}
+.viewtabs button{border-radius:999px;transition:background .3s cubic-bezier(.34,1.4,.64,1),color .2s,box-shadow .3s,transform .18s}
+.viewtabs button[aria-selected="true"]{box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30)}
+/* sales bar + WhatsApp chip glass (opaque CTA inside stays) */
+.salesbar{background:rgba(5,6,7,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border-top:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -14px 40px rgba(0,0,0,.30)}
+.salesbar .sb-wa{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.dark-site .wa-float{background:rgba(37,211,102,.88);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.hero .kicker{background:color-mix(in srgb,var(--card) 55%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* cinematic grain + vignette (dark pages only) */
+body.dark-site::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* scroll progress hairline (CSS scroll-driven, progressive) */
+@supports (animation-timeline: scroll()){
+  body::before{content:"";position:fixed;top:0;inset-inline:0;height:3px;z-index:150;pointer-events:none;
+    background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)));transform:scaleX(0);transform-origin:left;
+    animation:japvis-progress linear both;animation-timeline:scroll(root)}
+  html[dir=rtl] body::before{transform-origin:right}
+  @keyframes japvis-progress{to{transform:scaleX(1)}}
+  /* section reveals: visible by default, animate only where view() timelines exist */
+  body.dark-site section .card,body.dark-site .demo,body.dark-site .step,body.dark-site .member,
+  body.dark-site .rowitem,body.dark-site .video-box,body.dark-site .quote,body.dark-site details{
+    animation:japvis-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes japvis-reveal{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+  /* hero parallax + headline sheen */
+  .hero-strip a img{scale:1.08;animation:japvis-hero-drift linear both;animation-timeline:scroll(root);animation-range:0 640px}
+  @keyframes japvis-hero-drift{to{translate:0 -16px}}
+  .hero h1 b{background-size:220% 100%;animation:japvis-sheen linear both;animation-timeline:scroll(root);animation-range:0 520px}
+  @keyframes japvis-sheen{from{background-position:0% 0}to{background-position:100% 0}}
+}
+/* hero line reveal on load (whole lines only — Arabic-safe) */
+.hero h1>span,.hero h1>b{display:inline-block;animation:japvis-rise .8s cubic-bezier(.22,1,.36,1) both}
+.hero h1>b{animation-delay:.14s}
+.hero .kicker{animation:japvis-rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes japvis-rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+/* bento proof wall */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bento .card{position:relative;overflow:hidden}
+.bento-anchor{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;gap:14px;padding:0!important}
+.bento-anchor .ba-media{position:relative;flex:1;min-height:220px}
+.bento-anchor .ba-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bento-anchor .ba-body{padding:0 24px 24px}
+.bento-anchor .ba-pill{display:flex;gap:4px;padding:5px;border-radius:999px;width:max-content;max-width:100%;
+  background:color-mix(in srgb,#050607 52%,transparent);border:1px solid rgba(255,255,255,.35);
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.bento-anchor .ba-pill a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;color:#fff;font-weight:900;font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
+.bento-anchor .ba-pill a:hover,.bento-anchor .ba-pill a:focus-visible{background:#00d890;color:#04120b}
+@media(hover:hover){
+  .bento .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,216,144,.14),transparent 65%)}
+  .bento .card:hover::before{opacity:1}
+}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.bento-anchor{grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.bento-anchor{grid-column:span 1;grid-row:auto}.bento-anchor .ba-media{min-height:190px}}
+/* fallbacks: solid surfaces when glass is unavailable or unwanted */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav,.viewbar,.viewtabs,.langbtn,.menubtn,.hero .kicker{background:var(--card)}
+  .salesbar{background:rgba(5,6,7,.97)}
+}
+@media (prefers-reduced-transparency: reduce){
+  .nav,.viewbar,.viewtabs,.langbtn,.menubtn,.hero .kicker,.bento-anchor .ba-pill{background:var(--card);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .salesbar{background:#050607;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.dark-site .wa-float{background:#25d366;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.dark-site::after{display:none}
+}
+@media (prefers-contrast: more){
+  .nav,.viewtabs{border-color:var(--txt)}
+  .nav nav a{color:var(--txt)}
+}
+@media (prefers-reduced-motion: reduce){
+  body::before{display:none}
+  .hero h1>span,.hero h1>b,.hero .kicker{animation:none!important}
+}
+/* Phase 1 identity guard: fashion stays sharp; mobile pill breathing room */
+body.demo-fashion-page .nav,body.demo-fashion-page .viewtabs,body.demo-fashion-page .viewtabs button{border-radius:0}
+@media(max-width:640px){header .wrap{padding:0 10px}.nav{padding:8px 10px;border-radius:18px}body.demo-fashion-page .nav{border-radius:0}}

@@ -119,3 +119,24 @@ document.addEventListener('DOMContentLoaded',function(){
     if(document.body.classList.contains('is-embed')){sb.querySelectorAll('a').forEach(function(a){a.target='_top';});}
   }
 });
+
+/* Phase 1 micro-interactions: magnetic CTA + bento spotlight (desktop hover only) */
+(function(){
+  if(!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.hero .cta .btn, header .btn').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height;
+      el.style.translate=(dx*8).toFixed(1)+'px '+(dy*6).toFixed(1)+'px';
+    });
+    el.addEventListener('pointerleave',function(){el.style.translate='';});
+  });
+  document.querySelectorAll('.bento .card').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+    });
+  });
+})();

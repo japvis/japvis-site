@@ -81,9 +81,34 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .demo-rest .ok{color:#e8b64c}
 .demo-rest .btn{background:linear-gradient(135deg,#e8b64c,#b9842e);color:#1a1002;border-radius:3px}
 .phone{background:#06090b;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:14px}
-.phone .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.phone .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .phone .r:last-child{border:0}
 .ok{color:var(--acc);font-weight:900}
+/* روابط العروض الثلاثة داخل بطاقات النماذج */
+.views-line{margin-top:16px;font-size:13.5px;font-weight:800;line-height:1.6}
+.views{display:flex;margin-top:10px;overflow:hidden}
+.view-link{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 4px;font-size:14px;font-weight:800;line-height:1.35;text-align:center;text-decoration:none;transition:background .2s,color .2s}
+.view-link:first-child{flex-grow:1.15}
+.demo-clinic .views-line{color:#0b7c6a}
+.demo-clinic .views{background:#fff;border:1px solid #bfe0d4;border-radius:999px}
+.demo-clinic .view-link{color:#096355}
+.demo-clinic .view-link+.view-link{border-inline-start:1px solid #e2f0ea}
+.demo-clinic .view-link:hover{background:#dff2ea;color:#074f42}
+.demo-clinic .view-link:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #0b7c6a}
+.demo-fashion .views-line{color:#141310}
+.demo-fashion .views{background:#fff;border:2px solid #141310;border-radius:0}
+.demo-fashion .view-link{color:#141310}
+.demo-fashion .view-link+.view-link{border-inline-start:1px solid #141310}
+.demo-fashion .view-link:hover{background:#141310;color:#fff}
+.demo-fashion .view-link:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #141310,inset 0 0 0 4px #fff}
+html[lang=en] .demo-fashion .view-link{text-transform:uppercase;letter-spacing:1.5px;font-size:12.5px}
+.demo-rest .views-line{color:#e8b64c}
+.demo-rest .views{background:rgba(232,182,76,.06);border:1px solid #b9842e;border-radius:3px}
+.demo-rest .view-link{color:#e8b64c}
+.demo-rest .view-link+.view-link{border-inline-start:1px solid #3d2c15}
+.demo-rest .view-link:hover{background:rgba(232,182,76,.16);color:#f7e8c8}
+.demo-rest .view-link:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #e8b64c}
+@media(max-width:380px){.view-link{font-size:13px;padding:9px 2px}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;text-align:center}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 12px}
 .step b{display:block;font-family:'Manrope',sans-serif;font-size:27px;color:var(--acc)}

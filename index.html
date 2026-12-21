@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <img class="logo" src="japvis-icon.jpg" alt="JAPVIS">
+      <img class="logo" src="logo-hd/japvis-icon-master.png" alt="JAPVIS">
       <span class="wm">JAPVIS<small><span class="ts">TECH STUDIO</span> · جابفيس</small></span>
     </a>
     <nav>
@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <h2 data-ar="شوفنا في ٣٠ ثانية" data-en="See us in 30 seconds">شوفنا في ٣٠ ثانية</h2>
     <p class="sub" data-ar="فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق." data-en="A short video showing how we build your website and app — and deliver them complete, from first screen to launch.">فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق.</p>
     <div class="video-box">
-      <video controls autoplay muted loop playsinline poster="japvis-intro-poster.jpg" src="japvis-intro-30s.mp4"></video>
+      <video id="introVideo" controls playsinline preload="metadata" poster="japvis-intro-poster.jpg" src="japvis-intro-30s.mp4" data-ar-src="japvis-intro-30s.mp4" data-en-src="japvis-intro-30s.mp4" data-ar-poster="japvis-intro-poster.jpg" data-en-poster="japvis-intro-poster.jpg"></video>
     </div>
   </div>
 </section>
@@ -355,7 +355,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 
 <footer>
   <div class="wrap">
-    <img src="japvis-logo-full.jpg" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px">
+    <img src="logo-hd/japvis-logo-lockup-hd.png" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px">
     <p style="margin-top:10px" data-ar="استوديو ويب وتطبيقات للشركات — مصر والخليج" data-en="Web & app studio for companies — Egypt & Gulf">استوديو ويب وتطبيقات للشركات — مصر والخليج</p>
     <p><span data-ar="واتساب:" data-en="WhatsApp:">واتساب:</span> <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:900">+20 100 988 8012</a></p>
     <p style="margin-top:10px;font-size:13px">© 2026 JAPVIS — <span data-ar="كل الحقوق محفوظة" data-en="All rights reserved">كل الحقوق محفوظة</span></p>
@@ -374,6 +374,9 @@ function applyLang(l){
   document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.dataset[l+'Ph']||el.dataset[l+'-ph']||el.placeholder;});
   document.getElementById('langBtn').textContent=(l==='ar'?'EN':'عربي');
   document.title=(l==='ar'?'JAPVIS جابفيس — مواقع وتطبيقات للشركات':'JAPVIS — Web & App Studio for Companies');
+  var v=document.getElementById('introVideo');
+  if(v){var ns=(l==='ar'?v.dataset.arSrc:v.dataset.enSrc),np=(l==='ar'?v.dataset.arPoster:v.dataset.enPoster);
+    if(ns&&v.getAttribute('src')!==ns){var wasPlaying=!v.paused&&!v.ended;v.pause();v.src=ns;if(np)v.poster=np;v.load();if(wasPlaying)v.play().catch(function(){});}}
 }
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
 function tab(btn,id){
@@ -383,8 +386,8 @@ function tab(btn,id){
 }
 function sendWA(e){
   e.preventDefault();
-  var n=document.getElementById('f-name').value,t=document.getElementById('f-type').value,c=document.getElementById('f-country').value,m=document.getElementById('f-msg').value;
-  var txt=(LANG==='ar')?('أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. '+m):('Hello JAPVIS, I am '+n+' from '+c+'. I want to start a project: '+t+'. '+m);
+  var n=document.getElementById('f-name').value,t=document.getElementById('f-type').value,c=document.getElementById('f-country').value,s=document.getElementById('f-stage').value,m=document.getElementById('f-msg').value;
+  var txt=(LANG==='ar')?('أهلًا JAPVIS، أنا '+n+' من '+c+'. عايز أبدأ مشروع: '+t+'. مرحلة الشركة: '+s+'. '+m):('Hello JAPVIS, I am '+n+' from '+c+'. I want to start a project: '+t+'. Company stage: '+s+'. '+m);
   window.open('https://wa.me/201009888012?text='+encodeURIComponent(txt),'_blank');
 }
 </script>

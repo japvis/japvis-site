@@ -8,9 +8,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filt
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
 .brand{display:flex;align-items:center;gap:11px}
 .brand img.logo{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
-.brand .wm{font-family:'Space Grotesk','Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:6px;line-height:1}
+.brand .wm{font-family:'Manrope','Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:6px;line-height:1}
 .brand .wm small{display:block;font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;font-size:11px;color:var(--mut);letter-spacing:0;font-weight:700;margin-top:4px}
-.brand .wm small .ts{letter-spacing:3px;font-family:'Space Grotesk',sans-serif;font-size:10px}
+.brand .wm small .ts{letter-spacing:3px;font-family:'Manrope',sans-serif;font-size:10px}
 .nav nav{display:flex;gap:24px;font-weight:700;font-size:15px}
 .nav nav a{color:var(--mut)}
 .nav nav a:hover{color:var(--txt)}
@@ -38,7 +38,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .card li:before{content:"✓ ";color:var(--acc);font-weight:900}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:center}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 16px}
-.step b{display:block;font-family:'Space Grotesk',sans-serif;font-size:27px;color:var(--acc)}
+.step b{display:block;font-family:'Manrope',sans-serif;font-size:27px;color:var(--acc)}
 .step span{font-weight:900;font-size:19px}
 .step p{color:var(--mut);font-size:14px;margin-top:6px}
 .sample{max-width:920px;margin:0 auto;background:var(--bg2);border:1px dashed rgba(125,232,195,.5);border-radius:22px;padding:30px}
@@ -47,14 +47,14 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .sample .fict{color:var(--warn);font-size:14px;font-weight:700}
 .scores{margin-top:20px;display:grid;gap:14px}
 .score .srow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:15px}
-.score .snum{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.score .snum{font-family:'Manrope',sans-serif;font-weight:700}
 .bar{height:10px;background:#0d1512;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;border-radius:999px}
 .score p{color:var(--mut);font-size:14px;margin-top:5px}
 .fixes{margin-top:24px}
 .fixes h4{font-family:'Readex Pro','Manrope',sans-serif;font-size:19px;font-weight:900;margin-bottom:10px}
 .fix{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
-.fix b{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03130d;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:16px}
+.fix b{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03130d;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:16px}
 .fix div span{display:block;font-weight:900}
 .fix div p{color:var(--mut);font-size:14px}
 .sample .disc{color:var(--mut);font-size:13px;margin-top:16px;text-align:center}

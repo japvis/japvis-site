@@ -19,121 +19,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4faf8;--bg2:#e7f3ef;--card:#ffffff;--line:#cfe6dc;--txt:#12312a;--mut:#4f6d62;--acc:#0b7c6a;--acc2:#096355;--blue:#2f7fd0}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden}
-html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
-h1,h2,h3{font-family:'Readex Pro','Manrope',sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:60;background:rgba(244,250,248,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}
-.brand svg{width:40px;height:40px}
-.brand .wm{font-weight:800;font-size:19px;letter-spacing:1px;line-height:1.1}
-.brand .wm small{display:block;font-size:10px;color:var(--mut);font-weight:600}
-.demobadge{background:#fff3d6;border:1px solid #e8b64c;color:#8a6424;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800}
-.langbtn,.backbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:900;padding:12px 26px;border-radius:14px;font-size:15px;border:0;cursor:pointer;font-family:inherit}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.hero{padding:76px 0 48px;text-align:center;background:radial-gradient(900px 420px at 50% -120px,rgba(14,159,138,.18),transparent),radial-gradient(640px 340px at 88% 8%,rgba(47,127,208,.12),transparent)}
-.hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--acc2);padding:5px 16px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:20px}
-.hero h1{font-size:clamp(34px,6.2vw,60px);font-weight:700;line-height:1.3}
-.hero h1 b{color:var(--acc2)}
-.hero p{color:var(--mut);font-size:18px;max-width:660px;margin:18px auto 30px}
-.pulse{max-width:520px;height:64px;margin:36px auto 0}
-section{padding:64px 0}
-h2{font-size:clamp(26px,4.2vw,38px);font-weight:700;text-align:center}
-.sub{color:var(--mut);text-align:center;max-width:640px;margin:10px auto 32px}
-.stepsbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-.stepsbar span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-weight:800;font-size:14px;color:var(--mut)}
-.stepsbar span.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.svc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:.2s;text-align:start;width:100%;font-family:inherit;color:var(--txt)}
-.svc:hover{border-color:var(--acc)}
-.svc.sel{border-color:var(--acc);background:#eefaf6;box-shadow:0 10px 26px rgba(14,159,138,.16)}
-.svc h3{font-size:19px;margin-bottom:4px}
-.svc p{color:var(--mut);font-size:14px}
-.svc .row{display:flex;justify-content:space-between;margin-top:12px;align-items:center}
-.price{font-size:20px;font-weight:900;color:var(--acc2)}
-.dur{color:var(--mut);font-size:13px;font-weight:700}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.doc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;transition:.2s;text-align:center;width:100%;font-family:inherit;color:var(--txt)}
-.doc:hover{border-color:var(--acc)}
-.doc.sel{border-color:var(--acc);background:#eefaf6;box-shadow:0 10px 26px rgba(14,159,138,.16)}
-.avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:900}
-.doc b{display:block;font-size:18px}
-.doc span{color:var(--acc2);font-weight:700;font-size:14px}
-.doc p{color:var(--mut);font-size:13px}
-.stars{color:#e8b64c;letter-spacing:2px;font-size:13px}
-.days{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
-.days button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-family:inherit;font-weight:800;cursor:pointer;color:var(--txt)}
-.days button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-width:760px;margin:0 auto}
-.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer;color:var(--txt)}
-.slot:hover{border-color:var(--acc)}
-.slot.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
-.slot.booked{opacity:.38;text-decoration:line-through;cursor:not-allowed}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:760px;margin:26px auto 0}
-form label{display:block;font-weight:800;margin:14px 0 6px}
-input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
-.summary{background:var(--bg2);border:1px dashed var(--acc);border-radius:14px;padding:16px;margin-top:18px;font-size:15px}
-.summary .line{display:flex;justify-content:space-between;padding:3px 0}
-.confirm{display:none;max-width:760px;margin:22px auto 0;background:#e9f7f1;border:1px solid var(--acc);border-radius:18px;padding:24px}
-.confirm.show{display:block}
-.wa-preview{background:#e7f6ec;border:1px solid #bfe6cf;border-radius:16px;padding:16px;margin-top:16px}
-.bubble{background:#fff;border-radius:14px;padding:12px 16px;max-width:92%;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:14px}
-.bubble small{color:var(--mut);display:block;margin-top:6px;text-align:end}
-.qrwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:center;max-width:980px;margin:0 auto}
-.receptioncard{background:linear-gradient(165deg,#0b7c6a,#0e9f8a);color:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 26px 50px rgba(11,124,106,.3);position:relative}
-.receptioncard:before{content:"";position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.4);border-radius:16px;pointer-events:none}
-.receptioncard .rlogo{font-family:'Readex Pro',sans-serif;font-size:24px;font-weight:700}
-.receptioncard img{width:190px;height:190px;background:#fff;padding:10px;border-radius:16px;margin:16px auto 12px;display:block}
-.receptioncard .scan{font-weight:900;font-size:18px}
-.receptioncard .scan2{color:#cdeee5;font-size:14px}
-.smartbullets{list-style:none}
-.smartbullets li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
-.smartbullets b{display:block;color:var(--acc2);font-size:17px;margin-bottom:4px}
-.smartbullets p{color:var(--mut);font-size:14px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
-.feat b{display:block;font-size:17px;margin-bottom:6px;color:var(--acc2)}
-.feat p{color:var(--mut);font-size:14px}
-footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
-.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:70}
-@media(max-width:640px){.hero{padding:56px 0 34px}}
-
-/* JAPVIS quality pack: focus, motion, targets, landmarks */
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;inset-inline-start:16px;top:-70px;z-index:200;background:var(--acc,#00d890);color:#03130d;font-weight:900;padding:10px 18px;border-radius:10px;transition:top .2s}
-.skip:focus{top:12px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc,#00d890);outline-offset:2px}
-input,select,textarea{border-color:var(--mut)}
-.langbtn,.menubtn{min-height:44px}
-.qty button{min-width:44px;min-height:44px}
-.sizes button{min-height:44px}
-.drawer{visibility:hidden}
-.drawer.show{visibility:visible}
-.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
-.svc-title{display:block;font-family:'Readex Pro','Manrope',sans-serif;font-size:1.17em;font-weight:700}
-.menubtn{display:none}
-.nav{position:relative}
-@media(max-width:760px){.menubtn{display:inline-block}.nav nav.open{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px;z-index:70;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="assets/clinic.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">
-      <img src="assets/icon-88.webp" alt="JAPVIS" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none" width="44" height="44" decoding="async" fetchpriority="high">
+      <img class="u-f448c8" src="assets/icon-88.webp" alt="JAPVIS" width="44" height="44" decoding="async" fetchpriority="high">
       <span class="wm">JAPVIS<small data-ar="نموذج حجز عيادة" data-en="Clinic booking demo">نموذج حجز عيادة</small></span>
     </a>
     <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
-    <div style="display:flex;gap:8px">
+    <div class="u-9c6869">
       <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة" aria-label="Switch language / تغيير اللغة">EN</button>
       <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
     </div>
@@ -162,25 +60,25 @@ input,select,textarea{border-color:var(--mut)}
       <span id="sb4" data-ar="٤ — التأكيد" data-en="4 — Confirm">٤ — التأكيد</span>
     </div>
 
-    <h3 style="text-align:center;margin-bottom:16px" data-ar="اختار الخدمة" data-en="Choose a service">اختار الخدمة</h3>
+    <h3 class="u-538133" data-ar="اختار الخدمة" data-en="Choose a service">اختار الخدمة</h3>
     <div class="grid" id="services"></div>
 
-    <h3 style="text-align:center;margin:44px 0 16px" data-ar="اختار الدكتور" data-en="Choose your doctor">اختار الدكتور</h3>
+    <h3 class="u-6455b7" data-ar="اختار الدكتور" data-en="Choose your doctor">اختار الدكتور</h3>
     <div class="docs" id="doctors"></div>
 
-    <h3 style="text-align:center;margin:44px 0 16px" data-ar="اختار اليوم والموعد" data-en="Pick a day & time">اختار اليوم والموعد</h3>
+    <h3 class="u-6455b7" data-ar="اختار اليوم والموعد" data-en="Pick a day & time">اختار اليوم والموعد</h3>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
 
     <div class="panel">
-      <h3 style="text-align:center" data-ar="بياناتك والتأكيد" data-en="Your details & confirmation">بياناتك والتأكيد</h3>
+      <h3 class="u-13076d" data-ar="بياناتك والتأكيد" data-en="Your details & confirmation">بياناتك والتأكيد</h3>
       <form data-submit="confirmBooking">
         <label data-ar="الاسم" data-en="Name" for="p-name">الاسم</label>
         <input id="p-name" type="text" autocomplete="name" required data-ar-ph="اسم المريض" data-en-ph="Patient name" placeholder="اسم المريض">
         <label data-ar="رقم الموبايل (واتساب)" data-en="Mobile (WhatsApp)" for="p-phone">رقم الموبايل (واتساب)</label>
         <input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" required data-ar-ph="01xxxxxxxxx" data-en-ph="01xxxxxxxxx" placeholder="01xxxxxxxxx">
         <div class="summary" id="summary"></div>
-        <button class="btn" type="submit" style="width:100%;margin-top:18px" data-ar="تأكيد الحجز" data-en="Confirm booking">تأكيد الحجز</button>
+        <button class="btn u-235c18" type="submit" data-ar="تأكيد الحجز" data-en="Confirm booking">تأكيد الحجز</button>
       </form>
     </div>
     <div class="confirm" id="confirm" role="status" aria-live="polite"></div>
@@ -207,10 +105,10 @@ input,select,textarea{border-color:var(--mut)}
   </div>
 </section>
 
-<section style="background:var(--bg2)">
+<section class="u-bcba7b">
   <div class="wrap">
     <h2 data-ar="تجربة مريض من غير انتظار" data-en="A visit without the wait">تجربة مريض من غير انتظار</h2>
-    <div class="feat" style="margin-top:32px">
+    <div class="feat u-4b015f">
       <div><b data-ar="تأكيد فوري" data-en="Instant confirmation">تأكيد فوري</b><p data-ar="رسالة تأكيد واتساب أول ما تحجز، من غير مكالمات." data-en="A WhatsApp confirmation the moment you book — no phone calls.">رسالة تأكيد واتساب أول ما تحجز، من غير مكالمات.</p></div>
       <div><b data-ar="تذكير ذكي" data-en="Smart reminders">تذكير ذكي</b><p data-ar="تذكير قبل الموعد بيوم وبساعتين عشان ما تنساش." data-en="Reminders a day and two hours before, so you never miss.">تذكير قبل الموعد بيوم وبساعتين عشان ما تنساش.</p></div>
       <div><b data-ar="مواعيد حقيقية" data-en="Real availability">مواعيد حقيقية</b><p data-ar="المواعيد المعروضة متاحة فعلًا، والمحجوز بيختفي فورًا." data-en="Shown slots are truly available; booked ones disappear instantly.">المواعيد المعروضة متاحة فعلًا، والمحجوز بيختفي فورًا.</p></div>
@@ -222,125 +120,14 @@ input,select,textarea{border-color:var(--mut)}
 <footer>
   <div class="wrap">
     <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لشكل نظام حجز عيادات نصنعه لعملائنا. عيادة النور اسم افتراضي للعرض." data-en="An illustrative demo of the clinic booking systems we build. Al Noor Clinic is a fictional name for display.">نموذج توضيحي لشكل نظام حجز عيادات نصنعه لعملائنا. عيادة النور اسم افتراضي للعرض.</span></p>
-    <p style="margin-top:8px"><a href="index.html" style="color:var(--acc2);font-weight:900" data-ar="عايز نظام حجز لعيادتك؟ كلّم JAPVIS" data-en="Want booking for your clinic? Talk to JAPVIS">عايز نظام حجز لعيادتك؟ كلّم JAPVIS</a></p>
+    <p class="u-d43169"><a class="u-514433" href="index.html" data-ar="عايز نظام حجز لعيادتك؟ كلّم JAPVIS" data-en="Want booking for your clinic? Talk to JAPVIS">عايز نظام حجز لعيادتك؟ كلّم JAPVIS</a></p>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
-<script>
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+<script src="assets/clinic.js"></script>
 
-var LANG='ar';
-var SERVICES=[
- {id:1,ar:'كشف وفحص شامل',en:'Check-up & full exam',dar:'فحص كامل وخطة علاج مكتوبة مع أشعة عند الحاجة.',den:'Full examination and a written treatment plan, X-ray if needed.',price:300,dur:30},
- {id:2,ar:'تنظيف وتلميع',en:'Cleaning & polishing',dar:'إزالة جير وتلميع وحماية من التسوس بالفلورايد.',den:'Scaling, polishing and fluoride protection.',price:600,dur:45},
- {id:3,ar:'تبييض بالليزر',en:'Laser whitening',dar:'تبييض فوري في جلسة واحدة بنتيجة حتى ٨ درجات.',den:'Instant whitening in one session, up to 8 shades brighter.',price:3500,dur:60},
- {id:4,ar:'حشو تجميلي',en:'Cosmetic filling',dar:'حشو بلون السن بمادة تجميلية عالية الجودة.',den:'Tooth-coloured premium cosmetic filling.',price:900,dur:40},
- {id:5,ar:'تركيب زرعة',en:'Dental implant',dar:'زرعة تيتانيوم سويسرية مع تاج زيركون وضمان مكتوب.',den:'Swiss titanium implant with zirconia crown and written warranty.',price:15000,dur:90},
- {id:6,ar:'تقويم شفاف',en:'Clear aligners',dar:'تقويم شفاف قابل للإزالة مع متابعة رقمية شهرية.',den:'Removable clear aligners with monthly digital follow-up.',price:22000,dur:30}
-];
-var DOCTORS=[
- {id:1,ar:'د. سارة النجار',en:'Dr. Sara El Nagar',sar:'أخصائية تجميل الأسنان',sen:'Cosmetic dentistry specialist',dar:'خبرة ١٢ سنة في التبييض والتركيبات التجميلية.',den:'12 years in whitening and cosmetic restorations.',stars:5,g:'linear-gradient(135deg,#0e9f8a,#2f7fd0)',ini:'س'},
- {id:2,ar:'د. كريم عادل',en:'Dr. Karim Adel',sar:'استشاري زراعة الأسنان',sen:'Implantology consultant',dar:'أكثر من ٢٠٠٠ زرعة ناجحة وضمان مكتوب.',den:'Over 2,000 successful implants with written warranty.',stars:5,g:'linear-gradient(135deg,#2f7fd0,#123a6e)',ini:'ك'},
- {id:3,ar:'د. مريم سامي',en:'Dr. Mariam Samy',sar:'أخصائية تقويم الأسنان',sen:'Orthodontics specialist',dar:'متخصصة في التقويم الشفاف للأطفال والبالغين.',den:'Specialist in clear aligners for teens and adults.',stars:4,g:'linear-gradient(135deg,#7c5cd6,#3b2a6e)',ini:'م'}
-];
-var TIMES=['10:00','11:00','12:00','13:00','15:00','16:00','17:00','18:00','19:00','20:00'];
-var sel={svc:null,doc:null,day:0,slot:null};
-function stars(n){var s='';for(var i=0;i<5;i++)s+=(i<n?'★':'☆');return '<span aria-hidden="true">'+s+'</span><span class="sr-only">'+(LANG==='ar'?('التقييم '+n+' من 5'):('Rated '+n+' of 5'))+'</span>';}
-function money(n){return n.toLocaleString(LANG==='ar'?'ar-EG':'en-US')+' '+(LANG==='ar'?'ج.م':'EGP');}
-function dayLabel(off){
-  var d=new Date();d.setDate(d.getDate()+off);
-  var names={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
-  return names[LANG][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
-}
-function bookedSlots(dayIdx,docId){
-  var seed=(dayIdx*7+(docId||1)*3)%TIMES.length;var out={};
-  out[TIMES[seed]]=1;out[TIMES[(seed+4)%TIMES.length]]=1;return out;
-}
-function refocus(id){var el=document.getElementById(id);var b=el&&el.querySelector('.sel,.on');if(b)b.focus();}
-function renderServices(){
-  var el=document.getElementById('services');el.innerHTML='';
-  SERVICES.forEach(function(s){
-    var b=document.createElement('button');b.className='svc'+(sel.svc===s.id?' sel':'');b.type='button';
-    b.innerHTML='<span class="svc-title">'+(LANG==='ar'?s.ar:s.en)+'</span><p>'+(LANG==='ar'?s.dar:s.den)+'</p><div class="row"><span class="price">'+money(s.price)+'</span><span class="dur">'+s.dur+' '+(LANG==='ar'?'دقيقة':'min')+'</span></div>';
-    b.setAttribute('aria-pressed',sel.svc===s.id?'true':'false');b.onclick=function(){sel.svc=s.id;renderServices();renderSummary();markSteps();refocus('services');};
-    el.appendChild(b);
-  });
-}
-function renderDoctors(){
-  var el=document.getElementById('doctors');el.innerHTML='';
-  DOCTORS.forEach(function(d){
-    var b=document.createElement('button');b.className='doc'+(sel.doc===d.id?' sel':'');b.type='button';
-    b.innerHTML='<div class="avatar" style="background:'+d.g+'">'+(LANG==='ar'?d.ini:d.en.split(' ')[1][0])+'</div><b>'+(LANG==='ar'?d.ar:d.en)+'</b><span>'+(LANG==='ar'?d.sar:d.sen)+'</span><div class="stars">'+stars(d.stars)+'</div><p>'+(LANG==='ar'?d.dar:d.den)+'</p>';
-    b.setAttribute('aria-pressed',sel.doc===d.id?'true':'false');b.onclick=function(){sel.doc=d.id;sel.slot=null;renderDoctors();renderSlots();renderSummary();markSteps();refocus('doctors');};
-    el.appendChild(b);
-  });
-}
-function renderDays(){
-  var el=document.getElementById('days');el.innerHTML='';
-  for(var i=0;i<5;i++){(function(i){var b=document.createElement('button');b.textContent=dayLabel(i);if(sel.day===i)b.className='on';b.setAttribute('aria-pressed',sel.day===i?'true':'false');b.onclick=function(){sel.day=i;sel.slot=null;renderDays();renderSlots();renderSummary();markSteps();refocus('days');};el.appendChild(b);})(i);}
-}
-function renderSlots(){
-  var el=document.getElementById('slots');el.innerHTML='';
-  var booked=bookedSlots(sel.day,sel.doc);
-  TIMES.forEach(function(t){
-    var b=document.createElement('button');b.textContent=t;b.type='button';
-    if(booked[t]){b.className='slot booked';b.disabled=true;}
-    else{b.className='slot'+(sel.slot===t?' sel':'');b.setAttribute('aria-pressed',sel.slot===t?'true':'false');b.onclick=function(){sel.slot=t;renderSlots();renderSummary();markSteps();refocus('slots');};}
-    el.appendChild(b);
-  });
-}
-function markSteps(){
-  document.getElementById('sb1').className=sel.svc?'on':'';
-  document.getElementById('sb2').className=sel.doc?'on':'';
-  document.getElementById('sb3').className=sel.slot?'on':'';
-  document.getElementById('sb4').className=(sel.svc&&sel.doc&&sel.slot)?'on':'';
-}
-function renderSummary(){
-  var s=SERVICES.find(function(x){return x.id===sel.svc});var d=DOCTORS.find(function(x){return x.id===sel.doc});
-  var none=LANG==='ar'?'لسه ما اخترتش':'Not chosen yet';
-  document.getElementById('summary').innerHTML=
-   '<div class="line"><span>'+(LANG==='ar'?'الخدمة':'Service')+'</span><b>'+(s?(LANG==='ar'?s.ar:s.en):none)+'</b></div>'+
-   '<div class="line"><span>'+(LANG==='ar'?'الدكتور':'Doctor')+'</span><b>'+(d?(LANG==='ar'?d.ar:d.en):none)+'</b></div>'+
-   '<div class="line"><span>'+(LANG==='ar'?'الموعد':'Appointment')+'</span><b>'+dayLabel(sel.day)+(sel.slot?' — '+sel.slot:'')+'</b></div>'+
-   '<div class="line"><span>'+(LANG==='ar'?'السعر':'Price')+'</span><b>'+(s?money(s.price):'—')+'</b></div>';
-}
-function confirmBooking(e){
-  e.preventDefault();
-  if(!sel.svc||!sel.doc||!sel.slot){alert(LANG==='ar'?'اختار الخدمة والدكتور والموعد الأول':'Please choose service, doctor and time first');return;}
-  var n=document.getElementById('p-name').value,ph=document.getElementById('p-phone').value;
-  var s=SERVICES.find(function(x){return x.id===sel.svc});var d=DOCTORS.find(function(x){return x.id===sel.doc});
-  var when=dayLabel(sel.day)+' '+sel.slot;
-  var c=document.getElementById('confirm');
-  var waMsg=(LANG==='ar')?('أهلًا '+n+'، تم تأكيد حجزك في عيادة النور.\nالخدمة: '+s.ar+'\nالدكتور: '+d.ar+'\nالموعد: '+when+'\nهنبعتلك تذكير قبل الموعد بيوم وبساعتين. نورتنا!'):('Hello '+n+', your booking at Al Noor Clinic is confirmed.\nService: '+s.en+'\nDoctor: '+d.en+'\nWhen: '+when+'\nWe will remind you a day and two hours before. See you soon!');
-  c.innerHTML='<h3 style="text-align:center">'+(LANG==='ar'?'تم الحجز بنجاح':'Booking confirmed')+'</h3><p style="text-align:center;color:var(--mut)">'+(LANG==='ar'?'دي رسالة التأكيد اللي هتوصل للمريض على واتساب:':'This is the confirmation the patient receives on WhatsApp:')+'</p><div class="wa-preview"><div class="bubble">'+esc(waMsg).replace(/\n/g,'<br>')+'<small>'+sel.slot+' ✓✓</small></div></div><div style="text-align:center;margin-top:18px"><button class="btn" data-action="sendWA">'+(LANG==='ar'?'ابعت التأكيد واتساب':'Send confirmation on WhatsApp')+'</button></div>';
-  c.classList.add('show');c.scrollIntoView({behavior:'smooth'});
-  window._waMsg=waMsg;window._phone=ph;
-}
-function sendWA(){window.open('https://wa.me/201009888012?text='+encodeURIComponent(window._waMsg||''),'_blank','noopener,noreferrer');}
-function applyLang(l){
-  LANG=l;var root=document.getElementById('root');root.lang=l;root.dir=(l==='ar'?'rtl':'ltr');
-  document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.dataset[l];});
-  document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.dataset[l+'Ph'];});
-  document.getElementById('langBtn').textContent=(l==='ar'?'EN':'عربي');
-  document.title=(l==='ar'?'عيادة النور — نموذج JAPVIS':'Al Noor Clinic — JAPVIS Demo');
-  renderServices();renderDoctors();renderDays();renderSlots();renderSummary();
-}
-function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
-renderServices();renderDoctors();renderDays();renderSlots();renderSummary();
-</script>
-
-<script>
-(function(){
-function args(el){var a=[];if(el.dataset.self)a.push(el);for(var i=0;el.dataset['arg'+i]!==undefined;i++){var v=el.dataset['arg'+i];a.push(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);}return a;}
-document.addEventListener('click',function(e){var el=e.target.closest('[data-action]');if(!el)return;if(el.dataset.selfTarget&&e.target!==el)return;var fn=window[el.dataset.action];if(typeof fn==='function'){fn.apply(el,args(el));if(el.dataset.action==='filterCat'||el.dataset.action==='tab'){document.querySelectorAll('[data-action="'+el.dataset.action+'"]').forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});}}});
-document.addEventListener('submit',function(e){var f=e.target.closest('[data-submit]');if(!f)return;var fn=window[f.dataset.submit];if(typeof fn==='function')fn(e);});
-window.toggleMenu=function(btn){var n=document.getElementById('siteNav');if(!n)return;var open=n.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){['modal','sgmodal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('show');});var d=document.getElementById('drawer');if(d&&d.classList.contains('show')){d.classList.remove('show');d.setAttribute('inert','');}}});
-var v=document.getElementById('introVideo');
-if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.4}).observe(v);}
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

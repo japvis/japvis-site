@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAPVIS جابفيس — مواقع وتطبيقات للشركات | Web & App Studio</title>
 <meta name="description" content="JAPVIS — Arabic web & app studio for companies in Egypt and the Gulf. Websites, e-commerce, booking systems and mobile apps, delivered complete.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2335d0a5'/%3E%3Cstop offset='1' stop-color='%234f8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 10h20c8 0 13 5 13 12v14c0 9-6 15-15 15-5 0-9-2-12-6l6-5c2 2 4 3 6 3 4 0 7-3 7-8V18H8z'/%3E%3Cpath fill='url(%23g)' d='M34 18l10 20 10-20h8L45 52h-6L24 18z' opacity='.85'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta name="theme-color" content="#050607">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JAPVIS جابفيس — مواقع وتطبيقات للشركات">
+<meta property="og:description" content="JAPVIS — Arabic web & app studio for companies in Egypt and the Gulf. Websites, e-commerce, booking systems and mobile apps, delivered complete.">
+<link rel="canonical" href="https://japvis-site.pages.dev/">
+<meta property="og:url" content="https://japvis-site.pages.dev/">
+<meta property="og:image" content="https://japvis-site.pages.dev/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JAPVIS جابفيس — مواقع وتطبيقات للشركات">
+<meta name="twitter:description" content="Websites, e-commerce, booking systems and mobile apps for companies — delivered complete.">
+<meta name="twitter:image" content="https://japvis-site.pages.dev/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060a13;--bg2:#0a1120;--card:#0e1830;--line:#1c2b4d;--txt:#f2f6ff;--mut:#9db1d6;--acc:#35d0a5;--acc2:#4f8cff;--gold:#f5c86b}
+:root{--bg:#050607;--bg2:#070b0d;--card:#0a1014;--line:#14332e;--txt:#f4fbf8;--mut:#9db8b0;--acc:#00d890;--acc2:#2f9be8;--gold:#7de8c3}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden}
@@ -19,18 +31,18 @@ h1,h2,h3,summary,.btn,.step span,.member b,.rowitem h3{font-family:'Readex Pro',
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Manrope',sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:60;background:rgba(6,10,19,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
 .brand{display:flex;align-items:center;gap:11px}
-.brand svg{width:44px;height:44px;flex:none}
-.brand .wm{font-family:'Space Grotesk','Sora',sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;line-height:1}
-.brand .wm small{display:block;font-family:'Cairo',sans-serif;font-size:11px;color:var(--mut);letter-spacing:0;font-weight:700;margin-top:3px}
+.brand img.logo{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
+.brand .wm{font-family:'Space Grotesk','Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:6px;line-height:1}
+.brand .wm small{display:block;font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;font-size:11px;color:var(--mut);letter-spacing:0;font-weight:700;margin-top:4px}.brand .wm small .ts{letter-spacing:3px;font-family:'Space Grotesk',sans-serif;font-size:10px}
 .nav nav{display:flex;gap:24px;font-weight:700;font-size:15px}
 .nav nav a{color:var(--mut)} .nav nav a:hover{color:var(--txt)}
 .langbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03130d;font-weight:900;padding:13px 28px;border-radius:14px;font-size:16px;border:0;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.hero{padding:96px 0 60px;text-align:center;position:relative;background:radial-gradient(1000px 460px at 50% -120px,rgba(79,140,255,.28),transparent),radial-gradient(760px 420px at 88% 8%,rgba(53,208,165,.2),transparent)}
+.hero{padding:96px 0 60px;text-align:center;position:relative;background:radial-gradient(1000px 460px at 50% -120px,rgba(47,155,232,.22),transparent),radial-gradient(760px 420px at 88% 8%,rgba(0,216,144,.16),transparent)}
 .hero .kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--acc);padding:5px 16px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:22px}
 .hero h1{font-size:clamp(36px,6.4vw,68px);font-weight:900;line-height:1.3}
 html[lang=en] .hero h1{font-family:'Sora',sans-serif;letter-spacing:-.5px}
@@ -51,7 +63,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .card h3 i{font-style:normal;color:var(--acc)}
 .card p{color:var(--mut);font-size:15px}
 .card ul{list-style:none;margin-top:12px}
-.card li{padding:4px 0;color:#d3e0f7;font-size:15px}
+.card li{padding:4px 0;color:#d7ece4;font-size:15px}
 .card li:before{content:"✓ ";color:var(--acc);font-weight:900}
 .rows{max-width:920px;margin:0 auto}
 .rowitem{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 6px;border-bottom:1px solid var(--line)}
@@ -59,10 +71,10 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .rowitem p{color:var(--mut);font-size:15px;max-width:560px}
 .rowitem .num{font-family:'Space Grotesk',sans-serif;color:var(--acc);font-weight:700;font-size:15px}
 .demo{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}
-.tag{display:inline-block;background:rgba(245,200,107,.13);color:var(--gold);border:1px solid rgba(245,200,107,.4);padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.tag{display:inline-block;background:rgba(125,232,195,.12);color:var(--gold);border:1px solid rgba(125,232,195,.4);padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .demo h3{margin:12px 0 6px;font-size:21px;font-weight:900}
 .demo p{color:var(--mut);font-size:15px}
-.phone{background:#081222;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:14px}
+.phone{background:#06090b;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:14px}
 .phone .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
 .phone .r:last-child{border:0}
 .ok{color:var(--acc);font-weight:900}
@@ -91,11 +103,11 @@ form{max-width:660px;margin:0 auto;background:var(--card);border:1px solid var(-
 label{display:block;font-weight:800;margin:14px 0 6px}
 input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:16px}
 form .btn{width:100%;margin-top:22px}
-.quote{background:linear-gradient(135deg,rgba(53,208,165,.14),rgba(79,140,255,.14));border:1px solid var(--line);border-radius:22px;padding:36px;text-align:center;max-width:860px;margin:0 auto}
+.quote{background:linear-gradient(135deg,rgba(0,216,144,.13),rgba(47,155,232,.13));border:1px solid var(--line);border-radius:22px;padding:36px;text-align:center;max-width:860px;margin:0 auto}
 footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--mut)}
 .wa-float{position:fixed;bottom:18px;inset-inline-start:18px;background:#25d366;color:#05281a;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:70}
 .video-box{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.video-box video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#060a13}
+.video-box video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#050607}
 @media(max-width:760px){.nav nav{display:none}.hero{padding:64px 0 44px}.rowitem{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -103,8 +115,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d0a5"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path fill="url(#lg)" d="M6 9h21c8 0 13 5 13 12v14c0 10-6 16-16 16-5 0-10-2-13-7l7-5c2 2 4 3 6 3 4 0 7-3 7-8V17H6z"/><path fill="url(#lg)" opacity=".85" d="M33 17l10 21 10-21h9L45 53h-7L23 17z"/><circle cx="55" cy="10" r="4" fill="#35d0a5"/></svg>
-      <span class="wm">JAPVIS<small data-ar="جابفيس — استوديو ويب وتطبيقات" data-en="Web & App Studio">جابفيس — استوديو ويب وتطبيقات</small></span>
+      <img class="logo" src="japvis-icon.jpg" alt="JAPVIS">
+      <span class="wm">JAPVIS<small><span class="ts">TECH STUDIO</span> · جابفيس</small></span>
     </a>
     <nav>
       <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
@@ -343,10 +355,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 
 <footer>
   <div class="wrap">
-    <div class="brand" style="justify-content:center">
-      <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path fill="url(#lg)" d="M6 9h21c8 0 13 5 13 12v14c0 10-6 16-16 16-5 0-10-2-13-7l7-5c2 2 4 3 6 3 4 0 7-3 7-8V17H6z"/><path fill="url(#lg)" opacity=".85" d="M33 17l10 21 10-21h9L45 53h-7L23 17z"/></svg>
-      <span class="wm">JAPVIS</span>
-    </div>
+    <img src="japvis-logo-full.jpg" alt="JAPVIS — Tech Studio" style="width:190px;max-width:60vw;border-radius:14px">
     <p style="margin-top:10px" data-ar="استوديو ويب وتطبيقات للشركات — مصر والخليج" data-en="Web & app studio for companies — Egypt & Gulf">استوديو ويب وتطبيقات للشركات — مصر والخليج</p>
     <p><span data-ar="واتساب:" data-en="WhatsApp:">واتساب:</span> <a href="https://wa.me/201009888012" style="color:var(--acc);font-weight:900">+20 100 988 8012</a></p>
     <p style="margin-top:10px;font-size:13px">© 2026 JAPVIS — <span data-ar="كل الحقوق محفوظة" data-en="All rights reserved">كل الحقوق محفوظة</span></p>

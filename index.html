@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
     <h2 data-ar="شوفنا في ٣٠ ثانية" data-en="See us in 30 seconds">شوفنا في ٣٠ ثانية</h2>
     <p class="sub" data-ar="فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق." data-en="A short video showing how we build your website and app — and deliver them complete, from first screen to launch.">فيديو قصير بيوريك إزاي بنبني موقعك وتطبيقك وبنسلّمهم كاملين — من أول شاشة لحد الإطلاق.</p>
     <div class="video-box">
-      <video id="introVideo" controls playsinline preload="metadata" poster="japvis-intro-poster.jpg" src="japvis-intro-30s.mp4" data-ar-src="japvis-intro-30s.mp4" data-en-src="japvis-intro-30s.mp4" data-ar-poster="japvis-intro-poster.jpg" data-en-poster="japvis-intro-poster.jpg"></video>
+      <video id="introVideo" controls autoplay muted loop playsinline poster="japvis-intro-poster-final.jpg" src="japvis-intro-30s-final.mp4" data-ar-src="japvis-intro-30s-final.mp4" data-en-src="japvis-intro-30s-final-en.mp4" data-ar-poster="japvis-intro-poster-final.jpg" data-en-poster="japvis-intro-poster-final-en.jpg"></video>
     </div>
   </div>
 </section>
@@ -388,7 +388,7 @@ function applyLang(l){
   if(wf){wf.href='https://wa.me/201009888012?text='+encodeURIComponent(l==='ar'?'أهلًا، عايز أبدأ مشروع مع JAPVIS':'Hello, I want to start a project with JAPVIS');}
   var v=document.getElementById('introVideo');
   if(v){var ns=(l==='ar'?v.dataset.arSrc:v.dataset.enSrc),np=(l==='ar'?v.dataset.arPoster:v.dataset.enPoster);
-    if(ns&&v.getAttribute('src')!==ns){var wasPlaying=!v.paused&&!v.ended;v.pause();v.src=ns;if(np)v.poster=np;v.load();if(wasPlaying)v.play().catch(function(){});}}
+    if(ns&&v.getAttribute('src')!==ns){var t=v.currentTime,wp=!v.paused&&!v.ended;if(np)v.poster=np;v.src=ns;v.load();v.addEventListener('loadedmetadata',function h(){try{v.currentTime=t;}catch(e){}if(wp)v.play().catch(function(){});v.removeEventListener('loadedmetadata',h);});}}
 }
 function toggleLang(){applyLang(LANG==='ar'?'en':'ar');}
 function tab(btn,id){

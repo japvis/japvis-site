@@ -14,13 +14,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مطعم الذوق — نموذج JAPVIS | Al Thawq Restaurant Demo">
 <meta name="twitter:description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
-<meta property="og:image" content="https://japvis-site.pages.dev/og-image.jpg">
+<meta property="og:image" content="https://japvis-site.pages.dev/og-restaurant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="description" content="JAPVIS demo: premium restaurant website with interactive menu, ordering cart and table reservations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/restaurant.css">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/restaurant.css?v=20261221e">
+<link rel="stylesheet" href="assets/site.css?v=20261221e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"مطعم الذوق — نموذج توضيحي من JAPVIS","description":"Illustrative demo restaurant by JAPVIS: interactive menu, customization, WhatsApp orders and table reservations."}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -43,9 +48,9 @@
   <div class="wrap viewbar-in">
     <p class="viewbar-copy"><b data-ar="شوف المطعم بثلاث طرق" data-en="See the restaurant three ways">شوف المطعم بثلاث طرق</b><span data-ar="ويب، موبايل، وتطبيق — نفس المطعم، ثلاث تجارب" data-en="Web, mobile, and app — one restaurant, three experiences">ويب، موبايل، وتطبيق — نفس المطعم، ثلاث تجارب</span></p>
     <div class="viewtabs" role="tablist" aria-label="Restaurant views / طرق عرض المطعم">
-      <button role="tab" id="viewtab-web" aria-controls="view-web" aria-selected="true" data-view-target="web" data-ar="نسخة الويب" data-en="Web">نسخة الويب</button>
-      <button role="tab" id="viewtab-mobile" aria-controls="view-mobile" aria-selected="false" tabindex="-1" data-view-target="mobile" data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</button>
-      <button role="tab" id="viewtab-app" aria-controls="view-app" aria-selected="false" tabindex="-1" data-view-target="app" data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</button>
+      <button role="tab" id="viewtab-web" aria-controls="view-web" aria-selected="true" data-view-target="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-ar="نسخة الويب" data-en="Web">نسخة الويب</span></button>
+      <button role="tab" id="viewtab-mobile" aria-controls="view-mobile" aria-selected="false" tabindex="-1" data-view-target="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</span></button>
+      <button role="tab" id="viewtab-app" aria-controls="view-app" aria-selected="false" tabindex="-1" data-view-target="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</span></button>
     </div>
   </div>
 </section>
@@ -63,7 +68,7 @@
       <a class="btn ghost" href="#reserve" data-ar="احجز طاولة" data-en="Reserve a table">احجز طاولة</a>
     </div>
     </div>
-    <div class="plate" aria-hidden="true"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
+    <div class="plate"><img src="assets/img/restaurant-hero.webp" alt="" width="900" height="675" fetchpriority="high"><span class="steam"></span><span class="steam s2"></span><span class="steam s3"></span></div>
   </div>
   <div class="wrap">
     <div class="loystrip" aria-label="Loyalty points / نقاط الولاء">
@@ -143,7 +148,7 @@
       <div class="u-b1732b">
         <b class="u-d6e90e" id="carttotal" aria-live="polite"></b>
         <button class="btn ghost trackbtn" data-action="showTrack" data-ar="تتبع طلبك" data-en="Track your order">تتبع طلبك</button>
-        <button class="btn" data-action="sendOrder" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+        <label class="cofield"><span data-ar="الاسم" data-en="Name">الاسم</span><input id="coName" type="text" autocomplete="name" aria-label="الاسم / Name"></label><label class="cofield"><span data-ar="رقم الهاتف" data-en="Phone number">رقم الهاتف</span><input id="coPhone" type="tel" autocomplete="tel" inputmode="tel" aria-label="رقم الهاتف / Phone number"></label><label class="cofield"><span data-ar="عنوان التوصيل" data-en="Delivery address">عنوان التوصيل</span><input id="coAddr" type="text" autocomplete="street-address" aria-label="عنوان التوصيل / Delivery address"></label><button class="btn" data-action="sendOrder" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
       </div>
     </div>
   </div>
@@ -318,7 +323,7 @@
               <h3 data-ar="طلبات سابقة" data-en="Past orders">طلبات سابقة</h3>
               <ul class="app-past">
                 <li><span data-ar="طلب •• — مشويات للعائلة" data-en="Order •• — family grill">طلب •• — مشويات للعائلة</span><span data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span></li>
-                <li><span data-ar="طلب •• — فيليه سمك" data-en="Order •• — fish fillet">طلب •• — فيليه سمك</span><span data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span></li>
+                <li><span data-ar="طلب •• — دجاج مشوي" data-en="Order •• — grilled chicken">طلب •• — دجاج مشوي</span><span data-ar="•• ج.م" data-en="•• EGP">•• ج.م</span></li>
               </ul>
               <button class="app-cta secondary" data-action="reorder" data-ar="أعد طلب المعتاد" data-en="Reorder the usual">أعد طلب المعتاد</button>
             </div>
@@ -345,8 +350,9 @@
 
 <a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
-<script src="assets/restaurant.js"></script>
+<script src="assets/restaurant.js?v=20261221e"></script>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261221e"></script>
+<div class="salesbar" role="region" aria-label="JAPVIS"><span class="sb-txt" data-ar="عايز موقع طلبات زي ده لمطعمك؟" data-en="Want an ordering site like this for your restaurant?">عايز موقع طلبات زي ده لمطعمك؟</span><a class="sb-btn" href="index.html?type=restaurant#start" data-ar="اطلب عرض سعر" data-en="Get a quote">اطلب عرض سعر</a><a class="sb-wa" href="https://wa.me/201009888012" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></div>
 </body>
 </html>

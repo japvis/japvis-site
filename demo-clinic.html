@@ -14,13 +14,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="عيادة النور — نموذج JAPVIS | Al Noor Clinic Demo">
 <meta name="twitter:description" content="JAPVIS demo: clinic booking system with services, doctor picker, time slots and WhatsApp reminders.">
-<meta property="og:image" content="https://japvis-site.pages.dev/og-image.jpg">
+<meta property="og:image" content="https://japvis-site.pages.dev/og-clinic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="description" content="JAPVIS demo: clinic booking system with services, doctor picker, time slots and WhatsApp reminders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/clinic.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/clinic.css?v=20261221e">
+<link rel="stylesheet" href="assets/site.css?v=20261221e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"عيادة النور — نموذج توضيحي من JAPVIS","description":"Illustrative demo clinic by JAPVIS: services, doctors and online booking with WhatsApp confirmation."}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -46,9 +51,9 @@
       <span data-ar="ويب، موبايل، وتطبيق — نفس العيادة، ثلاث تجارب" data-en="Web, mobile and app — one clinic, three experiences">ويب، موبايل، وتطبيق — نفس العيادة، ثلاث تجارب</span>
     </div>
     <div class="viewtabs" role="tablist" aria-label="طريقة العرض / View mode">
-      <button type="button" role="tab" id="viewtab-web" aria-controls="view-web" aria-selected="true" data-view-target="web" data-ar="نسخة الويب" data-en="Web">نسخة الويب</button>
-      <button type="button" role="tab" id="viewtab-mobile" aria-controls="view-mobile" aria-selected="false" tabindex="-1" data-view-target="mobile" data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</button>
-      <button type="button" role="tab" id="viewtab-app" aria-controls="view-app" aria-selected="false" tabindex="-1" data-view-target="app" data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</button>
+      <button type="button" role="tab" id="viewtab-web" aria-controls="view-web" aria-selected="true" data-view-target="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-ar="نسخة الويب" data-en="Web">نسخة الويب</span></button>
+      <button type="button" role="tab" id="viewtab-mobile" aria-controls="view-mobile" aria-selected="false" tabindex="-1" data-view-target="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</span></button>
+      <button type="button" role="tab" id="viewtab-app" aria-controls="view-app" aria-selected="false" tabindex="-1" data-view-target="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</span></button>
     </div>
   </div>
 </section>
@@ -64,7 +69,7 @@
     <a class="btn" href="#book" data-ar="احجز موعدك الآن" data-en="Book your visit now">احجز موعدك الآن</a>
     </div>
     <aside class="hero-card">
-      <div class="hc-top"><b data-ar="أقرب موعد متاح" data-en="Next available slot">أقرب موعد متاح</b><span class="hc-live" data-ar="مواعيد حقيقية" data-en="Real availability">مواعيد حقيقية</span></div>
+      <div class="hc-top"><b data-ar="أقرب موعد متاح" data-en="Next available slot">أقرب موعد متاح</b><span class="hc-live" data-ar="مواعيد توضيحية" data-en="Illustrative slots">مواعيد توضيحية</span></div>
       <div class="hc-slot"><span data-ar="اليوم" data-en="Today">اليوم</span><b>17:00</b></div>
       <div class="hc-chips">
         <span data-ar="تأكيد واتساب فوري" data-en="Instant WhatsApp confirmation">تأكيد واتساب فوري</span>
@@ -126,38 +131,15 @@
   </div>
 </section>
 
-<section id="results">
+<section id="tour">
   <div class="wrap">
-    <h2 data-ar="نتائج توضيحية: قبل / بعد" data-en="Illustrative results: before / after">نتائج توضيحية: قبل / بعد</h2>
-    <p class="sub" data-ar="حرّك المؤشر وشوف الفرق. دي نماذج توضيحية بالألوان — ليست صور مرضى حقيقية، والنتيجة الفعلية تختلف من حالة للتانية." data-en="Drag the slider to see the difference. These are colour illustrations — not real patient photos, and actual results vary by case.">حرّك المؤشر وشوف الفرق. دي نماذج توضيحية بالألوان — ليست صور مرضى حقيقية، والنتيجة الفعلية تختلف من حالة للتانية.</p>
-    <div class="ba-grid">
-      <figure class="ba-card">
-        <div class="ba-compare ba-1">
-          <span class="ba-tag ba-tag-after" data-ar="بعد" data-en="After">بعد</span>
-          <span class="ba-tag ba-tag-before" data-ar="قبل" data-en="Before">قبل</span>
-          <span class="ba-line" aria-hidden="true"></span>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد — تبييض (نموذج توضيحي) / Before-after slider, whitening (illustrative)">
-        </div>
-        <figcaption><b data-ar="تبييض الأسنان" data-en="Teeth whitening">تبييض الأسنان</b><span data-ar="قبل/بعد — نموذج توضيحي" data-en="Before/after — illustrative sample">قبل/بعد — نموذج توضيحي</span></figcaption>
-      </figure>
-      <figure class="ba-card">
-        <div class="ba-compare ba-2">
-          <span class="ba-tag ba-tag-after" data-ar="بعد" data-en="After">بعد</span>
-          <span class="ba-tag ba-tag-before" data-ar="قبل" data-en="Before">قبل</span>
-          <span class="ba-line" aria-hidden="true"></span>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد — تنظيف وتلميع (نموذج توضيحي) / Before-after slider, cleaning (illustrative)">
-        </div>
-        <figcaption><b data-ar="تنظيف وتلميع" data-en="Cleaning & polishing">تنظيف وتلميع</b><span data-ar="قبل/بعد — نموذج توضيحي" data-en="Before/after — illustrative sample">قبل/بعد — نموذج توضيحي</span></figcaption>
-      </figure>
-      <figure class="ba-card">
-        <div class="ba-compare ba-3">
-          <span class="ba-tag ba-tag-after" data-ar="بعد" data-en="After">بعد</span>
-          <span class="ba-tag ba-tag-before" data-ar="قبل" data-en="Before">قبل</span>
-          <span class="ba-line" aria-hidden="true"></span>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقارنة قبل وبعد — تقويم شفاف (نموذج توضيحي) / Before-after slider, aligners (illustrative)">
-        </div>
-        <figcaption><b data-ar="تقويم شفاف" data-en="Clear aligners">تقويم شفاف</b><span data-ar="قبل/بعد — نموذج توضيحي" data-en="Before/after — illustrative sample">قبل/بعد — نموذج توضيحي</span></figcaption>
-      </figure>
+    <h2 data-ar="جولة في العيادة" data-en="Inside the clinic">جولة في العيادة</h2>
+    <p class="sub" data-ar="صور توضيحية لأجواء العيادة — في موقع عيادتك الحقيقي هتظهر صور عيادتك أنت." data-en="Illustrative photos of the clinic atmosphere — your real site will show your own clinic's photos.">صور توضيحية لأجواء العيادة — في موقع عيادتك الحقيقي هتظهر صور عيادتك أنت.</p>
+    <figure class="tour-fig"><img src="assets/img/clinic-interior.webp" alt="" width="1400" height="788" loading="lazy"><figcaption data-ar="استقبال هادئ ومنظم — أول انطباع بيطمن المريض قبل ما يوصل." data-en="A calm, organized reception — the first impression that reassures patients before they arrive.">استقبال هادئ ومنظم — أول انطباع بيطمن المريض قبل ما يوصل.</figcaption></figure>
+    <div class="tour-points">
+      <div><b data-ar="حجز في أقل من دقيقة" data-en="Booked in under a minute">حجز في أقل من دقيقة</b><p data-ar="المريض بيختار الخدمة والدكتور والموعد من موبايله، من غير مكالمة ومن غير انتظار." data-en="Patients pick the service, doctor and time from their phone — no call, no waiting.">المريض بيختار الخدمة والدكتور والموعد من موبايله، من غير مكالمة ومن غير انتظار.</p></div>
+      <div><b data-ar="تأكيد وتذكير تلقائي" data-en="Automatic confirmation & reminders">تأكيد وتذكير تلقائي</b><p data-ar="رسالة تأكيد فورية وتذكير قبل الموعد، فتقل المواعيد الضائعة." data-en="Instant confirmation and a reminder before the visit, so fewer appointments are missed.">رسالة تأكيد فورية وتذكير قبل الموعد، فتقل المواعيد الضائعة.</p></div>
+      <div><b data-ar="بياناتك في مكان واحد" data-en="Your data in one place">بياناتك في مكان واحد</b><p data-ar="كل الحجوزات بتوصلك مرتبة: الاسم والخدمة والموعد، جاهزة للمتابعة." data-en="Every booking reaches you organized: name, service and time, ready to follow up.">كل الحجوزات بتوصلك مرتبة: الاسم والخدمة والموعد، جاهزة للمتابعة.</p></div>
     </div>
   </div>
 </section>
@@ -226,7 +208,7 @@
     <div class="feat u-4b015f">
       <div><b data-ar="تأكيد فوري" data-en="Instant confirmation">تأكيد فوري</b><p data-ar="رسالة تأكيد واتساب أول ما تحجز، من غير مكالمات." data-en="A WhatsApp confirmation the moment you book — no phone calls.">رسالة تأكيد واتساب أول ما تحجز، من غير مكالمات.</p></div>
       <div><b data-ar="تذكير ذكي" data-en="Smart reminders">تذكير ذكي</b><p data-ar="تذكير قبل الموعد بوقت كافٍ عشان ما تنساش." data-en="A reminder well before your visit, so you never miss.">تذكير قبل الموعد بوقت كافٍ عشان ما تنساش.</p></div>
-      <div><b data-ar="مواعيد حقيقية" data-en="Real availability">مواعيد حقيقية</b><p data-ar="المواعيد المعروضة متاحة فعلًا، والمحجوز بيختفي فورًا." data-en="Shown slots are truly available; booked ones disappear instantly.">المواعيد المعروضة متاحة فعلًا، والمحجوز بيختفي فورًا.</p></div>
+      <div><b data-ar="مواعيد محدثة لحظيًا" data-en="Live-updated slots">مواعيد محدثة لحظيًا</b><p data-ar="في موقع عيادتك الحقيقي المواعيد بتتحدث لحظة بلحظة، والمحجوز بيختفي فورًا." data-en="On your clinic's real site, slots update instantly and booked ones disappear right away.">في موقع عيادتك الحقيقي المواعيد بتتحدث لحظة بلحظة، والمحجوز بيختفي فورًا.</p></div>
     </div>
   </div>
 </section>
@@ -318,8 +300,9 @@
 
 <a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
 
-<script src="assets/clinic.js"></script>
+<script src="assets/clinic.js?v=20261221e"></script>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261221e"></script>
+<div class="salesbar" role="region" aria-label="JAPVIS"><span class="sb-txt" data-ar="عايز نظام حجز زي ده لعيادتك؟" data-en="Want a booking system like this for your clinic?">عايز نظام حجز زي ده لعيادتك؟</span><a class="sb-btn" href="index.html?type=booking#start" data-ar="اطلب عرض سعر" data-en="Get a quote">اطلب عرض سعر</a><a class="sb-wa" href="https://wa.me/201009888012" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></div>
 </body>
 </html>

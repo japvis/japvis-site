@@ -133,8 +133,10 @@ body.is-embed .modal{padding-bottom:84px}
 .salesbar .sb-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#00d890;color:#04120b;font-weight:900;text-decoration:none}
 .salesbar .sb-wa{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;text-decoration:none}
 body.has-salesbar{padding-bottom:76px}
-body[data-view="app"] .salesbar{bottom:auto;top:calc(var(--demo-header-h,64px) + var(--demo-viewbar-h,100px) + 6px)}
-@media(min-width:641px){body[data-view="app"] .device-stage{padding-top:96px}}
+body[data-view="app"]{--app-salesbar-gap:18px}
+body[data-view="app"] .salesbar{bottom:auto;top:calc(var(--demo-header-h,64px) + var(--demo-viewbar-h,100px) + 10px)}
+body[data-view="app"] .phone-frame{scroll-margin-top:calc(var(--demo-header-h,64px) + var(--demo-viewbar-h,100px) + var(--salesbar-h,65px) + var(--app-salesbar-gap,18px))}
+@media(min-width:641px){body[data-view="app"] .device-stage{padding-top:calc(var(--salesbar-h,65px) + 42px)}}
 @media(max-width:640px){
   .device-stage{padding:0}
   .device-stage .wrap{padding:0;max-width:none}
@@ -158,7 +160,8 @@ body.has-salesbar .wa-float{display:none!important}
   .salesbar .sb-txt{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .salesbar .sb-btn{padding:0 12px;font-size:13px;white-space:nowrap}
   .salesbar .sb-wa{padding:0 10px;font-size:13px;white-space:nowrap}
-  body[data-view="app"] .salesbar{bottom:auto;top:calc(var(--demo-header-h,58px) + var(--demo-viewbar-h,80px) + 6px)}
-  body[data-view="app"] .device-stage{padding-top:72px}
-  body[data-view="app"] .phone-frame{height:calc(100dvh - var(--demo-header-h,58px) - var(--demo-viewbar-h,80px) - 72px);min-height:380px}
+  body[data-view="app"]{--app-salesbar-gap:24px;--app-frame-top-space:calc(var(--salesbar-h,61px) + 34px)}
+  body[data-view="app"] .salesbar{bottom:auto;top:calc(var(--demo-header-h,58px) + var(--demo-viewbar-h,80px) + 10px)}
+  body[data-view="app"] .device-stage{padding-top:var(--app-frame-top-space)}
+  body[data-view="app"] .phone-frame{height:calc(100dvh - var(--demo-header-h,58px) - var(--demo-viewbar-h,80px) - var(--app-frame-top-space));min-height:380px}
 }

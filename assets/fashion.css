@@ -1,15 +1,15 @@
-/* متجر الأناقة — هوية «لوك بوك تحريري حاد»: أوف-وايت + أسود حبر + تيراكوتا، Cairo/Playfair، زوايا صفر */
+/* متجر الأناقة — هوية «لوك بوك تحريري حاد»: أوف-وايت + أسود حبر + تيراكوتا، Alexandria/Bodoni Moda، زوايا صفر */
 :root{--bg:#f4f1ec;--bg2:#ece7de;--card:#ffffff;--line:#141310;--hair:#d9d2c4;--txt:#141310;--mut:#5c564a;--acc:#b4552d;--acc2:#8a3d1f;--dark:#141310}
 body{counter-reset:sec}
 html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
-h1,h2,h3{font-family:'Cairo','Playfair Display',sans-serif;font-weight:900}
-html[lang=en] h1,html[lang=en] h2{font-family:'Playfair Display',serif;font-weight:700}
+h1,h2,h3{font-family:'Alexandria','Bodoni Moda',sans-serif;font-weight:900}
+html[lang=en] h1,html[lang=en] h2{font-family:'Bodoni Moda',serif;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:60;background:rgba(244,241,236,.96);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand svg{width:40px;height:40px}
-.brand .wm{font-weight:900;font-size:20px;letter-spacing:3px;line-height:1.1;color:var(--dark);font-family:'Cairo','Manrope',sans-serif}
+.brand .wm{font-weight:900;font-size:20px;letter-spacing:3px;line-height:1.1;color:var(--dark);font-family:'Alexandria','Manrope',sans-serif}
 .brand .wm small{display:block;font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px}
 .demobadge{background:var(--dark);color:#fff;border:0;border-radius:0;padding:5px 14px;font-size:11px;font-weight:900;letter-spacing:2px}
 .langbtn,.backbtn{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:0;padding:7px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px;letter-spacing:1px}
@@ -90,7 +90,7 @@ form .btn{width:100%;margin-top:20px}
 .confirm.show{display:block}
 .qrwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px;align-items:center;max-width:1040px}
 .windowcard{background:var(--dark);color:#fff;border-radius:0;padding:34px 28px;text-align:center;position:relative;outline:1px solid var(--line);outline-offset:8px}
-.windowcard .wlogo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;letter-spacing:6px}
+.windowcard .wlogo{font-family:'Bodoni Moda',serif;font-size:28px;font-weight:700;letter-spacing:6px}
 .windowcard img{width:190px;height:190px;background:#fff;padding:10px;border-radius:0;margin:18px auto 14px;display:block}
 .windowcard .scan{font-weight:900;font-size:18px;letter-spacing:1px}
 .windowcard .scan2{color:#cfc8b8;font-size:14px}
@@ -132,8 +132,8 @@ footer{border-top:2px solid var(--line);padding:38px 0;text-align:center;color:v
 .camp-m{background:linear-gradient(165deg,#374151,#111827);margin-top:44px}
 .camp-a{background:linear-gradient(165deg,#92400e,#451a03)}
 .camp-tag{font-size:11px;font-weight:900;letter-spacing:3px;opacity:.85}
-.camp-name{font-family:'Cairo','Playfair Display',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1}
-html[lang=en] .camp-name{font-family:'Playfair Display',serif}
+.camp-name{font-family:'Alexandria','Bodoni Moda',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1}
+html[lang=en] .camp-name{font-family:'Bodoni Moda',serif}
 .camp-cta{font-size:13px;font-weight:900;letter-spacing:1px;border-top:1px solid rgba(255,255,255,.5);padding-top:8px}
 .railblock{margin-bottom:44px}
 .rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid var(--hair);padding-top:16px;margin-bottom:16px}
@@ -181,7 +181,7 @@ html[lang=en] .camp-name{font-family:'Playfair Display',serif}
 .app-shell .app-cta:hover{background:var(--acc)}
 .app-shell .app-cta.secondary{background:transparent;color:var(--txt)}
 .app-shell .app-iconbtn{border-radius:0;width:auto;min-width:52px;padding:0 10px;font-size:14px}
-.app-shell .app-mark{border-radius:0;background:var(--dark);font-family:'Playfair Display',serif}
+.app-shell .app-mark{border-radius:0;background:var(--dark);font-family:'Bodoni Moda',serif}
 .app-shell .app-bottomnav{border-top:2px solid var(--line)}
 .app-shell .app-bottomnav button{border-radius:0}
 .app-shell .app-bottomnav button[aria-current="page"]{background:var(--dark);color:#fff}
@@ -251,3 +251,22 @@ html[lang=en] .camp-name{font-family:'Playfair Display',serif}
 .camp-m{background-image:linear-gradient(rgba(10,8,6,.3),rgba(10,8,6,.6)),url("img/fashion-cat-men.webp")}
 .camp-a{background-image:linear-gradient(rgba(10,8,6,.3),rgba(10,8,6,.6)),url("img/p7-bag.webp")}
 .camp span{position:relative;z-index:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+
+/* ===== Luxury typography layer — standard 2026-12-22 (japvis-luxury-design-standard-ar.md) ===== */
+html[lang=ar] *{letter-spacing:normal!important}
+h1,h2,h3{text-wrap:balance}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,box-shadow 200ms ease}
+.btn:active,button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+
+/* Fashion: Alexandria 800/900 oversized AR, Bodoni Moda 600/700 EN lookbook */
+.hero{padding-top:clamp(56px,9vh,96px)}
+.hero h1{font-weight:900;line-height:1.18}
+html[lang=en] .hero h1{font-weight:700;letter-spacing:-0.01em;line-height:1.0}
+html[lang=en] h2{font-weight:600;letter-spacing:-0.01em;line-height:1.08}
+html[lang=en] h3{font-family:'Bodoni Moda',serif;font-weight:600}
+h2{font-weight:800;line-height:1.25}
+.camp-name{font-weight:800}
+html[lang=en] .camp-name{font-weight:600}
+section{padding:clamp(64px,10vh,110px) 0}
+::selection{background:rgba(180,85,45,.3)}

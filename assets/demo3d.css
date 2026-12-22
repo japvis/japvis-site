@@ -1,15 +1,15 @@
-/* دار العود — هوية «ليل فاخر»: فحم برقوقي + ذهبي + زجاج، Cairo/Playfair */
+/* دار العود — هوية «ليل فاخر»: فحم برقوقي + ذهبي + زجاج، El Messiri/Italiana */
 :root{--bg:#0d0a12;--bg2:#171221;--card:#1d1629;--line:#3a2c50;--hair:#2c2140;--txt:#f5eedd;--mut:#b8a9c9;--acc:#d4a24a;--acc2:#f0c97a;--dark:#0d0a12;--gold:#d4a24a}
 body{background:var(--bg);color:var(--txt)}
 html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif}
-h1,h2,h3{font-family:'Cairo','Playfair Display',sans-serif;font-weight:900}
-html[lang=en] h1,html[lang=en] h2{font-family:'Playfair Display',serif;font-weight:700}
+h1,h2,h3{font-family:'El Messiri','Italiana',sans-serif;font-weight:900}
+html[lang=en] h1,html[lang=en] h2{font-family:'Italiana',serif;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:60;background:rgba(13,10,18,.82);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--hair)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand-icon{width:44px;height:44px;border-radius:12px}
-.brand .wm{font-weight:900;font-size:20px;letter-spacing:3px;line-height:1.1;color:var(--txt);font-family:'Cairo','Manrope',sans-serif}
+.brand .wm{font-weight:900;font-size:20px;letter-spacing:3px;line-height:1.1;color:var(--txt);font-family:'El Messiri','Manrope',sans-serif}
 .brand .wm small{display:block;font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px}
 .demobadge{background:linear-gradient(120deg,#d4a24a,#f0c97a);color:#241703;border-radius:999px;padding:5px 14px;font-size:11px;font-weight:900;letter-spacing:1px}
 .nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -29,7 +29,7 @@ html[dir=ltr] .stage{background:radial-gradient(1100px 620px at 28% 38%,rgba(212
 .stage-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .fb-bottle{position:relative;width:190px;height:300px}
 .fb-cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:64px;height:74px;border-radius:10px;background:linear-gradient(120deg,#8a6420,#f0c97a,#8a6420)}
-.fb-body{position:absolute;bottom:0;left:0;right:0;height:216px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:900;font-size:26px;color:#f5eedd;background:linear-gradient(160deg,rgba(212,162,74,.55),rgba(90,50,10,.85));border:1px solid rgba(240,201,122,.6);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.fb-body{position:absolute;bottom:0;left:0;right:0;height:216px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-family:'El Messiri',sans-serif;font-weight:900;font-size:26px;color:#f5eedd;background:linear-gradient(160deg,rgba(212,162,74,.55),rgba(90,50,10,.85));border:1px solid rgba(240,201,122,.6);box-shadow:0 40px 80px rgba(0,0,0,.55)}
 .hero-copy{position:relative;z-index:3;max-width:560px;padding:48px 22px 40px;margin-inline-start:max(0px,calc((100% - 1240px)/2));pointer-events:none}
 .hero-copy a,.hero-copy button{pointer-events:auto}
 .kicker{display:inline-block;color:var(--acc2);font-weight:900;font-size:13px;letter-spacing:3px;margin-bottom:16px;border:1px solid rgba(212,162,74,.5);padding:6px 14px;border-radius:999px;background:rgba(13,10,18,.45);backdrop-filter:blur(8px)}
@@ -109,3 +109,23 @@ footer a{color:var(--acc2);font-weight:900}
   .scent-btn{padding:10px 13px;font-size:13.5px}
   .demobadge{display:none}
 }
+
+/* ===== Luxury typography layer — standard 2026-12-22 (japvis-luxury-design-standard-ar.md) ===== */
+html[lang=ar] *{letter-spacing:normal!important}
+h1,h2,h3{text-wrap:balance}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,box-shadow 200ms ease}
+.btn:active,button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+
+/* Dar Al Oud: El Messiri 600/700 AR, Italiana 400 giant EN headlines + Cormorant Italic touch */
+h1,h2,h3{font-weight:700}
+.hero-copy h1{font-size:clamp(52px,8.5vw,104px);line-height:1.22}
+html[lang=en] .hero-copy h1{font-family:'Italiana',serif;font-weight:400;font-size:clamp(58px,9vw,118px);line-height:1.02;letter-spacing:0.03em;text-transform:uppercase}
+html[lang=en] h2{font-family:'Italiana',serif;font-weight:400;letter-spacing:0.04em;text-transform:uppercase}
+html[lang=en] h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.35em}
+.scent-card h2{font-size:32px;line-height:1.25}
+html[lang=en] .scent-card h2{font-size:36px}
+.brand .wm{font-weight:700}
+.fb-body{font-weight:700}
+.btn,.cartbtn{font-weight:800}
+::selection{background:rgba(212,162,74,.4)}

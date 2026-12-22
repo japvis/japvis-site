@@ -1,7 +1,7 @@
 :root{--bg:#050607;--bg2:#070b0d;--card:#0a1014;--line:#14332e;--txt:#f4fbf8;--mut:#9db8b0;--acc:#00d890;--acc2:#2f9be8;--gold:#7de8c3}
 html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif;line-height:1.65}
 html[lang=en] .btn,html[lang=en] summary,html[lang=en] .step span,html[lang=en] .member b,html[lang=en] label,html[lang=en] .tabs button{font-family:'Manrope',sans-serif}
-h1,h2,h3,summary,.btn,.step span,.member b,.rowitem h3{font-family:'Readex Pro','Manrope',sans-serif}
+h1,h2,h3,summary,.btn,.step span,.member b,.rowitem h3{font-family:'Alexandria','Manrope',sans-serif}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Manrope',sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -126,7 +126,7 @@ html[dir=rtl] .check li:before{content:"◂ "}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .member{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .member b{display:block;font-size:18px;font-weight:900}
-.member span{color:var(--acc);font-weight:800;font-size:14px;font-family:'Manrope','Cairo',sans-serif}
+.member span{color:var(--acc);font-weight:800;font-size:14px;font-family:'Manrope','Alexandria',sans-serif}
 .member p{color:var(--mut);font-size:13px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
 summary{font-weight:900;cursor:pointer;text-align:start}
@@ -170,3 +170,24 @@ footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:v
 .nav nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 .view-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion: reduce){.marquee div{animation:none!important}*{scroll-behavior:auto!important}}
+
+/* ===== Luxury typography layer — standard 2026-12-22 (japvis-luxury-design-standard-ar.md) ===== */
+html[lang=ar] *{letter-spacing:normal!important}
+h1,h2,h3{text-wrap:balance}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,box-shadow 200ms ease}
+.btn:active,button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+
+/* Company: Alexandria 700/800 AR display, Manrope 800 EN + one Fraunces Italic touch */
+html[lang=ar] .brand .wm{letter-spacing:6px!important}
+.hero{padding:clamp(72px,12vh,128px) 0 64px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;line-height:1.28}
+html[lang=en] .hero h1{font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+html[lang=en] .hero h1 b{font-family:'Fraunces',serif;font-style:italic;font-weight:500;letter-spacing:-0.01em}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.3}
+html[lang=en] h2{letter-spacing:-0.02em;line-height:1.12}
+.card h3,.demo h3,.rowitem h3{font-weight:700}
+.btn{font-weight:800}
+section{padding:clamp(64px,10vh,104px) 0}
+::selection{background:rgba(0,216,144,.35)}
+.svc-title{font-family:'Alexandria','Manrope',sans-serif}

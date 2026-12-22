@@ -15,7 +15,7 @@ input,select,textarea{border-color:var(--mut)}
 .drawer{visibility:hidden}
 .drawer.show{visibility:visible}
 .drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fff}
-.svc-title{display:block;font-family:'Readex Pro','Manrope',sans-serif;font-size:1.17em;font-weight:700}
+.svc-title{display:block;font-family:inherit;font-size:1.17em;font-weight:700}
 .menubtn{display:none}
 .nav{position:relative}
 @media(max-width:760px){.menubtn{display:inline-block}.nav nav.open{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-direction:column;gap:12px;z-index:70;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
@@ -277,3 +277,6 @@ body.dark-site::after{content:"";position:fixed;inset:0;z-index:40;pointer-event
 /* Phase 1 identity guard: fashion stays sharp; mobile pill breathing room */
 body.demo-fashion-page .nav,body.demo-fashion-page .viewtabs,body.demo-fashion-page .viewtabs button{border-radius:0}
 @media(max-width:640px){header .wrap{padding:0 10px}.nav{padding:8px 10px;border-radius:18px}body.demo-fashion-page .nav{border-radius:0}}
+
+/* Luxury standard 2026-12-22: EN small-label tracking cap (+0.08em max) */
+html[lang=en] .kicker,html[lang=en] .demobadge,html[lang=en] .sc-tag,html[lang=en] .prod .cat,html[lang=en] .camp-tag,html[lang=en] .rail-head span,html[lang=en] .lookstrip .lb{letter-spacing:.08em}

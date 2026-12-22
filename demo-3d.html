@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار العود 3D — نموذج JAPVIS | Dar Al Oud 3D Demo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://japvis-site.pages.dev/demo-3d.html">
+<meta property="og:url" content="https://japvis-site.pages.dev/demo-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دار العود 3D — نموذج JAPVIS | Dar Al Oud 3D Demo">
+<meta property="og:description" content="JAPVIS demo: interactive 3D perfume showcase — drag the bottle, switch scents, order on WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دار العود 3D — نموذج JAPVIS | Dar Al Oud 3D Demo">
+<meta name="twitter:description" content="JAPVIS demo: interactive 3D perfume showcase — drag the bottle, switch scents, order on WhatsApp.">
+<meta property="og:image" content="https://japvis-site.pages.dev/og-3d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="description" content="JAPVIS demo: interactive 3D perfume showcase you can rotate, with scent switching and WhatsApp ordering in web, mobile and app views.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo3d.css?v=20261222b">
+<link rel="stylesheet" href="assets/site.css?v=20261222b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"دار العود — نموذج توضيحي من JAPVIS","description":"Illustrative interactive 3D perfume demo by JAPVIS: rotate the bottle, switch scents, order on WhatsApp in web, mobile and app views."}</script>
+</head>
+<body class="demo-3d-page">
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img class="brand-icon" src="assets/icon-88.webp" alt="JAPVIS" width="44" height="44" decoding="async" fetchpriority="high">
+      <span class="wm">JAPVIS<small data-ar="نموذج تجربة ثلاثية الأبعاد" data-en="3D experience demo">نموذج تجربة ثلاثية الأبعاد</small></span>
+    </a>
+    <span class="demobadge" data-ar="نموذج توضيحي — Demo" data-en="Demo — illustrative sample">نموذج توضيحي — Demo</span>
+    <div class="nav-actions">
+      <button class="langbtn" data-action="toggleLang" id="langBtn" aria-label="Switch language / تغيير اللغة">EN</button>
+      <a class="backbtn" href="index.html" data-ar="رجوع لموقع JAPVIS" data-en="Back to JAPVIS">رجوع لموقع JAPVIS</a>
+      <button class="cartbtn" data-action="goBag"><span data-ar="السلة" data-en="Bag">السلة</span> (<span id="cartcount" aria-live="polite">0</span>)</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="viewbar" aria-label="طريقة عرض المتجر / Store view"><div class="wrap viewbar-in"><div class="viewbar-copy"><b data-ar="شوف المتجر بثلاث طرق" data-en="See the store three ways">شوف المتجر بثلاث طرق</b><span data-ar="ويب، موبايل، وتطبيق — نفس المتجر، ثلاث تجارب" data-en="Web, mobile and app — one store, three experiences">ويب، موبايل، وتطبيق — نفس المتجر، ثلاث تجارب</span></div><div class="viewtabs" role="tablist" aria-label="طريقة العرض / View"><button role="tab" id="viewtab-web" aria-selected="true" aria-controls="view-web" data-view-target="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-ar="نسخة الويب" data-en="Web">نسخة الويب</span></button><button role="tab" id="viewtab-mobile" aria-selected="false" tabindex="-1" aria-controls="view-mobile" data-view-target="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-ar="نسخة الموبايل" data-en="Mobile">نسخة الموبايل</span></button><button role="tab" id="viewtab-app" aria-selected="false" tabindex="-1" aria-controls="view-app" data-view-target="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span data-ar="نسخة التطبيق" data-en="App">نسخة التطبيق</span></button></div></div></section>
+
+<div class="view-panel" id="view-web" role="tabpanel" aria-labelledby="viewtab-web" data-view-panel="web">
+
+<section class="hero3d" id="hero3d">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="زجاجة عطر ثلاثية الأبعاد — اسحب للتدوير / 3D perfume bottle — drag to rotate" role="img"></canvas>
+    <div class="stage-fallback" id="stageFallback" hidden>
+      <div class="fb-bottle" aria-hidden="true"><span class="fb-cap"></span><span class="fb-body">دار العود</span></div>
+    </div>
+    <div class="hero-copy">
+      <span class="kicker" data-ar="دار العود — عطور فاخرة" data-en="DAR AL OUD — FINE FRAGRANCE">دار العود — عطور فاخرة</span>
+      <h1><span data-ar="عطرك… بُعد جديد" data-en="Your scent,">عطرك… بُعد جديد</span><br><b data-ar="من التجربة" data-en="a new dimension">من التجربة</b></h1>
+      <p data-ar="اسحب الزجاجة ولفّها بإيدك، بدّل بين العطور وشوف اللون والإضاءة بيتحركوا معاك — كده العميل يعيش المنتج قبل ما يطلب." data-en="Drag the bottle and turn it in your hand, switch scents and watch colour and light follow — your customer lives the product before ordering.">اسحب الزجاجة ولفّها بإيدك، بدّل بين العطور وشوف اللون والإضاءة بيتحركوا معاك — كده العميل يعيش المنتج قبل ما يطلب.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#collection" data-ar="اكتشف المجموعة" data-en="Explore the collection">اكتشف المجموعة</a>
+        <span class="drag-hint" data-ar="↔ اسحب للتدوير" data-en="↔ Drag to rotate">↔ اسحب للتدوير</span>
+      </div>
+    </div>
+    <div class="glass-card scent-card" aria-live="polite">
+      <span class="sc-tag" data-ar="العطر الحالي" data-en="NOW SHOWING">العطر الحالي</span>
+      <h2 id="scentName">عود ملكي</h2>
+      <p id="scentNotes">عود كمبودي، عنبر، ومسك أبيض — حضور يدوم من الصبح لآخر الليل.</p>
+      <div class="sc-row"><span class="price" id="scentPrice">•• ج.م</span><button class="btn gold sm" data-action="addCurrent" data-ar="ضيف للسلة" data-en="Add to bag">ضيف للسلة</button></div>
+    </div>
+    <div class="scent-switch" role="group" aria-label="اختيار العطر / Choose scent">
+      <button class="scent-btn on" data-action="setScent" data-arg0="0" aria-pressed="true"><span class="dot dot-oud" aria-hidden="true"></span><span data-ar="عود ملكي" data-en="Royal Oud">عود ملكي</span></button>
+      <button class="scent-btn" data-action="setScent" data-arg0="1" aria-pressed="false"><span class="dot dot-rose" aria-hidden="true"></span><span data-ar="ورد الطائف" data-en="Taif Rose">ورد الطائف</span></button>
+      <button class="scent-btn" data-action="setScent" data-arg0="2" aria-pressed="false"><span class="dot dot-musk" aria-hidden="true"></span><span data-ar="مسك زمردي" data-en="Emerald Musk">مسك زمردي</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="story reveal" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <span class="kicker dark" data-ar="ليه ثلاثي الأبعاد؟" data-en="WHY 3D?">ليه ثلاثي الأبعاد؟</span>
+      <h2 data-ar="المنتج بيتباع لما العميل يلمسه بعينه" data-en="Products sell when customers can touch them with their eyes">المنتج بيتباع لما العميل يلمسه بعينه</h2>
+      <p data-ar="صورة ثابتة بتوصف، لكن تجربة تفاعلية بتقنع: العميل يلفّ المنتج، يقرّب، يبدّل الألوان، ويحس بالخامة والإضاءة — فيقضي وقت أطول في صفحتك ويرجع لها، وده اللي بيحوّل الزائر لمشتري وبيخليه يحكي لأصحابه." data-en="A still photo describes; an interactive experience convinces: customers rotate the product, zoom in, switch colours and feel the material and light — they stay longer, come back, buy, and tell their friends.">صورة ثابتة بتوصف، لكن تجربة تفاعلية بتقنع: العميل يلفّ المنتج، يقرّب، يبدّل الألوان، ويحس بالخامة والإضاءة — فيقضي وقت أطول في صفحتك ويرجع لها، وده اللي بيحوّل الزائر لمشتري وبيخليه يحكي لأصحابه.</p>
+    </div>
+    <ul class="story-points">
+      <li><b data-ar="تفاعل حقيقي" data-en="Real interaction">تفاعل حقيقي</b><p data-ar="تدوير بالسحب، إضاءة حية، وتبديل فوري بين الإصدارات — من غير ما الصفحة تتقل على الموبايل." data-en="Drag rotation, live lighting and instant variant switching — without weighing the page down on mobile.">تدوير بالسحب، إضاءة حية، وتبديل فوري بين الإصدارات — من غير ما الصفحة تتقل على الموبايل.</p></li>
+      <li><b data-ar="هوية بتتلبس" data-en="Identity you can wear">هوية بتتلبس</b><p data-ar="الألوان والخامات والإضاءة على مقاس براندك، عربي وإنجليزي، وكل عنصر تحكم زجاجي أنيق." data-en="Colours, materials and lighting tailored to your brand, Arabic and English, with an elegant glass control layer.">الألوان والخامات والإضاءة على مقاس براندك، عربي وإنجليزي، وكل عنصر تحكم زجاجي أنيق.</p></li>
+      <li><b data-ar="طلب في خطوة" data-en="One-step ordering">طلب في خطوة</b><p data-ar="من التجربة للسلة لواتساب في ثواني — العميل ما يضيعش في الطريق." data-en="From experience to bag to WhatsApp in seconds — the customer never gets lost on the way.">من التجربة للسلة لواتساب في ثواني — العميل ما يضيعش في الطريق.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="collection" class="reveal">
+  <div class="wrap">
+    <h2 data-ar="المجموعة" data-en="The Collection">المجموعة</h2>
+    <p class="sub" data-ar="ثلاثة عطور توقيعية — اضغط أي عطر وهيطلع لك فوق في التجربة ثلاثية الأبعاد بلونه وإضاءته." data-en="Three signature scents — tap any one and it rises into the 3D experience above with its own colour and light.">ثلاثة عطور توقيعية — اضغط أي عطر وهيطلع لك فوق في التجربة ثلاثية الأبعاد بلونه وإضاءته.</p>
+    <div class="grid3" id="scentGrid"></div>
+  </div>
+</section>
+
+<section class="feat-wrap reveal">
+  <div class="wrap">
+    <h2 data-ar="اشتري بثقة" data-en="Buy with confidence">اشتري بثقة</h2>
+    <div class="feat">
+      <div><b data-ar="تغليف هدايا" data-en="Gift wrapping">تغليف هدايا</b><p data-ar="علبة فاخرة وبطاقة إهداء مكتوبة بخط اليد عند الطلب." data-en="Luxury box and a handwritten gift card on request.">علبة فاخرة وبطاقة إهداء مكتوبة بخط اليد عند الطلب.</p></div>
+      <div><b data-ar="شحن آمن" data-en="Safe shipping">شحن آمن</b><p data-ar="توصيل خلال •• أيام عمل، وشحن مجاني عند حد •• ج.م." data-en="Delivery in •• business days, free shipping from •• EGP.">توصيل خلال •• أيام عمل، وشحن مجاني عند حد •• ج.م.</p></div>
+      <div><b data-ar="استبدال سهل" data-en="Easy exchange">استبدال سهل</b><p data-ar="استبدال خلال •• يوم لو العطر ما ناسبكش، من غير أسئلة." data-en="Exchange within •• days if the scent is not for you, no questions asked.">استبدال خلال •• يوم لو العطر ما ناسبكش، من غير أسئلة.</p></div>
+    </div>
+    <div class="bag-bar glass-card" id="bagBar">
+      <span id="bagSummary" aria-live="polite">سلتك فاضية — جرّب تضيف عطرك المفضل.</span>
+      <button class="btn gold" data-action="sendWhatsApp" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="view-panel device-stage" id="view-mobile" role="tabpanel" aria-labelledby="viewtab-mobile" data-view-panel="mobile" hidden><div class="wrap"><p class="device-note"><b data-ar="نسخة الموبايل" data-en="Mobile version">نسخة الموبايل</b><span data-ar="نفس التجربة متظبطة على شاشة الهاتف — اسحب الزجاجة بصوبعك" data-en="The same experience tuned for a phone screen — drag the bottle with your finger">نفس التجربة متظبطة على شاشة الهاتف — اسحب الزجاجة بصوبعك</span></p><div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div><iframe class="mobile-frame" title="نسخة الموبايل من دار العود / Dar Al Oud mobile store" data-src="demo-3d.html?embed=mobile" loading="lazy"></iframe></div></div></div></section>
+
+<section class="view-panel device-stage" id="view-app" role="tabpanel" aria-labelledby="viewtab-app" data-view-panel="app" hidden>
+  <div class="wrap">
+    <p class="device-note"><b data-ar="نسخة التطبيق" data-en="App version">نسخة التطبيق</b><span data-ar="تجربة تطبيق كاملة — تنقّل بين الرئيسية والمجموعة والسلة وحسابك من تحت" data-en="A full app experience — move between home, collection, bag and profile below">تجربة تطبيق كاملة — تنقّل بين الرئيسية والمجموعة والسلة وحسابك من تحت</span></p>
+    <div class="phone-frame"><div class="phone-screen"><div class="phone-status" aria-hidden="true"><span></span></div>
+      <div class="app-shell">
+        <div class="app-topbar">
+          <div class="app-brand"><span class="app-mark" aria-hidden="true">ع</span><span><b data-ar="دار العود" data-en="DAR AL OUD">دار العود</b><small data-ar="عطور فاخرة" data-en="Fine fragrance">عطور فاخرة</small></span></div>
+          <div class="app-top-actions">
+            <button class="app-iconbtn" data-app-target="bag" aria-label="سلة التطبيق / App bag">👜 <span id="appCartCount">0</span></button>
+          </div>
+        </div>
+        <div class="app-scroll">
+          <section class="app-screen" data-app-screen="home">
+            <div class="app-hero">
+              <span class="app-hero-tag" data-ar="تجربة ثلاثية الأبعاد" data-en="3D EXPERIENCE">تجربة ثلاثية الأبعاد</span>
+              <h3 data-ar="لفّ الزجاجة بإيدك" data-en="Turn the bottle in your hand">لفّ الزجاجة بإيدك</h3>
+              <p data-ar="بدّل بين العطور وشوف كل إصدار بلونه وإضاءته قبل ما تطلب." data-en="Switch scents and see every edition in its own colour and light before you order.">بدّل بين العطور وشوف كل إصدار بلونه وإضاءته قبل ما تطلب.</p>
+              <button class="app-cta app-cta-light" data-app-target="shop" data-ar="اكتشف المجموعة" data-en="Explore the collection">اكتشف المجموعة</button>
+            </div>
+            <div class="app-row"><h3 data-ar="العطور التوقيعية" data-en="Signature scents">العطور التوقيعية</h3><button class="app-link" data-app-target="shop" data-ar="شوف الكل" data-en="See all">شوف الكل</button></div>
+            <div class="app-rail" id="appHomeRail"></div>
+            <div class="app-card">
+              <h3 data-ar="شحن مجاني" data-en="Free shipping">شحن مجاني</h3>
+              <p data-ar="عند حد •• ج.م — توصيل خلال •• أيام عمل واستبدال خلال •• يوم." data-en="From •• EGP — delivery in •• business days, exchange within •• days.">عند حد •• ج.م — توصيل خلال •• أيام عمل واستبدال خلال •• يوم.</p>
+            </div>
+          </section>
+          <section class="app-screen" data-app-screen="shop" hidden>
+            <h3 data-ar="المجموعة" data-en="Collection">المجموعة</h3>
+            <div class="app-grid" id="appShopGrid"></div>
+          </section>
+          <section class="app-screen" data-app-screen="bag" hidden>
+            <h3 data-ar="سلة التسوق" data-en="Shopping bag">سلة التسوق</h3>
+            <div id="appBagList"></div>
+            <div class="app-card">
+              <div class="app-row"><span data-ar="عدد القطع" data-en="Items">عدد القطع</span><b id="appBagCount">0</b></div>
+              <div class="app-row"><span data-ar="الشحن" data-en="Shipping">الشحن</span><b>•• ج.م</b></div>
+              <div class="app-row app-total"><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><b>•• ج.م</b></div>
+            </div>
+            <button class="app-cta" data-action="sendWhatsApp" data-ar="ابعت الطلب واتساب" data-en="Send order on WhatsApp">ابعت الطلب واتساب</button>
+          </section>
+          <section class="app-screen" data-app-screen="profile" hidden>
+            <h3 data-ar="حسابي" data-en="My profile">حسابي</h3>
+            <div class="app-card">
+              <h3 data-ar="طلباتي" data-en="My orders">طلباتي</h3>
+              <p data-ar="لسه مفيش طلبات — أول طلب هيظهر هنا بحالته لحظة بلحظة." data-en="No orders yet — your first order will appear here with live status.">لسه مفيش طلبات — أول طلب هيظهر هنا بحالته لحظة بلحظة.</p>
+            </div>
+            <button class="app-cta" data-app-target="shop" data-ar="كمّل تسوق" data-en="Keep shopping">كمّل تسوق</button>
+          </section>
+        </div>
+        <nav class="app-bottomnav" aria-label="تنقل التطبيق / App navigation">
+          <button data-app-target="home" aria-current="page"><span aria-hidden="true">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+          <button data-app-target="shop"><span aria-hidden="true">▦</span><span data-ar="المجموعة" data-en="Collection">المجموعة</span></button>
+          <button data-app-target="bag"><span aria-hidden="true">👜</span><span data-ar="السلة" data-en="Bag">السلة</span></button>
+          <button data-app-target="profile"><span aria-hidden="true">◉</span><span data-ar="حسابي" data-en="Profile">حسابي</span></button>
+        </nav>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p><b>JAPVIS</b> — <span data-ar="نموذج توضيحي لتجربة منتج ثلاثية الأبعاد نصنعها لعملائنا. دار العود اسم افتراضي للعرض." data-en="An illustrative demo of the 3D product experiences we build. Dar Al Oud is a fictional name for display.">نموذج توضيحي لتجربة منتج ثلاثية الأبعاد نصنعها لعملائنا. دار العود اسم افتراضي للعرض.</span></p>
+    <p class="foot-cta"><a href="index.html" data-ar="عايز تجربة زي دي لمنتجك؟ كلّم JAPVIS" data-en="Want an experience like this for your product? Talk to JAPVIS">عايز تجربة زي دي لمنتجك؟ كلّم JAPVIS</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201009888012?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20JAPVIS%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%20%D8%A7%D9%84%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener" data-ar="كلّمنا واتساب" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+
+<script src="assets/three.min.js?v=20261222b"></script>
+<script src="assets/demo3d.js?v=20261222b"></script>
+<script src="assets/site.js?v=20261222b"></script>
+<div class="salesbar" role="region" aria-label="JAPVIS"><span class="sb-txt" data-ar="عايز تجربة ثلاثية الأبعاد لمنتجك؟" data-en="Want a 3D experience for your product?">عايز تجربة ثلاثية الأبعاد لمنتجك؟</span><a class="sb-btn" href="index.html?type=store#start" data-ar="اطلب عرض سعر" data-en="Get a quote">اطلب عرض سعر</a><a class="sb-wa" href="https://wa.me/201009888012" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></div>
+</body>
+</html>

@@ -1,7 +1,7 @@
 :root{--bg:#050607;--bg2:#070b0d;--card:#0a1014;--line:#14332e;--txt:#f4fbf8;--mut:#9db8b0;--acc:#00d890;--acc2:#2f9be8;--gold:#7de8c3;--warn:#ffb84d;--bad:#ff7a7a}
 html[lang=en] body{font-family:'Manrope','IBM Plex Sans Arabic',sans-serif;line-height:1.65}
 html[lang=en] .btn,html[lang=en] summary,html[lang=en] .step span,html[lang=en] label{font-family:'Manrope',sans-serif}
-h1,h2,h3,summary,.btn,.step span{font-family:'Readex Pro','Manrope',sans-serif}
+h1,h2,h3,summary,.btn,.step span{font-family:'Alexandria','Manrope',sans-serif}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:'Manrope',sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:60;background:rgba(5,6,7,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -52,7 +52,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;text-align:center;line-heigh
 .bar i{display:block;height:100%;border-radius:999px}
 .score p{color:var(--mut);font-size:14px;margin-top:5px}
 .fixes{margin-top:24px}
-.fixes h4{font-family:'Readex Pro','Manrope',sans-serif;font-size:19px;font-weight:900;margin-bottom:10px}
+.fixes h4{font-family:'Alexandria','Manrope',sans-serif;font-size:19px;font-weight:900;margin-bottom:10px}
 .fix{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
 .fix b{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03130d;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-size:16px}
 .fix div span{display:block;font-weight:900}
@@ -93,3 +93,19 @@ footer .flinks a:hover{color:var(--txt)}
 a{min-height:44px}
 .btn,button{min-height:48px}
 input,select{min-height:48px}
+
+/* ===== Luxury typography layer — standard 2026-12-22 (japvis-luxury-design-standard-ar.md) ===== */
+html[lang=ar] *{letter-spacing:normal!important}
+h1,h2,h3{text-wrap:balance}
+.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,box-shadow 200ms ease}
+.btn:active,button:active{transform:scale(0.97)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+
+html[lang=ar] .brand .wm{letter-spacing:6px!important}
+.hero h1{font-weight:800;line-height:1.3}
+html[lang=en] .hero h1{font-weight:800;letter-spacing:-0.02em;line-height:1.1}
+h1,h2,h3{font-weight:800}
+.fixes h4{font-weight:700}
+.btn{font-weight:800}
+::selection{background:rgba(0,216,144,.35)}
+.svc-title{font-family:'Alexandria','Manrope',sans-serif}

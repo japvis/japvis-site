@@ -1,0 +1,12 @@
+JAPVIS self-hosted font license note — 2026-12-22
+==================================================
+All font files in this directory are free, open-licensed typefaces obtained
+from Google Fonts (https://fonts.google.com), each distributed under the
+SIL Open Font License 1.1 (OFL): Alexandria, IBM Plex Sans Arabic, Manrope,
+Fraunces, Amiri, Cormorant Garamond, Bodoni Moda, Rubik, El Messiri, Italiana.
+OFL summary: free to use, study, modify and redistribute (including
+commercially and self-hosted on the web); the fonts themselves may not be
+sold on their own, and reserved font names must not be used for modified
+versions. Full license text: https://openfontlicense.org
+Files here are WOFF2 subsets (arabic + latin) produced from the Google Fonts
+distributions for performance; family names are unchanged.

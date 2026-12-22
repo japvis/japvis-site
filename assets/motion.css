@@ -1,0 +1,134 @@
+/* JAPVIS motion layer 2026-12-22 — additive only, loaded last.
+   Rules: custom ease-out, UI 120-300ms, reveals <=700ms, stagger 30-80ms,
+   transform/opacity only (zero CLS), hover gated, reduced-motion = still.
+   Content is visible by default; only JS-added .m-reveal may pre-hide. */
+:root{
+  --m-ease:cubic-bezier(0.23,1,0.32,1);
+  --m-ui:180ms;
+  --m-reveal:560ms;
+}
+
+/* ---------- Hero entrance choreography (staggered rise/fade) ----------
+   Whole blocks/lines only (Arabic-safe). Fill backwards only (hover/press transforms stay free after),
+   so no-JS still lands on fully visible content. */
+@keyframes m-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero .kicker,.hero3d .kicker{animation:m-rise 520ms var(--m-ease) backwards}
+.hero h1>span,.hero3d h1>span{display:inline-block;animation:m-rise 640ms var(--m-ease) 60ms backwards}
+.hero h1>b,.hero3d h1>b{display:inline-block;animation:m-rise 640ms var(--m-ease) 140ms backwards}
+.hero p,.hero3d .hero-copy p{animation:m-rise 560ms var(--m-ease) 220ms backwards}
+.hero .cta,.hero .hero-cta,.hero3d .hero-cta{animation:m-rise 560ms var(--m-ease) 300ms backwards}
+.hero .wrap>.btn,.hero .hero-copy>.btn{animation:m-rise 560ms var(--m-ease) 300ms backwards}
+.hero .note{animation:m-rise 560ms var(--m-ease) 380ms backwards}
+.hero-strip{animation:m-rise 640ms var(--m-ease) 380ms backwards}
+.hero .hero-card,.hero .plate{animation:m-rise 680ms var(--m-ease) 260ms backwards}
+.hero .campaign{animation:m-rise 640ms var(--m-ease) 380ms backwards}
+
+/* ---------- Scroll reveals (IntersectionObserver, once) ----------
+   Pre-hidden state exists ONLY under html.js-motion (added by motion.js
+   before tagging) and only on JS-tagged .m-reveal elements. */
+html.js-motion .m-reveal{opacity:0;transform:translateY(18px)}
+html.js-motion .m-reveal.m-in{
+  animation:m-rise var(--m-reveal) var(--m-ease) backwards;
+  animation-delay:var(--m-d,0ms);
+}
+/* IO replaces the CSS scroll-timeline reveals (no double animation). */
+@supports (animation-timeline:view()){
+  body.dark-site section .card,body.dark-site .demo,body.dark-site .step,
+  body.dark-site .member,body.dark-site .rowitem,body.dark-site .video-box,
+  body.dark-site .quote,body.dark-site details,.reveal{animation:none}
+}
+
+/* ---------- Micro-interactions: hover lift (fine pointers only) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .card,.demo,.pkg,.member,.step,.quote,.ins-card,.svc,.doc,.tile,
+  .feat>div,.story-points li,.glass-card,.hero-strip a{
+    transition:transform 220ms var(--m-ease),box-shadow 240ms var(--m-ease),border-color 200ms var(--m-ease);
+  }
+  .card:hover,.demo:hover,.pkg:hover,.member:hover,.step:hover,.quote:hover,
+  .ins-card:hover,.svc:hover,.doc:hover,.feat>div:hover,.story-points li:hover,
+  .glass-card:hover{transform:translateY(-3px)}
+  .tile:hover{transform:translateY(-2px)}
+  .hero-strip a:hover{transform:translateY(-3px)}
+  .hero-strip a img{transition:transform 300ms var(--m-ease)}
+  .hero-strip a:hover img{transform:scale(1.04)}
+  .camp{transition:transform 240ms var(--m-ease)}
+  .camp:hover{transform:translateY(-2px)}
+  .marquee:hover div{animation-play-state:paused}
+}
+/* Press feedback (touch + mouse), never scale(0). */
+.btn,.langbtn,.menubtn,.backbtn,.scent-btn,.sb-btn,.sb-wa,.wa-float,
+.view-link,.app-cta,.app-iconbtn,.chip,.tile,.camp{
+  transition:transform var(--m-ui) var(--m-ease),background-color 200ms var(--m-ease),
+    color 200ms var(--m-ease),box-shadow 220ms var(--m-ease),border-color 200ms var(--m-ease);
+}
+.btn:active,.langbtn:active,.menubtn:active,.backbtn:active,.scent-btn:active,
+.sb-btn:active,.sb-wa:active,.wa-float:active,.view-link:active,
+.app-cta:active,.app-iconbtn:active,.chip:active,.tile:active,.camp:active{
+  transform:scale(.97);
+}
+.btn{transition:transform var(--m-ui) var(--m-ease),box-shadow 220ms var(--m-ease),background-color 200ms var(--m-ease)}
+
+/* ---------- Nav / footer link underline (direction-aware) ---------- */
+.nav nav a::after,footer .flinks a::after,.backbtn::after{
+  transition:transform 240ms var(--m-ease);
+}
+html[dir=rtl] .nav nav a::after,html[dir=rtl] footer .flinks a::after,
+html[dir=rtl] .backbtn::after{transform-origin:right}
+html[dir=ltr] .nav nav a::after,html[dir=ltr] footer .flinks a::after,
+html[dir=ltr] .backbtn::after{transform-origin:left}
+footer .flinks a,.backbtn{position:relative}
+footer .flinks a::after,.backbtn::after{
+  content:"";position:absolute;inset-inline:2px;bottom:2px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--acc,#00d890),var(--acc2,var(--acc,#00d890)));
+  transform:scaleX(0);
+}
+footer .flinks a:hover::after,footer .flinks a:focus-visible::after,
+.backbtn:hover::after,.backbtn:focus-visible::after{transform:scaleX(1)}
+
+/* ---------- Demo Web/Mobile/App switcher polish ---------- */
+.viewtabs button{
+  transition:background-color 200ms var(--m-ease),color 200ms var(--m-ease),
+    box-shadow 220ms var(--m-ease),transform var(--m-ui) var(--m-ease);
+}
+.viewtabs button svg{transition:transform 200ms var(--m-ease)}
+.viewtabs button[aria-selected="true"] svg{transform:scale(1.06)}
+.viewtabs button:active{transform:scale(.97)}
+@keyframes m-panel-in{from{opacity:0}to{opacity:1}}
+@keyframes m-frame-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+html.js-motion .m-panel-in{animation:m-panel-in 240ms var(--m-ease) backwards}
+html.js-motion .m-panel-in .phone-frame{animation:m-frame-in 300ms var(--m-ease) backwards}
+
+/* ---------- 3D demo idle hint (CSS only; WebGL untouched) ---------- */
+@keyframes m-hint-nudge{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.drag-hint{animation:m-hint-nudge 1600ms ease-in-out infinite alternate}
+.hero3d:hover .drag-hint,.hero3d:focus-within .drag-hint{animation-play-state:paused}
+.drag-hint.m-dragged{animation:none;opacity:.72;transition:opacity 240ms var(--m-ease)}
+
+/* ---------- Marquee: soft edge fade, existing speed/direction kept ---------- */
+.marquee{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+
+/* ---------- Reduced motion: no transform motion, content visible ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.js-motion .m-reveal{opacity:1!important;transform:none!important;animation:none!important}
+  .hero .kicker,.hero3d .kicker,.hero h1>span,.hero3d h1>span,.hero h1>b,.hero3d h1>b,
+  .hero p,.hero3d .hero-copy p,.hero .cta,.hero .hero-cta,.hero3d .hero-cta,
+  .hero .wrap>.btn,.hero .hero-copy>.btn,.hero .note,.hero-strip,
+  .hero .hero-card,.hero .plate,.hero .campaign,
+  html.js-motion .m-panel-in,html.js-motion .m-panel-in .phone-frame,
+  .drag-hint,.marquee div{animation:none!important}
+  .card,.demo,.pkg,.member,.step,.quote,.ins-card,.svc,.doc,.tile,.feat>div,
+  .story-points li,.glass-card,.hero-strip a,.hero-strip a img,.camp,.btn,
+  .langbtn,.menubtn,.backbtn,.scent-btn,.sb-btn,.sb-wa,.wa-float,.view-link,
+  .app-cta,.app-iconbtn,.chip,.viewtabs button,.viewtabs button svg,
+  .nav nav a::after,footer .flinks a::after,.backbtn::after{transition:none!important}
+  .btn:active,.langbtn:active,.menubtn:active,.backbtn:active,.scent-btn:active,
+  .sb-btn:active,.sb-wa:active,.wa-float:active,.view-link:active,
+  .app-cta:active,.app-iconbtn:active,.chip:active,.tile:active,.camp:active,
+  .viewtabs button:active{transform:none!important}
+}
+@media print{
+  html.js-motion .m-reveal{opacity:1!important;transform:none!important;animation:none!important}
+}
